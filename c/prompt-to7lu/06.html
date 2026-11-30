@@ -264,7 +264,7 @@
     <div class="tags"><span class="tag">Midjourney (웹)</span></div>
   </header>
   <main class="doc">
-    <nav class="sec-nav"><a href="#s1"><span>1</span>설정 패널</a><a href="#s2"><span>2</span>파라미터란</a><a href="#s3"><span>3</span>비율</a><a href="#s4"><span>4</span>스타일 · 버전</a><a href="#s5"><span>5</span>세부 조정</a><a href="#s6"><span>6</span>빼기 · 반복 · 시드</a><a href="#s7"><span>7</span>한 번에 비교</a><a href="#s8"><span>8</span>실습 · 책 표지</a><a href="#s9"><span>9</span>정리</a></nav>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>설정 패널</a><a href="#s2"><span>2</span>파라미터</a><a href="#s3"><span>3</span>실습 · 책 표지</a><a href="#s4"><span>4</span>정리</a></nav>
 
     <h2 class="sec-head" id="s1"><span class="sec-num">1</span>설정 패널로 조절하기</h2>
     <p>입력창 오른쪽의 <b>설정 아이콘</b>(슬라이더 모양)을 누르면 비율, 미학, 모델 같은 값을 버튼과 슬라이더로 바꿀 수 있습니다. 글자를 몰라도 눈으로 보며 조절할 수 있어서, 오늘은 여기서 먼저 시작합니다.</p>
@@ -273,7 +273,7 @@
       <tbody>
         <tr><td rowspan="2">이미지 비율</td><td>세로 · 정사각형 · 가로</td><td>모양을 먼저 고릅니다</td></tr>
         <tr><td>슬라이더</td><td>2:3, 16:9처럼 비율을 세밀하게 맞춥니다</td></tr>
-        <tr><td rowspan="3">미학</td><td>스타일화</td><td>Midjourney 특유의 예술적인 느낌을 얼마나 넣을지</td></tr>
+        <tr><td rowspan="3">미학</td><td>스타일화</td><td>Midjourney가 구도·빛·색을 얼마나 보기 좋게 다듬을지 (사진인지 그림인지는 바뀌지 않음)</td></tr>
         <tr><td>Weird</td><td>얼마나 독특하고 기묘하게 그릴지</td></tr>
         <tr><td>다양성</td><td>4장이 서로 얼마나 다르게 나올지. 결과 태그에는 <code>chaos</code>로 표시됨 (0~100)</td></tr>
         <tr><td rowspan="3">모델</td><td>버전 (숫자)</td><td>어떤 모델로 그릴지 (기본 8.2)</td></tr>
@@ -290,7 +290,7 @@
         <tbody>
           <tr><td>1. 인스타그램 피드 게시물</td><td>휴대폰 피드에서 크게 보이게</td><td>이미지 비율 세로 <b>4:5</b></td></tr>
           <tr><td>2. 쇼츠 배경 영상</td><td>세로 화면이고 움직여야 함, 여러 안 중에서 고르고 싶음</td><td>이미지 비율 세로 <b>9:16</b>, 다양성 <b>높게</b>, 동영상 해상도 <b>SD</b>, 동영상 배치 크기 <b>1</b></td></tr>
-          <tr><td>3. 전시 포스터</td><td>그림처럼 화려하게, 더 독특하게도 비교</td><td>이미지 비율 세로 <b>2:3</b>, 스타일화 <b>높게</b>, 비교용으로 Weird <b>조금</b></td></tr>
+          <tr><td>3. 전시 포스터</td><td>완성도 높고 화려하게, 더 독특하게도 비교</td><td>이미지 비율 세로 <b>2:3</b>, 스타일화 <b>높게</b>, 비교용으로 Weird <b>조금</b></td></tr>
         </tbody>
       </table></div>
       <ol class="num-steps">
@@ -316,14 +316,14 @@
           </ol>
           <span class="meta">Weird를 올리면 사슴과 숲이 기묘하고 초현실적으로 바뀝니다. 조금만 올려도 차이가 커서, 눈길을 끄는 독특한 포스터가 필요할 때 씁니다. 태그에는 <code>weird</code>로 표시됩니다.</span>
         </li>
-        <li><b>결과 비교 · 태그 확인</b> — 세 결과를 나란히 봅니다. 비율이 다르면 사슴의 자세와 숲의 구도부터 다르게 그려집니다. 결과 아래에는 <code>ar 4:5</code>, <code>ar 9:16</code>, <code>chaos 95</code>, <code>s …</code> 같은 태그가 붙어 있습니다. 프롬프트에 쓰지 않았는데도 붙어 있습니다. 패널에서 정한 값이 곧 파라미터라는 뜻입니다. 패널의 <b>다양성</b>은 태그에 <code>chaos</code>(카오스, 혼돈)로 나오고, 숫자가 클수록 4장이 제각각입니다. 5섹션의 <code>--c</code>와 같은 것입니다.</li>
+        <li><b>결과 비교 · 태그 확인</b> — 세 결과를 나란히 봅니다. 비율이 다르면 사슴의 자세와 숲의 구도부터 다르게 그려집니다. 결과 아래에는 <code>ar 4:5</code>, <code>ar 9:16</code>, <code>chaos 95</code>, <code>s …</code> 같은 태그가 붙어 있습니다. 프롬프트에 쓰지 않았는데도 붙어 있습니다. 패널에서 정한 값이 곧 파라미터라는 뜻입니다. 패널의 <b>다양성</b>은 태그에 <code>chaos</code>(카오스, 혼돈)로 나오고, 숫자가 클수록 4장이 제각각입니다. 2-3의 <code>--c</code>와 같은 것입니다.</li>
         <li><b>되돌리기</b> — 이미지 비율 정사각형, 스타일화와 Weird는 처음 위치로 돌려 둡니다. 패널 값은 바꾸면 <b>다음 생성에도 계속</b> 적용되기 때문입니다.</li>
       </ol>
       <p class="note">결과물: 같은 프롬프트로 만든 인스타그램 게시물, 쇼츠 배경 영상, 전시 포스터. 다음부터는 만들기 전에 "어디에 쓸까 → 패널 맞추기 → 생성" 순서를 먼저 떠올리세요.</p>
     </div>
 
     <h2 class="sec-head" id="s2"><span class="sec-num">2</span>파라미터 — 글로 조절하기</h2>
-    <p>패널에서 바꾼 값을 글자로 쓰는 것이 <b>파라미터</b>입니다. 파라미터는 이미지를 만들 때 크기, 예술성, 다양성, 모델 버전 같은 세부 동작을 정하는 추가 명령어입니다. 프롬프트 맨 끝에 <code>--</code>와 함께 씁니다.</p>
+    <p>패널에서 바꾼 값을 글자로 쓰는 것이 <b>파라미터</b>입니다. 파라미터는 이미지를 만들 때 크기, 다듬는 정도, 다양성, 모델 버전 같은 세부 동작을 정하는 추가 명령어입니다. 프롬프트 맨 끝에 <code>--</code>와 함께 씁니다.</p>
     <div class="pbox pbox--ex"><div class="pbox-label">쓰는 모양 — 예시</div><pre><span style="display:inline-block;vertical-align:top">A golden retriever wearing a sweater<br><span class="nc" style="margin-left:0">↑ 프롬프트</span></span> <span style="display:inline-block;vertical-align:top">--ar 2:3 --s 250<br><span class="nc" style="margin-left:0">↑ 파라미터: 띄어쓰기로 구분, 여러 개 가능</span></span></pre></div>
     <div class="table-scroll"><table>
       <thead><tr><th>정하는 곳</th><th>적용 범위</th><th>이럴 때</th></tr></thead>
@@ -335,9 +335,9 @@
     <p>정리하면 <b>프롬프트에 붙이면 그 한 번만, 설정 패널에서 바꾸면 계속</b>입니다. 예를 들어 프롬프트 끝에 <code>--v 6.1</code>을 붙여도 그 프롬프트만 V6.1로 그려지고, 다음 생성은 다시 패널의 8.2로 돌아갑니다. <code>--seed</code>, <code>--no</code>, <code>--niji</code>처럼 패널에 없는 것은 글로만 쓸 수 있습니다.</p>
     <div class="callout"><div class="callout-label">버전마다 되는 것이 다릅니다</div><p>지금 웹의 기본 버전은 <b>V8.2</b>입니다. 파라미터 중에는 특정 버전에서만 되는 것이 있어서, 아래 실습에 버전을 함께 적어 두었습니다. 예를 들어 <code>--q</code>는 V8.2에서 지원하지 않고, <code>--hd</code>는 V8.2에서만 됩니다. 결과 아래에 붙는 태그(예: <code>ar 2:3</code>)로 파라미터가 적용됐는지 확인할 수 있습니다.</p></div>
 
-    <p class="note">파라미터 이름을 외우지 않아도 됩니다. 아래에서 하나씩 눈으로 확인한 뒤, 8섹션에서 한국어로 말한 조건을 ChatGPT 키트로 파라미터로 바꾸는 방법을 씁니다.</p>
+    <p class="note">파라미터 이름을 외우지 않아도 됩니다. 아래에서 하나씩 눈으로 확인한 뒤, 3섹션에서 한국어로 말한 조건을 ChatGPT 키트로 파라미터로 바꾸는 방법을 씁니다.</p>
 
-    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>비율과 해상도 — <code>--ar</code> · <code>--hd</code></h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-1 비율과 해상도 — <code>--ar</code> · <code>--hd</code></h4>
     <p><code>--ar</code>은 <b>aspect ratio</b>(애스펙트 레이쇼, 화면 비율)의 줄임말로, 이미지의 가로:세로 비율을 정합니다. 기본값은 1:1이고, 소수점은 쓸 수 없습니다. 비율은 크기(해상도)와 다른 개념입니다.</p>
     <p><code>--hd</code>는 <b>high definition</b>(하이 데피니션, 고화질)의 줄임말로, 비율은 그대로 두고 크기를 키워 더 선명하게 만듭니다. V8.2에서만 됩니다.</p>
     <div class="table-scroll"><table>
@@ -365,7 +365,7 @@
       <p class="note">비율이 바뀌면 AI가 빈 공간을 채우려고 배경과 자세까지 바꿉니다. 쓸 곳이 정해져 있다면 비율부터 정하고 만드세요.</p>
     </div>
 
-    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>스타일과 버전 — <code>--raw</code> · <code>--niji</code> · <code>--v</code></h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-2 스타일과 버전 — <code>--raw</code> · <code>--niji</code> · <code>--v</code></h4>
     <p>Midjourney 안에는 그림을 그리는 <b>모델</b>이 여러 개 있습니다. 모델은 수많은 이미지를 보고 그림을 배운 '화가'라고 생각하면 됩니다. 원하는 느낌을 얻는 방법은 두 가지입니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>방법</th><th>예</th><th>누가 그리나</th></tr></thead>
@@ -380,30 +380,32 @@
       <tbody>
         <tr><td><code>--raw</code> (<code>--style raw</code>)</td><td>AI가 임의로 더하는 미적 보정을 줄이고 프롬프트에 충실하게. 사실적인 사진에 좋음</td></tr>
         <tr><td><code>--niji</code></td><td>애니메이션·일러스트 전용 모델. Niji 5는 감성적이고 다양한 연출, 6은 정교한 캐릭터와 디테일, 7은 정확한 프롬프트 반영과 깔끔한 선화</td></tr>
-        <tr><td><code>--v</code></td><td>모델 버전 선택 (예: <code>--v 7</code>, <code>--v 6.1</code>). 버전이 높다고 무조건 좋은 게 아니라 버전마다 그림 느낌이 다름</td></tr>
+        <tr><td><code>--v</code></td><td>모델 버전 선택 (예: <code>--v 7</code>, <code>--v 5</code>). 높을수록 프롬프트를 정확히 따르고 사실적이며, 낮을수록 그림 같은 분위기. 무조건 높은 게 좋은 건 아님</td></tr>
       </tbody>
     </table></div>
     <div class="practice-card">
       <div class="practice-title">실습 C — Standard와 Raw, Niji 버전, 모델 버전 비교</div>
       <ol class="num-steps">
         <li><b>Standard vs Raw</b> — 같은 프롬프트를 그대로 한 번, <code>--raw</code>를 붙여 한 번
-          <div class="pbox"><div class="pbox-label">뜻 — 야외에서 이젤에 풍경화를 그리는 젊은 여성, 빈티지 드레스, 인상주의 유화 스타일</div><pre>A young woman painting a landscape on an easel outdoors, vintage dress, impressionist oil painting style</pre></div>
-          <span class="meta">Standard는 그림처럼 나오기도 하고 사진처럼 나오기도 합니다. Raw는 프롬프트 문장 그대로에 더 가깝게 나옵니다.</span>
+          <div class="pbox"><div class="pbox-label">뜻 — 배 위의 늙은 어부</div><pre>An old fisherman on a boat</pre></div>
+          <span class="meta">Standard는 Midjourney가 조명과 색감을 극적으로 꾸며 줍니다. Raw는 꾸밈을 줄여 실제 사진처럼 담백하게 나옵니다. 프롬프트가 짧을수록 AI가 채울 빈칸이 많아 차이가 잘 보입니다.</span>
         </li>
         <li><b>Niji 버전</b> — 끝에 <code>--niji 5</code>, <code>--niji 6</code>, <code>--niji 7</code>을 바꿔 가며
           <div class="pbox"><div class="pbox-label">뜻 — 정원에 있는 소녀</div><pre>A girl in the garden</pre></div>
         </li>
-        <li><b>모델 버전</b> — 끝에 <code>--v 6.1</code>, <code>--v 7</code>을 붙인 것과 붙이지 않은 것(V8.2)을 비교
+        <li><b>모델 버전</b> — 끝에 <code>--v 5</code>, <code>--v 7</code>을 붙인 것과 붙이지 않은 것(V8.2)을 비교
           <div class="pbox"><div class="pbox-label">뜻 — 모나리자 그림 앞에 서 있는 여성의 뒷모습</div><pre>The back view of a woman standing in front of the painting of the Mona Lisa</pre></div>
+          <span class="meta">결과를 나란히 놓고 세 가지를 비교하세요. ① <b>뒷모습을 지켰나</b> — 최신 버전일수록 '뒷모습'처럼 프롬프트에 쓴 말을 정확히 지킵니다. ② <b>모나리자가 정확한가</b> — 버전에 따라 그림이 뭉개지거나 인물과 섞입니다. ③ <b>사진 같나, 그림 같나</b> — 예전 버전은 어둡고 그림 같은 분위기, 최신 버전은 미술관 전체가 보이는 실제 사진 같은 느낌입니다.</span>
+          <span class="meta">결론: 프롬프트를 정확히 따르게 하려면 V8.2, 예전 특유의 분위기를 원하면 낮은 버전을 골라 봅니다. <code>--v</code> 앞의 <code>--</code>를 빼먹으면 숫자가 글자로 처리돼 기본 버전(V8.2)으로 나오니, 결과 아래 태그에 <code>v 5</code>처럼 버전이 붙었는지 확인하세요.</span>
         </li>
       </ol>
     </div>
 
-    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>세부 조정 — <code>--s</code> · <code>--c</code> · <code>--w</code> · <code>--q</code></h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-3 세부 조정 — <code>--s</code> · <code>--c</code> · <code>--w</code> · <code>--q</code></h4>
     <div class="table-scroll"><table>
       <thead><tr><th>파라미터</th><th>조절하는 것</th><th>핵심 질문</th><th>범위 (기본값)</th></tr></thead>
       <tbody>
-        <tr><td><code>--stylize</code> · <code>--s</code></td><td>Midjourney가 얼마나 예술적으로 재해석할지. 낮으면 프롬프트에 충실</td><td>한 장을 얼마나 예술적으로?</td><td>0~1000 (100)</td></tr>
+        <tr><td><code>--stylize</code> · <code>--s</code></td><td>Midjourney가 구도·빛·색을 얼마나 보기 좋게 다듬을지. 낮으면 꾸밈 없이 프롬프트 그대로 투박하게, 높으면 완성도 높게. 사진인지 그림인지는 프롬프트 단어로 정함</td><td>한 장을 얼마나 다듬어서?</td><td>0~1000 (100)</td></tr>
         <tr><td><code>--chaos</code> · <code>--c</code></td><td>4장이 서로 얼마나 다를지. 높으면 구도·스타일이 제각각</td><td>4장을 얼마나 다르게?</td><td>0~100 (0)</td></tr>
         <tr><td><code>--weird</code> · <code>--w</code></td><td>기이하고 비정형적인 표현</td><td>얼마나 기묘하게?</td><td>0~3000 (0)</td></tr>
         <tr><td><code>--quality</code> · <code>--q</code></td><td>생성에 쓰는 GPU 시간. 해상도가 아니라 디테일·질감에 영향</td><td>얼마나 공들여?</td><td>버전마다 다름</td></tr>
@@ -415,6 +417,7 @@
       <ol class="num-steps">
         <li><b>--s</b> — 끝에 <code>--s 0</code>, <code>--s 500</code>, <code>--s 1000</code>을 바꿔 가며 (값이 없으면 기본 100)
           <div class="pbox"><div class="pbox-label">뜻 — 화분에 핀 꽃들</div><pre>Flowers in pots</pre></div>
+          <span class="meta">s 0은 손대지 않은 투박한 결과, s가 높을수록 화보처럼 다듬어진 결과가 나옵니다. 그림이냐 사진이냐는 바뀌지 않으니 헷갈리지 마세요. 사진으로 받고 싶으면 프롬프트에 photo를, 그림으로 받고 싶으면 painting을 직접 씁니다.</span>
         </li>
         <li><b>--c</b> — <code>--c 0</code>과 <code>--c 100</code>을 비교. 0은 4장의 구도가 거의 같고, 100은 제각각입니다
           <div class="pbox"><div class="pbox-label">뜻 — 벚꽃 나무로 둘러싸인 한국 전통 정자, 봄 분위기, 아름다운 일러스트</div><pre>A traditional Korean pavilion surrounded by cherry blossom trees, spring atmosphere, beautiful illustration</pre></div>
@@ -423,10 +426,10 @@
           <div class="pbox"><div class="pbox-label">뜻 — 케이크</div><pre>A cake</pre></div>
         </li>
       </ol>
-      <p class="note">값을 하나씩 바꿔 입력하기 번거롭다면 7번 섹션의 중괄호 <code>{ }</code>로 한 번에 실행할 수 있습니다.</p>
+      <p class="note">값을 하나씩 바꿔 입력하기 번거롭다면 2-5의 중괄호 <code>{ }</code>로 한 번에 실행할 수 있습니다.</p>
     </div>
 
-    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>빼기 · 반복 패턴 · 시드 — <code>--no</code> · <code>--tile</code> · <code>--seed</code></h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-4 빼기 · 반복 패턴 · 시드 — <code>--no</code> · <code>--tile</code> · <code>--seed</code></h4>
     <div class="table-scroll"><table>
       <thead><tr><th>파라미터</th><th>하는 일</th><th>알아 둘 점</th></tr></thead>
       <tbody>
@@ -454,7 +457,7 @@
       </ol>
     </div>
 
-    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>한 번에 비교하기 — 중괄호 <code>{ }</code>와 <code>--r</code></h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-5 한 번에 비교하기 — 중괄호 <code>{ }</code>와 <code>--r</code></h4>
     <p>값을 하나씩 바꿔 여러 번 입력하는 대신, 중괄호 안에 후보를 쉼표로 넣으면 조합마다 따로 생성됩니다. 이것을 <b>퍼뮤테이션(Permutations)</b>이라고 합니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th></th><th>퍼뮤테이션 <code>{ }</code></th><th>반복 <code>--r</code></th></tr></thead>
@@ -474,13 +477,13 @@
         <li><b>비율 비교</b>
           <div class="pbox"><div class="pbox-label">뜻 — 아름다운 꽃 정원, 영화 같은 사진 · 비율 1:1, 4:5, 16:9 세 가지</div><pre>A beautiful flower garden, cinematic photography --ar {1:1, 4:5, 16:9}</pre></div>
         </li>
-        <li><b>파라미터 비교</b> — 5번 섹션의 --s 실습을 한 줄로
+        <li><b>파라미터 비교</b> — 2-3의 --s 실습을 한 줄로
           <div class="pbox"><div class="pbox-label">뜻 — 화분에 핀 꽃들 · 스타일화 0, 100, 500, 1000을 한 번에</div><pre>Flowers in pots --s {0, 100, 500, 1000}</pre></div>
         </li>
       </ol>
     </div>
 
-    <h2 class="sec-head" id="s8"><span class="sec-num">8</span>오늘 배운 파라미터로 책 표지 만들기</h2>
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>오늘 배운 파라미터로 책 표지 만들기</h2>
     <p>표지 하나를 골라 비율(<code>--ar 2:3</code>), 스타일화(<code>--s</code>), 필요하면 <code>--no</code>까지 넣어 완성합니다. 아래 목록에 없는 표지여도 됩니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>표지 후보</th></tr></thead>
@@ -534,14 +537,14 @@
 <span class="nc">← 영어 프롬프트 붙여 넣기</span>
 
 [원하는 조건]
-<span class="nc">← 예: 세로 포스터 비율, 사진처럼 사실적으로, 너무 예술적이지 않게, 글자는 빼고</span></pre></div>
+<span class="nc">← 예: 세로 포스터 비율, 사진처럼 사실적으로, 너무 꾸미지 않게, 글자는 빼고</span></pre></div>
           <details class="toggle"><summary>예시 — 이렇게 채우고, 이렇게 받습니다</summary>
             <div class="pbox"><div class="pbox-label">채운 예시</div><pre>[프롬프트]
 A white deer in a moonlit forest, stained glass art, glowing jewel colors, black lead lines
 
 [원하는 조건]
-유튜브 쇼츠용 세로, 시안을 여러 개 다르게 보고 싶어, 너무 예술적이지 않게</pre></div>
-            <div class="pbox"><div class="pbox-label">받은 결과 — 세로 9:16 · 4장을 서로 다르게 · 예술성 낮게</div><pre>A white deer in a moonlit forest, stained glass art, glowing jewel colors, black lead lines --ar 9:16 --c 50 --s 50</pre></div>
+유튜브 쇼츠용 세로, 시안을 여러 개 다르게 보고 싶어, 너무 꾸미지 않게</pre></div>
+            <div class="pbox"><div class="pbox-label">받은 결과 — 세로 9:16 · 4장을 서로 다르게 · 다듬기 낮게</div><pre>A white deer in a moonlit forest, stained glass art, glowing jewel colors, black lead lines --ar 9:16 --c 50 --s 50</pre></div>
           </details>
           <span class="meta">[프롬프트]에는 3번에서 받은 영어 프롬프트를, [원하는 조건]에는 "글자는 빼고", "4장을 더 다르게"처럼 한국어로 씁니다. 오늘 배운 파라미터를 다시 떠올리는 총정리입니다.</span>
         </li>
@@ -550,14 +553,14 @@ A white deer in a moonlit forest, stained glass art, glowing jewel colors, black
       <p class="note">글자를 넣으라는 문장과 <code>--no text</code>를 한 프롬프트에 같이 쓰면 서로 부딪칩니다. 글자를 넣을지 뺄지 먼저 정하세요. 글자는 틀리게 나올 수 있으니 꼭 확인하고, 틀리면 4차시처럼 ChatGPT나 디자인 툴로 고칩니다.</p>
     </div>
 
-    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>정리 — 파라미터 한눈에 보기</h2>
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>정리 — 파라미터 한눈에 보기</h2>
     <div class="table-scroll"><table>
       <thead><tr><th>하고 싶은 것</th><th>파라미터</th></tr></thead>
       <tbody>
         <tr><td>비율 정하기</td><td><code>--ar 2:3</code></td></tr>
         <tr><td>사실적으로, 프롬프트에 충실하게</td><td><code>--raw</code>, 낮은 <code>--s</code></td></tr>
         <tr><td>애니메이션 그림체</td><td><code>--niji 7</code></td></tr>
-        <tr><td>더 예술적으로</td><td>높은 <code>--s</code></td></tr>
+        <tr><td>더 보기 좋게 다듬어서</td><td>높은 <code>--s</code></td></tr>
         <tr><td>4장을 다양하게</td><td>높은 <code>--c</code></td></tr>
         <tr><td>특정 요소 빼기</td><td><code>--no</code></td></tr>
         <tr><td>반복 패턴</td><td><code>--tile</code></td></tr>
