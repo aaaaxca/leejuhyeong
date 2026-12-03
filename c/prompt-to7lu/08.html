@@ -400,8 +400,16 @@
         <li><b>수채화로</b> — 주인공은 <b>프롬프트에 첨부</b>, 파란 수채화는 <b>스타일 참조</b> 칸에 넣고 실행
           <div class="pbox"><div class="pbox-label">뜻 — 공원 벤치에서 책을 읽는 여성 · 스타일 가중치 100</div><pre>The woman reading a book on a park bench --sw 100</pre></div>
         </li>
-        <li><b>팝아트로</b> — 스타일 참조만 빨간 팝아트로 바꿔 실행하고, <code>--sw 1000</code>으로도 실행
-          <span class="meta">sw를 크게 올리면 그림체가 강해지는 대신 주인공 얼굴이 흔들릴 수 있습니다. 빨간 스타일을 넣어도 겨자색 니트가 남는지 보세요. 스타일은 분위기를 바꿀 뿐, 대상이 원래 어떻게 생겼는지까지 다 바꾸지는 못합니다.</span>
+        <li><b>팝아트로</b> — 주인공은 <b>프롬프트에 첨부</b> 칸에 그대로 두고, 두 번 실행합니다
+          <ol class="sub-steps">
+            <li><b>스타일만 바꾸기</b> — 스타일 참조 칸의 파란 수채화를 빼고 01의 <b>빨간 팝아트</b>를 넣어, 02와 같은 프롬프트로 실행
+              <div class="pbox"><div class="pbox-label">뜻 — 공원 벤치에서 책을 읽는 여성 · 스타일 가중치 100</div><pre>The woman reading a book on a park bench --sw 100</pre></div>
+            </li>
+            <li><b>세기만 올리기</b> — 같은 상태에서 끝의 숫자만 1000으로 바꿔 실행
+              <div class="pbox"><div class="pbox-label">뜻 — 공원 벤치에서 책을 읽는 여성 · 스타일 가중치 1000</div><pre>The woman reading a book on a park bench --sw 1000</pre></div>
+            </li>
+          </ol>
+          <span class="meta">①은 스타일 이미지만 바꾸면 그림체가 어떻게 달라지는지, ②는 세기를 올리면 무엇이 바뀌는지 봅니다. sw를 크게 올리면 그림체가 강해지는 대신 주인공 얼굴과 안경, 니트가 흔들릴 수 있습니다.</span>
         </li>
         <li><b>원하는 것은 글로</b> — 니트 색을 바꾸고 싶다면 프롬프트에 직접 씁니다
           <div class="pbox"><div class="pbox-label">뜻 — 빨간 니트를 입고 공원 벤치에서 책을 읽는 여성 · 스타일 가중치 100</div><pre>The woman wearing a red knit sweater, reading a book on a park bench --sw 100</pre></div>
