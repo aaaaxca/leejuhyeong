@@ -1,0 +1,397 @@
+<div class="day-head"><span class="day-num">09차시</span><h3>장면 연출과 나만의 스타일</h3></div>
+    <p class="goal">같은 대상에 그림체, 조명, 카메라 앵글, 렌즈, 분위기 키워드를 바꿔 넣으며 장면을 연출합니다. 그다음 내 취향을 학습시키는 개인화, 고른 이미지로 스타일을 만드는 무드보드와 스타일 생성기를 써 보고, 마지막에는 5차시부터 써 온 ChatGPT 키트를 하나로 묶어 나만의 Midjourney 도우미로 저장합니다.</p>
+    <div class="tags"><span class="tag">Midjourney (웹)</span><span class="tag">ChatGPT</span></div>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>키워드</a><a href="#s2"><span>2</span>장면 연출</a><a href="#s3"><span>3</span>나만의 스타일</a><a href="#s4"><span>4</span>도우미 만들기</a><a href="#s5"><span>5</span>정리</a></nav>
+
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>키워드 — 단어 하나가 장면을 바꾼다</h2>
+    <p><b>키워드</b>는 내가 생각하는 스타일, 조명, 구도, 분위기를 AI에게 전하는 짧은 단어입니다.<br>사진가가 조명을 켜고 카메라 위치를 정하듯, 프롬프트에서는 이 단어들이 그 역할을 합니다.</p>
+    <p>오늘은 <b>대상은 고정하고 키워드만 바꿔</b> 비교합니다. 6차시의 중괄호 <code>{ }</code>를 쓰면 키워드 4개를 한 줄로 비교할 수 있습니다.</p>
+    <div class="pbox pbox--ex"><div class="pbox-label">오늘 실습의 기본 모양 — 예시</div><pre>A happy dog, {pencil drawing, watercolor, prism, korean painting} <span class="nc">← 대상은 그대로, 키워드만 4가지</span></pre></div>
+    <p class="note">중괄호는 Fast·Turbo 모드에서만 됩니다. Relax 모드라면 키워드를 하나씩 바꿔 네 번 실행하세요.</p>
+
+    <p class="note">아래 표의 키워드는 외우는 용도가 아니라, 실습 결과를 보며 "이 단어가 이런 느낌이구나" 확인하는 용도입니다. 영어 키워드를 몰라도 실습 안의 <b>키트 9</b>가 골라 줍니다.</p>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">1-1 그림체 키워드 — 무엇으로 그렸나</h4>
+    <p>같은 대상도 무엇으로 그렸느냐에 따라 전혀 다른 그림이 됩니다. 아래는 실습 A에 나오지 않는 그림체입니다. 실습 A 04에서 내 대상으로 해 볼 때 골라 써 보세요.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>종류</th><th>그림체</th><th>키워드</th><th>느낌</th></tr></thead>
+      <tbody>
+        <tr><td>회화</td><td>유화</td><td><code>oil painting</code></td><td>두꺼운 붓 자국, 깊은 색</td></tr>
+        <tr><td>회화</td><td>수묵화</td><td><code>ink wash painting</code></td><td>먹의 농담만으로 그린 그림</td></tr>
+        <tr><td>그래픽</td><td>벡터 일러스트</td><td><code>vector illustration</code></td><td>깔끔한 선과 면, 아이콘 느낌</td></tr>
+        <tr><td>그래픽</td><td>로우폴리</td><td><code>low poly</code></td><td>각진 다각형 조각</td></tr>
+        <tr><td>사진·공예</td><td>필름 사진</td><td><code>film photography</code></td><td>옛날 필름 카메라 질감</td></tr>
+        <tr><td>사진·공예</td><td>점토 인형</td><td><code>claymation</code></td><td>찰흙으로 빚은 인형</td></tr>
+        <tr><td>만화</td><td>애니메이션</td><td><code>anime</code></td><td>일본 애니메이션 그림</td></tr>
+        <tr><td>만화</td><td>동화책 그림</td><td><code>children's book illustration</code></td><td>따뜻하고 귀여운 삽화</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 행복한 강아지를 여덟 가지 그림체로</div>
+      <ol class="num-steps">
+        <li><b>기준</b> — 키워드 없이 먼저 실행
+          <div class="pbox"><div class="pbox-label">뜻 — 행복한 강아지</div><pre>A happy dog</pre></div>
+        </li>
+        <li><b>회화 스타일</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 행복한 강아지 · 연필화, 수채화, 프리즘, 한국화</div><pre>A happy dog, {pencil drawing, watercolor, prism, korean painting}</pre></div>
+        </li>
+        <li><b>그래픽 스타일</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 행복한 강아지 · 3D 렌더, 단순한 색, 홀로그램, 픽셀아트</div><pre>A happy dog, {3d rendering, flat color, holography, pixel art}</pre></div>
+        </li>
+        <li><b>내 대상으로 해 보기</b> — 강아지 대신 내 대상으로 그림체만 바꿔 비교합니다. 막힐 때도 이 방법을 씁니다
+          <details class="toggle"><summary>키트 9 · 키워드 추천 — 원하는 느낌을 한국어로 말하고 키워드 받기</summary>
+            <div class="pbox"><div class="pbox-label">키트 9 · 키워드 추천 — 회색 글씨는 설명이라 복사되지 않습니다</div><pre>Midjourney에 쓸 키워드를 추천해줘. 나는 영어를 잘 몰라.
+
+[대상] <span class="nc">← 누가, 무엇을 하고 있는지. 예: 한복을 입고 현대무용 동작을 하는 여자</span>
+[원하는 느낌] <span class="nc">← 분위기나 기분. 예: 고상하고 우아하게, 고요한 분위기</span>
+
+1. 대상이 막연하면(예: '한 동작') 먼저 구체적인 선택지 3개로 물어봐줘.
+2. 그림체, 라이팅, 카메라·구도, 분위기로 나눠 영어 키워드를 3개씩 표로 보여줘.
+   한국어 뜻과 '어떤 느낌이 되는지' 한 줄 설명을 같이 써줘.
+3. 내가 칸마다 하나씩 고르면, 대상과 고른 키워드를 합쳐 한 줄 프롬프트로 쓰고 한국어 뜻을 달아줘.
+4. 한 칸만 비교해 보고 싶다고 하면, 그 칸의 키워드 4개를 중괄호 { }로 묶은 한 줄도 써줘.</pre></div>
+          </details>
+          <ol class="sub-steps">
+            <li>위 키트 9를 ChatGPT에 붙여 넣고 <b>[대상]</b>에 내 대상을 씁니다 (예: 한복을 입은 여자, 우리 집 고양이)</li>
+            <li>ChatGPT에 <b>"그림체만 비교해 볼래"</b>라고 보냅니다</li>
+            <li>받은 한 줄로 실행합니다 (예: <code>A cat, {oil painting, watercolor, 3d rendering, pixel art}</code>). Relax 모드라면 키워드를 하나씩 바꿔 네 번 실행합니다</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">1-2 라이팅 키워드 — 어떤 빛인가</h4>
+    <p>같은 인물도 빛에 따라 영화 장면이 되기도 하고 증명사진이 되기도 합니다. 빛은 분위기를 가장 크게 바꾸는 요소입니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>라이팅</th><th>키워드</th><th>느낌</th></tr></thead>
+      <tbody>
+        <tr><td>시네마틱 라이팅</td><td><code>cinematic light</code></td><td>영화 한 장면 같은 극적인 빛</td></tr>
+        <tr><td>후광(역광)</td><td><code>back light</code></td><td>뒤에서 비춰 윤곽이 빛남</td></tr>
+        <tr><td>UV 라이팅</td><td><code>UV lighting</code></td><td>보라·형광빛, 클럽·SF 느낌</td></tr>
+        <tr><td>렌즈 플레어</td><td><code>lens flare</code></td><td>빛이 렌즈에 맺혀 번지는 효과</td></tr>
+        <tr><td>부드러운 조명</td><td><code>soft lighting</code></td><td>그림자가 약하고 편안함</td></tr>
+        <tr><td>흐린 날 조명</td><td><code>overcast lighting</code></td><td>차분하고 고른 빛</td></tr>
+        <tr><td>네온 조명</td><td><code>neon lighting</code></td><td>도시의 밤, 강한 색</td></tr>
+        <tr><td>스튜디오 조명</td><td><code>studio lighting</code></td><td>제품·인물 촬영처럼 깔끔함</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 다양한 빛으로 바꾸기</div>
+      <ol class="num-steps">
+        <li><b>기준</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 한국인 소녀</div><pre>A korean girl</pre></div>
+        </li>
+        <li><b>라이팅 4가지</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 한국인 소녀 · 시네마틱 조명, 역광, UV 조명, 렌즈 플레어</div><pre>A korean girl, {cinematic light, back light, UV lighting, lens flare}</pre></div>
+        </li>
+        <li>결과를 보고, 어떤 빛이 어떤 분위기를 만들었는지 한 줄씩 적어 봅니다 (예: back light → 따뜻하고 몽환적)</li>
+      </ol>
+      <p class="note">내 대상으로 해 보고 싶으면 실습 A 04처럼 <b>키트 9</b>에 대상을 쓰고 <b>"라이팅만 비교해 볼래"</b>라고 보내세요.</p>
+    </div>
+    <div class="practice-card">
+      <div class="practice-title">더 해 보기 — 같은 인물을 원하는 조명·분위기·구도로 (ChatGPT)</div>
+      <p>Midjourney는 인물을 다른 장면에 넣는 건 잘하지만, 같은 인물의 조명·분위기·구도를 크게 바꾸기는 어렵습니다. 이럴 때는 ChatGPT의 <b>이미지 생성</b>이 더 잘합니다.</p>
+      <ol class="num-steps">
+        <li>Midjourney에서 <b>인물 이미지</b>와 <b>원하는 조명·분위기·구도의 이미지</b>를 하나씩 저장합니다. 둘 다 내가 만든 이미지를 씁니다</li>
+        <li>ChatGPT에서 두 이미지를 첨부하고, 입력창의 <b>+ → 이미지 생성</b>을 고릅니다</li>
+        <li>아래 문장을 입력합니다
+          <div class="pbox"><div class="pbox-label">ChatGPT에 보내기</div><pre>첫 번째 이미지의 인물(얼굴, 머리 모양, 옷)은 그대로 유지해줘.
+두 번째 이미지에서는 조명, 분위기, 구도만 가져와서 새 이미지를 만들어줘.
+두 번째 이미지 속 사람의 얼굴과 옷은 쓰지 마.</pre></div>
+        </li>
+      </ol>
+      <p class="note">무엇을 유지하고 무엇만 가져올지 나눠서 써야 두 이미지가 섞이지 않습니다. 인터넷에서 받은 사진은 초상권·저작권 문제가 있으니 쓰지 마세요.</p>
+    </div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">1-3 카메라 · 구도 키워드 — 어디서, 무엇으로 찍었나</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>구도 · 앵글</th><th>키워드</th><th>효과</th></tr></thead>
+      <tbody>
+        <tr><td>측면</td><td><code>side view</code></td><td>옆모습, 실루엣이 잘 보임</td></tr>
+        <tr><td>클로즈업</td><td><code>close up shot</code></td><td>얼굴·표정·질감에 집중</td></tr>
+        <tr><td>어안 렌즈</td><td><code>fish eye lens</code></td><td>둥글게 휘어진 화면, 재미있는 과장</td></tr>
+        <tr><td>초광각</td><td><code>ultra wide angle</code></td><td>넓은 공간, 원근감이 강함</td></tr>
+        <tr><td>전신</td><td><code>full body</code></td><td>머리부터 발끝까지</td></tr>
+        <tr><td>아래에서 올려다봄</td><td><code>worm's eye view</code></td><td>대상이 크고 웅장해 보임</td></tr>
+        <tr><td>위에서 내려다봄</td><td><code>bird's eye view</code></td><td>전체 배치가 한눈에 (조감도)</td></tr>
+        <tr><td>기울어진 화면</td><td><code>dutch angle</code></td><td>불안하고 역동적인 느낌</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>렌즈</th><th>함께 쓰기 좋은 키워드</th></tr></thead>
+      <tbody>
+        <tr><td><b>와이드 렌즈</b></td><td><code>Expansive Landscape</code>(광활한 풍경), <code>Sweeping Cityscapes</code>(넓은 도시 풍경), <code>Architectural Details</code>(건축 세부), <code>Isolated Subjects</code>(넓은 공간 속 홀로 있는 피사체)</td></tr>
+        <tr><td><b>매크로 렌즈</b></td><td><code>Intricate Details</code>(복잡한 디테일), <code>Macro Still Life</code>(매크로 정물), <code>Close-up Texture</code>(클로즈업 질감), <code>Macro Landscape</code>(작은 세계를 풍경처럼)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 카메라 위치와 렌즈 바꾸기</div>
+      <ol class="num-steps">
+        <li><b>앵글 4가지</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 한국인 소녀 · 측면, 클로즈업, 어안 렌즈, 초광각</div><pre>A korean girl, {side view, close up shot, fish eye lens, ultra wide angle}</pre></div>
+          <span class="meta">어안 렌즈는 eye view라고 쓰면 잘 안 나올 수 있어서 fish eye lens로 씁니다.</span>
+        </li>
+        <li><b>올려다보기 vs 내려다보기</b> — 같은 건물을 두 앵글로
+          <div class="pbox"><div class="pbox-label">뜻 — 바위 절벽 위 오래된 등대 · 아래에서 올려다본 앵글, 위에서 내려다본 앵글 · 사진</div><pre>An old lighthouse on a rocky cliff, {worm's eye view, bird's eye view}, photo</pre></div>
+        </li>
+        <li><b>매크로</b> — 작은 대상을 크게
+          <div class="pbox"><div class="pbox-label">뜻 — 초록 잎 위 이슬 한 방울, 매크로 렌즈, 섬세한 디테일, 클로즈업 질감</div><pre>A drop of dew on a green leaf, macro lens, intricate details, close-up texture</pre></div>
+        </li>
+      </ol>
+      <p class="note">내 대상으로 해 보고 싶으면 실습 A 04처럼 <b>키트 9</b>에 대상을 쓰고 <b>"카메라·구도만 비교해 볼래"</b>라고 보내세요.</p>
+    </div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">1-4 분위기 · 장르 키워드</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>분위기</th><th>키워드</th></tr></thead>
+      <tbody>
+        <tr><td>편안한</td><td><code>cozy</code></td></tr>
+        <tr><td>꿈꾸는 듯한</td><td><code>dreamy</code></td></tr>
+        <tr><td>무서운</td><td><code>horror</code></td></tr>
+        <tr><td>우울한</td><td><code>melancholic</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 D — 같은 숲, 네 가지 기분</div>
+      <ol class="num-steps">
+        <li><b>분위기 4가지</b>
+          <div class="pbox"><div class="pbox-label">뜻 — 깊은 숲 · 아늑한, 몽환적인, 무서운, 우울한</div><pre>Deep forest, {cozy, dreamy, horror, melancholic}</pre></div>
+        </li>
+        <li>cozy 결과를 확인 — 숲인데도 <b>침대나 담요</b>가 자주 나옵니다. AI는 cozy라는 단어를 '아늑한 침실'과 많이 배웠기 때문입니다. 키워드는 뜻뿐 아니라 그 단어와 자주 붙어 다니던 장면까지 끌고 온다는 점을 기억하세요</li>
+      </ol>
+      <p class="note">내 대상으로 해 보고 싶으면 실습 A 04처럼 <b>키트 9</b>에 대상을 쓰고 <b>"분위기만 비교해 볼래"</b>라고 보내세요.</p>
+    </div>
+    <h4>장르별 키워드 모음</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>장르</th><th>키워드</th></tr></thead>
+      <tbody>
+        <tr><td><b>추상 미술</b></td><td>Vibrant(생생한), Geometrics(기하학적), Abstracts(추상적인), Movement and Flow(움직임과 흐름), Texture(질감)</td></tr>
+        <tr><td><b>초현실</b></td><td>Dreamlike(꿈같은), Surreal(초현실적인), Mystical(신비한), Twisted(뒤틀린)</td></tr>
+        <tr><td><b>풍경 사진</b></td><td>Majestic(장엄한), Lush(울창한), Glittering(반짝이는)</td></tr>
+        <tr><td><b>인물 사진</b></td><td>Emotive(감동적인), Intense(강렬한), Contemplative(사색적인), Expressive(표현적인), Stylized(스타일리시한)</td></tr>
+        <tr><td><b>미니멀리즘</b></td><td>Simplicity(단순한), Minimal(최소한), Negative space(여백)</td></tr>
+        <tr><td><b>인상주의</b></td><td>Blurry Brushstrokes(흐릿한 붓놀림), Painted Light(채색된 빛), Impressionistic(인상주의적), Pastel Colors(파스텔 색상)</td></tr>
+        <tr><td><b>리얼리즘</b></td><td>Hyper-Realistic(극사실적인), Precise Details(정확한 디테일), Realistic Portraits(사실적인 인물), Photorealistic(사진 같은)</td></tr>
+        <tr><td><b>팝아트</b></td><td>Bold Color(대담한 색상), Stylized Portraits(스타일화된 초상화), Pop Art Still Life(팝아트 정물)</td></tr>
+        <tr><td><b>야간 사진</b></td><td>Lit Cityscapes(빛나는 도시), Starry Skies(별이 빛나는 하늘), Moonlit Landscape(달빛 풍경), Long Exposure(장노출)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">더 해 보기 — 내 이미지에서 키워드 찾기</h4>
+    <div class="callout"><div class="callout-label">묘사(Describe) — 이미지에서 프롬프트 뽑기</div><p>이미지를 <b>묘사</b>하면 Midjourney가 그 이미지를 설명하는 프롬프트 4개를 뽑아 줍니다. 4차시에 ChatGPT로 거꾸로 프롬프트를 뽑았던 것과 같은 일을 Midjourney가 직접 합니다. 내 프롬프트에 없던 키워드를 찾을 때 좋습니다.</p></div>
+    <div class="practice-card">
+      <div class="practice-title">더 해 보기 — 내 이미지를 묘사로 읽고 새 키워드 찾기</div>
+      <ol class="num-steps">
+        <li>왼쪽 <b>정리</b>에서 7차시에 만든 디오라마를 <b>오른쪽 클릭</b> → <b>묘사</b>를 누릅니다</li>
+        <li>생성 화면에 프롬프트 4개가 나옵니다. 내가 썼던 프롬프트와 비교해 <b>새로 나온 단어</b>를 찾아봅니다. 위에서 배운 그림체·조명·카메라·분위기 키워드가 섞여 있는지 찾아봅니다</li>
+        <li>마음에 드는 하나에서 <b>프롬프트 사용</b>을 눌러 입력창에 넣고 실행합니다. 원래 디오라마와 얼마나 비슷하게 나오는지 봅니다</li>
+      </ol>
+      <p class="note">이미지를 입력창으로 끌어다 놓아도 묘사가 되지만, 8차시에 이미지를 참조로 올렸던 것과 헷갈리지 않게 오른쪽 클릭으로 하세요. 묘사로 뽑은 글로 다시 만들어도 원래 그림과 똑같지는 않습니다. 생성 화면을 새로고침하면 묘사 결과는 사라집니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>키워드를 엮어 장면 연출하기</h2>
+    <p>키워드를 많이 아는 것보다 중요한 것은 <b>한 장면으로 엮는 것</b>입니다. 5차시의 일곱 요소(주어 · 매체 · 환경 · 조명 · 색상 · 분위기 · 구도)에 오늘 배운 키워드를 채워 넣으면, 방 하나도 전혀 다른 공간이 됩니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 E — 내가 원하는 공간 만들기</div>
+      <ol class="num-steps">
+        <li>원하는 방이나 공간을 정하고, 일곱 요소를 우리말로 한 줄씩 적습니다 (예: 주어 — 창가 책상이 있는 작은 작업실, 조명 — 오후의 따뜻한 햇살, 구도 — 넓게 보이도록 초광각)
+          <details class="toggle"><summary>갈피를 못 잡겠다면 — 예시로 일곱 요소 나눠 보기</summary>
+            <p>'공주 방'을 일곱 요소로 나누면 이렇습니다.</p>
+            <div class="table-scroll"><table>
+              <thead><tr><th>요소</th><th>우리말로 정한 것</th><th>영어 프롬프트에서</th></tr></thead>
+              <tbody>
+                <tr><td><b>주어</b></td><td>공주를 위한 방</td><td><code>a room fit for a princess</code></td></tr>
+                <tr><td><b>매체</b></td><td>실내 사진</td><td><code>an interior photo</code></td></tr>
+                <tr><td><b>환경</b></td><td>분홍 소품, 구석의 큰 토끼 인형, 큰 창, 금테 레이스 침대, 대리석 바닥</td><td><code>pink accessories, a large rabbit plush, a large window, a princess-style bed with lace, a marble floor</code></td></tr>
+                <tr><td><b>조명</b></td><td>낮, 방을 비추는 밝은 햇살</td><td><code>daytime, bright sunlight streaming into the room</code></td></tr>
+                <tr><td><b>색상</b></td><td>분홍, 금색, 흰색</td><td><code>pink, gold and white tones</code></td></tr>
+                <tr><td><b>분위기</b></td><td>사랑스럽고 몽환적인</td><td><code>lovely and dreamy atmosphere</code></td></tr>
+                <tr><td><b>구도</b></td><td>방 전체가 보이게 넓게</td><td><code>wide shot showing the whole room</code></td></tr>
+              </tbody>
+            </table></div>
+            <div class="pbox"><div class="pbox-label">합친 프롬프트 — 공주 방 · 와이드 16:9</div><pre>An interior photo of a room fit for a princess, filled with pink accessories, with a large rabbit plush in the corner, a large window, a princess-style bed with lace framed in gold, and a marble floor. Daytime, bright sunlight streaming into the room. Pink, gold and white tones. Lovely and dreamy atmosphere. Wide shot showing the whole room. --ar 16:9</pre></div>
+            <p class="note"><b>같은 방이라도 다르게 연출할 수 있습니다.</b> 침실이라는 주어는 그대로 두고 조명, 색상, 분위기만 바꾸면 전혀 다른 공간이 됩니다. 아래 두 예시에서 무엇이 바뀌었는지 찾아보세요.</p>
+            <p><b>달빛이 드는 어두운 방</b></p>
+            <div class="pbox"><div class="pbox-label">뜻 — 검은 벽지와 큰 창이 있는 어두운 방, 남색 이불과 나무 침대, 대리석 바닥. 밤, 은은하게 들어오는 달빛</div><pre>A dark room overall, with black wallpaper and a large window on one side of the wall. There is a large bed with dark blue bedding, and the bed frame is made of wood. The floor is made of marble. It is nighttime, and soft moonlight is gently shining in from outside.</pre></div>
+            <p><b>네온 조명의 게이밍 방</b></p>
+            <div class="pbox"><div class="pbox-label">뜻 — 짙은 회색 벽, 무광 검정 가구, 침대 아래 LED, 벽의 파란 네온사인, 천장 간접 조명, 벽걸이 모니터의 게이밍 방. 암막 커튼, 어두운 색에 네온 포인트 · 와이드 16:9</div><pre>A cozy and modern bedroom with a dark, moody atmosphere. The walls are painted in deep charcoal gray, with matching dark-toned furniture in matte black. LED strip lights under the bed frame create a soft glow, and a blue neon sign hangs on the wall, adding a gaming vibe. Ambient LED lighting runs along the ceiling edges, providing indirect light. A minimalist gaming setup with a wall-mounted monitor. Thick blackout curtains block out natural light. The overall color scheme is dark and muted, with pops of neon color. --ar 16:9</pre></div>
+          </details>
+        </li>
+        <li>ChatGPT에 붙여 넣고 영어 프롬프트로 바꿉니다
+          <div class="pbox"><div class="pbox-label">키트 10 · 일곱 요소로 공간 만들기</div><pre>아래 일곱 가지 요소로 Midjourney에 넣을 영어 이미지 프롬프트를 써줘. 나는 영어를 잘 몰라.
+한 문단으로, 조명과 구도 키워드는 영어 사진 용어로 넣어줘. 마지막에 --ar 16:9를 붙이고, 아래에 한국어 뜻을 달아줘.
+
+[내 공간]
+주어:
+매체:
+환경:
+조명:
+색상:
+분위기:
+구도:</pre></div>
+        </li>
+        <li>받은 프롬프트를 Midjourney에서 실행하고, 조명이나 구도 키워드 하나만 바꿔 한 번 더 실행해 비교합니다</li>
+      </ol>
+      <p class="note">3차시처럼 일을 나눠 시키는 방법입니다. 내용은 내가 정하고, 영어로 다듬는 일만 ChatGPT에 맡깁니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>나만의 스타일 도구 3가지</h2>
+    <p>키워드를 매번 고르지 않아도, 내 취향을 Midjourney에 저장해 두고 쓸 수 있습니다. 방법은 세 가지이고, 하나씩 해 보며 차이를 봅니다.</p>
+    <ul>
+      <li><b>3-1 개인화</b> — 이미지를 골라 가며 내 취향을 학습시킵니다</li>
+      <li><b>3-2 무드보드</b> — 모아 둔 이미지로 스타일을 만듭니다</li>
+      <li><b>3-3 스타일 생성기</b> — 보기를 골라 가며 스타일 코드를 만듭니다</li>
+    </ul>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">3-1 개인화 — 내 취향을 학습시키기</h4>
+    <p><b>개인화</b>는 내가 좋아하는 이미지를 고르게 해서 미적 취향을 학습하고, 그 취향을 새 이미지에 반영하는 기능입니다. 같은 프롬프트도 사람마다 다른 느낌으로 나오게 됩니다.</p>
+    <ul>
+      <li><b>프로필 만들기:</b> 왼쪽 <b>개인화</b> → 프로필 선택 → 이미지 두 장 중 마음에 드는 쪽을 계속 고릅니다. 충분히 고르면 프로필이 잠금 해제됩니다. 둘 다 별로면 건너뜁니다.</li>
+      <li><b>여러 프로필:</b> '새 프로필'로 몽환적인 취향, 어두운 판타지 취향처럼 서로 다른 프로필을 따로 만들 수 있습니다.</li>
+      <li><b>켜고 끄기:</b> 입력창의 개인화 버튼으로 적용 여부와 프로필을 고릅니다.</li>
+      <li><b>코드와 세기:</b> 프로필마다 코드가 있어서 <code>--p 코드</code>로 다른 사람의 프로필도 쓸 수 있고, <code>--s</code>로 반영 세기를 조절합니다.</li>
+    </ul>
+    <p class="note">V8.1·8.2에서는 예전 버전의 개인화 프로필을 다시 잠금 해제해야 할 수 있습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 F — 개인화 켜고 끄고 비교하기</div>
+      <ol class="num-steps">
+        <li>개인화 프로필을 만들고 잠금 해제될 때까지 이미지를 고릅니다 (10분 정도)</li>
+        <li>같은 프롬프트를 개인화 <b>끄고</b> 한 번, <b>켜고</b> 한 번 실행
+          <div class="pbox"><div class="pbox-label">뜻 — 구름 바다 위에 떠 있는 웅장한 유리 온실, 안에서 자라는 여린 꽃들, 부드러운 아침 안개, 몽환적인 분위기와 빛, 판타지 풍경 사진</div><pre>A magnificent glass greenhouse floating above a sea of clouds, delicate flowers growing inside, soft morning mist, dreamy atmosphere, ethereal lighting, fantasy landscape photography</pre></div>
+        </li>
+        <li>옆 사람의 결과와 비교 — 같은 프롬프트인데 개인화를 켜면 사람마다 색과 분위기가 달라집니다</li>
+        <li>여유가 있으면 두 번째 프로필을 다른 취향으로 만들어 같은 프롬프트로 비교
+          <div class="pbox"><div class="pbox-label">뜻 — 거대하게 빛나는 달 아래 고요한 호수, 수면에 떠 빛나는 수련, 물 위를 흐르는 옅은 안개, 별빛 반사, 꿈같은 초현실 분위기</div><pre>A quiet lake under a giant luminous moon, glowing water lilies floating on the surface, gentle mist drifting across the water, reflections of stars, surreal dreamlike atmosphere</pre></div>
+        </li>
+      </ol>
+    </div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">3-2 무드보드 — 고른 이미지로 스타일 만들기</h4>
+    <p><b>무드보드</b>는 내가 직접 고른 여러 이미지를 모아, 그 이미지들의 색상·분위기·질감을 하나의 스타일로 만드는 기능입니다. 개인화의 한 종류라서 <code>--p</code>로 적용하고, 개인화 프로필과 함께 쓸 수도 있습니다. 브랜드나 프로젝트의 분위기를 여러 이미지에 일관되게 유지할 때 좋습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>이미지 출처</th><th>수업 연습</th><th>상업적으로 쓸 때</th></tr></thead>
+      <tbody>
+        <tr><td>직접 촬영 · Midjourney 생성</td><td>가장 권장</td><td>구독 조건과 이용약관 확인</td></tr>
+        <tr><td>Unsplash · Pexels</td><td>라이선스 범위 안에서 사용</td><td>라이선스와 예외 조항 확인</td></tr>
+        <tr><td>Pinterest · Behance</td><td>참고·개인 학습용으로 신중하게</td><td>원작자 허락 없이 쓰지 않는 것이 안전</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">무드보드에 넣었다고 그 이미지를 상업적으로 쓸 권리가 생기는 것은 아닙니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 G — 자개 무드보드로 제품 사진 만들기</div>
+      <ol class="num-steps">
+        <li>무드보드에 넣을 이미지를 Midjourney로 4~6장 만듭니다 — 같은 분위기로 모이게
+          <div class="pbox"><div class="pbox-label">뜻 — 검은 옻칠 위 자개 무늬, 무지갯빛 조개 상감, 클로즈업 질감 · 정사각형과 3:4 두 비율</div><pre>Korean mother-of-pearl lacquerware pattern, iridescent shell inlay on black lacquer, close-up texture --ar {1:1, 3:4}</pre></div>
+        </li>
+        <li>왼쪽 <b>무드보드</b> → 새 무드보드 → 만든 이미지들을 가져와 추가</li>
+        <li>입력창에서 무드보드를 켜고 실행
+          <div class="pbox"><div class="pbox-label">뜻 — 흰 매화 장식이 달린 검은 하이힐, 검은 스튜디오 배경, 제품 촬영 스타일</div><pre>Black high heels, white plum blossom embellishments, black studio background, product photo shoot style</pre></div>
+        </li>
+        <li>무드보드를 끄고 같은 프롬프트로 실행해 비교 — 자개 특유의 빛과 색이 어떻게 스며들었는지 확인</li>
+      </ol>
+      <p class="note">다른 분위기로 해 보고 싶다면 빈티지 동화책 삽화 무드보드도 좋습니다. 예: whimsical woodland animals having a small picnic in a quiet forest, vintage children's book illustration, softly faded watercolor, aged paper texture</p>
+    </div>
+
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">3-3 스타일 생성기 — 골라 가며 스타일 코드 만들기</h4>
+    <p><b>스타일 생성기</b>는 여러 스타일 샘플 중 마음에 드는 것을 계속 골라 가며, 나만의 스타일 코드(sref 코드)를 만드는 도구입니다. 고른 것뿐 아니라 고르지 않은 것도 학습합니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 H — 펜화 스타일 코드 만들어 쓰기</div>
+      <ol class="num-steps">
+        <li>왼쪽 <b>스타일 생성기</b>에서 프롬프트를 넣고 시작
+          <div class="pbox"><div class="pbox-label">뜻 — 꽃이 꽂힌 꽃병</div><pre>A vase of flowers</pre></div>
+        </li>
+        <li>내용이 아니라 <b>스타일</b>을 보고, 마음에 드는 샘플(예: 펜으로 그린 선)을 계속 클릭합니다. 스크롤할수록 비슷한 스타일이 늘어나고, 오른쪽 미리보기가 점점 원하는 모습에 가까워집니다
+          <span class="meta">처음에는 무작위로 보이지만 대개 5~10번 고르면 안정되고, 10~15번이면 세밀해집니다. 15번이 넘으면 변화가 작아집니다.</span>
+        </li>
+        <li>마음에 들면 <b>세션 종료</b> — 생성하기 탭에 스타일별 결과와 <b>스타일 코드</b>가 생깁니다</li>
+        <li>스타일 코드를 누르면 입력창에 복사됩니다. 다른 내용으로 실행해 스타일이 유지되는지 확인
+          <div class="pbox"><div class="pbox-label">뜻 — 장미 정원 · 만든 스타일 코드 적용</div><pre>A rose garden --sref 스타일코드</pre></div>
+        </li>
+      </ol>
+      <p class="note">고르는 도중 마음에 드는 샘플은 아래 화살표 아이콘에서 <b>좋아요</b>로 저장하거나 코드를 <b>복사</b>할 수 있습니다. 좋아요한 스타일은 정리가 아니라 <b>탐색 → 스타일 → 좋아요</b>에 모입니다. 마음에 드는 결과 이미지에 하트를 누르면 정리에서 빨리 찾을 수 있습니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>나만의 Midjourney 도우미 만들기</h2>
+    <p>5~9차시 동안 키트 10개를 하나씩 붙여 넣어 써 봤습니다. 이제 이 키트들을 하나로 묶어 ChatGPT <b>프로젝트</b>에 저장합니다. 프로젝트 안에서 새 채팅을 열면 지침이 자동으로 적용되어, 다음부터는 키트를 붙여 넣지 않고 한국어로 말만 하면 됩니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>지침 속 상황</th><th>들어간 키트</th></tr></thead>
+      <tbody>
+        <tr><td>영어 프롬프트를 붙여 넣으면 → 풀이</td><td>키트 1</td></tr>
+        <tr><td>주제만 말하면 → 세 단계 프롬프트</td><td>키트 2</td></tr>
+        <tr><td>"○○만 바꿔줘" → 그 부분만</td><td>키트 3</td></tr>
+        <tr><td>장면을 대충 말하면 → 질문부터 하고 짧은·자세한 버전</td><td>키트 4, 10</td></tr>
+        <tr><td>표지·포스터 → (모르면 질문부터) 일곱 요소와 글자</td><td>키트 5</td></tr>
+        <tr><td>조건을 말하면 → 파라미터 붙이기</td><td>키트 6</td></tr>
+        <tr><td>편집기에서 지운 곳 → 짧은 한 줄</td><td>키트 7</td></tr>
+        <tr><td>같은 인물, 다른 장면 → 장면마다 한 줄 + 중괄호 한 줄</td><td>키트 8</td></tr>
+        <tr><td>원하는 느낌을 말하면 → 키워드 추천, 고르면 한 줄로</td><td>키트 9</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 I — 프로젝트에 도우미 저장하고 시험하기</div>
+      <ol class="num-steps">
+        <li><b>프로젝트 만들기</b> — ChatGPT 왼쪽 메뉴에서 <b>새 프로젝트</b>를 누르고 이름을 "Midjourney 도우미"로 정합니다</li>
+        <li><b>지침 넣기</b> — 프로젝트 화면에서 <b>지침</b>을 열고 아래 글을 붙여 넣은 뒤 저장합니다
+          <div class="pbox"><div class="pbox-label">Midjourney 도우미 지침</div><pre>너는 Midjourney 프롬프트 도우미야. 나는 영어를 잘 몰라서 한국어로 말할 거야.
+
+#공통 규칙
+- 영어 프롬프트는 복사하기 쉽게 따로 한 줄로 쓰고, 바로 아래에 한국어 뜻을 달아줘.
+- 지금 Midjourney 버전은 V8.2야.
+- 내가 무엇을 원하는지 애매하면 먼저 한 가지만 물어봐줘.
+
+#상황별로 이렇게 도와줘
+1. 내가 영어 프롬프트를 붙여 넣으면: 한국어로 번역하고, 대상·그림체·색·구도·글자·조명·분위기 칸으로 나눠 표로 정리해줘. 빠진 칸은 채울 영어 표현을 2개씩 추천해줘.
+2. 내가 주제만 말하면: 단어만 → 색과 그림체를 더한 문장 → 분위기·조명·구도 단어를 쉼표로 나열, 이렇게 세 단계 프롬프트를 만들어줘.
+3. 내가 장면을 대충 말하면: 주어·매체·환경·조명·색상·분위기·구도 중 빠진 것을 한 번에 하나씩, 선택지 3개와 함께 4개 이내로 물어본 뒤 짧은 버전과 자세한 버전을 써줘. 구체적인 단어와 숫자를 쓰고, 원하는 것만 쓰고, 꼭 빼야 할 것은 끝에 --no로 붙여줘.
+4. 내가 "○○만 바꿔줘"라고 하면: 그 부분만 바꾸고 나머지는 그대로 둔 뒤, 바뀐 부분을 한국어로 알려줘.
+5. 내가 원하는 조건(세로 비율, 사실적으로, 덜 예술적으로 등)을 말하면: 알맞은 파라미터를 붙이고 각각 뜻을 한국어로 알려줘.
+6. 내가 책 표지나 포스터를 말하면: 종류, 제목, 원하는 느낌 중 정하지 못한 것은 선택지 3개로 하나씩 물어보고, 글자를 넣을지도 물어본 뒤, 일곱 요소를 모두 넣고 글자 위치와 서체 또는 제목 자리 여백을 넣어줘. 끝에 --ar 2:3을 붙여줘.
+7. 내가 원하는 느낌을 말하면: 대상이 막연할 땐 선택지 3개로 먼저 묻고, 그림체·라이팅·카메라와 구도·분위기 키워드를 3개씩 한국어 뜻과 느낌 설명을 붙여 표로 추천해줘. 내가 칸마다 하나씩 고르면 합친 프롬프트를 한 줄로 써줘.
+8. 같은 인물을 여러 장면에 넣고 싶다고 하면: 인물은 the woman처럼 짧게 쓰고, 장면들은 중괄호 { } 안에 쉼표로 묶어 한 줄로 써줘.
+9. 편집기에서 지운 곳에 그릴 것을 말하면: 이미지 전체가 아니라 지운 곳에 들어갈 내용만 짧게 한 줄로 써줘.</pre></div>
+        </li>
+        <li><b>시험하기</b> — 프로젝트 안에서 <b>새 채팅</b>을 열고, 키트 번호를 말하지 않고 아래처럼 말해 알맞게 답하는지 확인합니다
+          <div class="table-scroll"><table>
+            <thead><tr><th>이렇게 말하면</th><th>이렇게 답하면 성공</th></tr></thead>
+            <tbody>
+              <tr><td>오늘 탐색에서 복사한 영어 프롬프트 붙여 넣기</td><td>번역과 칸별 표</td></tr>
+              <tr><td>"가을 공원의 빈 벤치"</td><td>세 단계 프롬프트</td></tr>
+              <tr><td>"비 오는 날 창가에서 조는 고양이 그리고 싶어"</td><td>선택지가 있는 질문부터</td></tr>
+              <tr><td>"방금 거 그림체만 수채화로 바꿔줘"</td><td>그 부분만 바꾼 프롬프트</td></tr>
+              <tr><td>"세로 포스터로, 사진처럼"</td><td>파라미터와 뜻</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+        <li><b>내 방식으로 다듬기</b> — 답이 너무 길거나 원하는 모양이 아니면, 지침 맨 아래에 한 줄을 더해 다시 시험합니다 (예: "설명은 세 줄 이내로 짧게", "영어 프롬프트는 항상 맨 위에")</li>
+      </ol>
+      <p class="note">메뉴 이름(새 프로젝트, 지침)은 업데이트나 요금제에 따라 조금 다를 수 있습니다. 프로젝트를 만들 수 없는 경우에는 지금처럼 페이지의 키트를 붙여 넣어 쓰면 됩니다. 10차시부터 Kling을 할 때도 이 도우미 프로젝트를 계속 씁니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>정리 — 장면 연출과 스타일 도구</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>확인할 것</th><th>스스로 묻기</th></tr></thead>
+      <tbody>
+        <tr><td><b>그림체</b></td><td>사진인지, 어떤 그림인지 정했나?</td></tr>
+        <tr><td><b>라이팅</b></td><td>빛의 종류와 시간대(낮·밤·노을)를 말했나?</td></tr>
+        <tr><td><b>카메라</b></td><td>앵글(올려다봄·내려다봄·측면)과 거리(클로즈업·전신·광각)를 정했나?</td></tr>
+        <tr><td><b>분위기</b></td><td>느껴졌으면 하는 감정 단어를 넣었나? 그 단어가 엉뚱한 사물을 끌고 오지 않았나?</td></tr>
+        <tr><td><b>비교</b></td><td>키워드 하나만 바꿔 비교해 봤나?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>도구</th><th>무엇으로 만드나</th><th>쓰는 법</th><th>이럴 때</th></tr></thead>
+      <tbody>
+        <tr><td><b>스타일 참조</b> (8차시)</td><td>이미지 1장</td><td>스타일 칸 + <code>--sw</code></td><td>이 그림 느낌 그대로, 한 번만</td></tr>
+        <tr><td><b>개인화</b></td><td>두 장 중 고르기를 반복</td><td>개인화 버튼, <code>--p</code></td><td>평소 내 취향을 모든 작업에</td></tr>
+        <tr><td><b>무드보드</b></td><td>내가 모은 여러 이미지</td><td>무드보드 켜기, <code>--p</code></td><td>브랜드·프로젝트 분위기를 일관되게</td></tr>
+        <tr><td><b>스타일 생성기</b></td><td>샘플을 골라 가며</td><td>스타일 코드, <code>--sref</code></td><td>말로 설명하기 어려운 새 스타일 찾기</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>확인할 것</th><th>스스로 묻기</th></tr></thead>
+      <tbody>
+        <tr><td><b>스타일 도구</b></td><td>한 번만 쓸 느낌인지, 계속 쓸 취향·브랜드인지에 맞는 도구를 골랐나?</td></tr>
+        <tr><td><b>이미지 출처</b></td><td>무드보드와 참조 이미지의 출처와 라이선스를 확인했나?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">다음 차시 예고</div><p>10차시부터는 <b>Kling</b>으로 넘어가 지금까지 만든 이미지를 <b>영상</b>으로 움직입니다. Midjourney에도 이미지를 짧은 영상으로 만드는 기능이 있어서, 둘을 비교하며 시작합니다.</p></div>
