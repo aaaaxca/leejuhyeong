@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>01차시 · ComfyUI(Stability Matrix) — 설치와 기본 노드·Checkpoint·LoRA · 이주형 클래스</title>
+<title>Project 01 · ComfyUI 시작하기 — 설치·기본 노드·Checkpoint·프롬프트·LoRA · 이주형 클래스</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -255,9 +255,9 @@
 <body class="stu">
 <div class="wrap">
   <header>
-    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../maya7-vtaxa.html">Maya 7</a> <span>/</span> <b>01차시</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../maya7-vtaxa.html">Maya 7</a> <span>/</span> <b>Project 01</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
     <a class="back" href="../maya7-vtaxa.html">← Maya 7 전체</a><br>
-    <span class="d-eyebrow">Maya 7 · 01차시</span>
+    <span class="d-eyebrow">Maya 7 · Project 01</span>
     <h1 class="d-title">ComfyUI(Stability Matrix)</h1>
     <p class="lead d-lead">설치와 기본 노드·Checkpoint·LoRA</p>
     <p class="goal">Stability Matrix로 ComfyUI를 설치하고, 기본 노드 흐름으로 이미지를 만든 뒤 Checkpoint·프롬프트·이미지·LoRA를 바꿔 가며 결과를 비교합니다.</p>
@@ -269,16 +269,15 @@
       <li><b>Stable Diffusion</b> — 텍스트를 입력하면 AI가 이미지를 만들어 주는 생성형 AI 모델</li>
       <li><b>Stability Matrix</b> — Stable Diffusion 관련 프로그램을 설치·관리하는 런처(매니저)</li>
       <li><b>ComfyUI</b> — 이미지 생성 과정을 <b>노드</b>로 연결해 파이프라인을 직접 만드는 툴</li>
-      <li>기본 흐름: <b>Checkpoint → Prompt(긍정/부정) → Empty Latent Image(잠재 공간) → KSampler(섞기) → VAE Decode(수치를 이미지로) → Save Image(결과)</b></li>
     </ul>
 
     <div class="practice-card">
       <div class="practice-title">실습 A — 설치</div>
       <ol class="num-steps">
-        <li><b>Python</b> 검색 → Downloads → Windows → 최신 Windows installer(64-bit) 설치. <b>Add python.exe to PATH 체크</b></li>
-        <li><b>Git</b> 검색 → Downloads → Windows → Click here to download → 설치. 마지막에 View Release Notes 체크 해제 → Finish</li>
+        <li><b>Python</b> 검색 → Downloads → Windows → 최신 Windows installer(64-bit) 설치. <b>Add python.exe to PATH 체크</b><br><span style="font-size:13px;color:var(--faint)">체크하면 어느 폴더에서든 Python을 실행할 수 있도록 Windows에 위치가 등록됩니다. 빠뜨리면 ComfyUI가 Python을 찾지 못해 설치·실행 오류가 날 수 있어요. 놓쳤다면 설치 파일을 다시 실행해 Modify로 체크하거나 지우고 다시 설치합니다.</span></li>
+        <li><b>Git</b> 검색 → Downloads → Windows → Click here to download → 설치. 마지막에 View Release Notes 체크 해제 → Finish<br><span style="font-size:13px;color:var(--faint)">View Release Notes는 이번 버전에서 바뀐 내용을 적은 안내 문서를 여는 옵션입니다. 설치와는 상관없어서, 체크를 풀면 Finish 후 문서 창이 열리지 않습니다.</span></li>
         <li><b>Stability Matrix</b> 검색 → Lykos AI → Downloads → Windows → 설치할 위치에 압축 풀기(D 드라이브도 가능)</li>
-        <li><code>StabilityMatrix.exe</code> 실행 → <b>Portable Mode</b>(파일이 있는 경로에 설치) → Share Analytics → <b>ComfyUI</b> → Download → 기다리면 Packages 목록에 ComfyUI 표시</li>
+        <li><code>StabilityMatrix.exe</code> 실행 → <b>Portable Mode</b>(파일이 있는 경로에 설치) → Share Analytics → <b>ComfyUI</b> → Download → 기다리면 Packages 목록에 ComfyUI 표시<br><span style="font-size:13px;color:var(--faint)">Share Analytics는 프로그램 사용 기록과 오류 정보를 이름 없이 개발사(Lykos AI)에 보내 개선에 쓰도록 할지 묻는 선택 항목입니다. 동의하지 않아도 기능은 똑같이 쓸 수 있습니다.</span></li>
       </ol>
       <div class="table-scroll"><table>
         <thead><tr><th>Stability Matrix 메뉴</th><th>역할</th></tr></thead>
@@ -287,6 +286,7 @@
           <tr><td>Inference</td><td>모델을 실행해 실제 이미지·결과물 생성</td></tr>
           <tr><td>Checkpoint Manager</td><td>다운받은 체크포인트 모델 관리</td></tr>
           <tr><td>Model Browser</td><td>모델 다운로드(CivitAI 연동) — Checkpoint(메인), LoRA·VAE(서브), ControlNet(포즈 잡기), Upscaler(해상도 높이기) / Hugging Face(AI 연구용 모델 저장소, ControlNet·IPAdapter에서 사용)</td></tr>
+          <tr><td>Image Lab</td><td>클라우드 AI(Gemini 등)로 채팅하듯 이미지 생성·편집. API 키 필요, 이번 과정에서는 사용하지 않음</td></tr>
           <tr><td>Output Browser</td><td>AI가 생성한 결과 이미지 확인·관리</td></tr>
           <tr><td>Downloads</td><td>다운로드 목록</td></tr>
         </tbody>
@@ -298,8 +298,10 @@
       <div class="practice-title">실습 B — 실행하고 오류 확인하기</div>
       <ol class="num-steps">
         <li><b>Launch</b> → 브라우저에서 <code>http://127.0.0.1:8188</code> 열기</li>
-        <li>왼쪽 위 <b>Settings</b> → Comfy: 언어 / LiteGraph: 연결선 모양 <b>Linear</b></li>
-        <li>Unsaved Workflow 탭을 닫으면 기본 노드가 나타남 → <b>Run</b></li>
+        <li>왼쪽 위 <b>Settings</b> → Comfy: 언어 / LiteGraph: 연결선 모양 <b>Linear</b> / Comfy → Widget control mode: <b>Before</b> (seed 고정용, Project 02에서 설명)</li>
+        <li>Unsaved Workflow 탭을 닫으면 기본 노드가 나타남</li>
+        <li>노드 흐름 확인 — 업데이트 후 기본 노드는 <b>Z-Image Turbo</b> 기준으로 바뀌었다<br><b>Load Diffusion Model</b>(그림 그리는 본체) → ModelSamplingAuraFlow → KSampler<br><b>Load CLIP</b>(프롬프트 통역) → CLIP Text Encode 긍정 / 부정 → KSampler<br><b>EmptySD3LatentImage</b>(잠재 공간, 1024×1024) → KSampler(섞기)<br>KSampler → <b>VAE Decode</b>(수치를 이미지로, <b>Load VAE</b> 연결) → <b>Save Image</b>(결과)<br><span style="font-size:13px;color:var(--faint)">예전 버전은 Load Checkpoint 하나에 모델·CLIP·VAE가 합쳐져 있었고, 지금은 세 노드로 나뉘어 있습니다. KSampler 기본값(steps 8, cfg 1.0)도 Turbo 모델용이라 아래 SD1.5 설정과 다릅니다.</span></li>
+        <li><b>Run</b></li>
         <li>Checkpoint 모델이 없어서 <b>오류</b>가 나는 것을 확인</li>
       </ol>
     </div>
@@ -330,6 +332,7 @@
         <li><b>DreamShaper</b>, <b>Realistic Vision V6.0</b> 다운로드</li>
         <li><code>C:\Users\사용자이름\Documents\ComfyUI\models\checkpoints</code> 경로에 넣기</li>
         <li>ComfyUI 화면에서 <b>R키</b>로 새로고침(목록에 안 보이면 Custom Node Manager → Restart 또는 ComfyUI 재실행)</li>
+        <li>기본 노드에는 Load Checkpoint가 없으므로 새로 만들기: 빈 곳 더블클릭 → <b>Load Checkpoint</b> → MODEL은 KSampler(model), CLIP은 CLIP Text Encode 두 개(clip), VAE는 VAE Decode(vae)에 연결 → EmptySD3LatentImage 대신 <b>Empty Latent Image</b>(512) 연결<br><span style="font-size:13px;color:var(--faint)">Load Diffusion Model · Load CLIP · Load VAE · ModelSamplingAuraFlow는 지우거나 Bypass 합니다. KSampler는 아래 노드 설정 표의 SD1.5 값(steps 30, cfg 7.5 등)으로 바꿉니다.</span></li>
         <li>Load Checkpoint에서 <b>DreamShaper → Run</b>, <b>Realistic → Run</b> 해서 비교. Save Image 노드는 Ctrl+C → V로 복제, 노드 연결·해제 연습</li>
       </ol>
       <div class="table-scroll"><table>
@@ -385,7 +388,7 @@
       <div class="practice-title">실습 E — 이미지로 Latent 지정하기</div>
       <ol class="num-steps">
         <li><b>Load Image</b> — 원하는 분위기의 사진 불러오기</li>
-        <li><b>Resize</b>(comfyui_essentials, Stability Matrix → Extension에서 설치) — 8의 배수 크기, Method: Pad(비율이 안 맞는 여백을 채움) / Crop(원본 비율 유지), Multiple_of: 2</li>
+        <li><b>Resize</b>(comfyui_essentials, Stability Matrix → Extension에서 설치) — 8의 배수 크기, method: pad(비율이 안 맞는 곳을 여백으로 채움) / fill / crop(비율을 유지하며 넘치는 곳을 자름), Multiple_of: 2</li>
         <li><b>VAE Encode</b> — Load Image(IMAGE) → pixels, Load Checkpoint(VAE) → vae, LATENT → KSampler(latent_image)</li>
         <li>KSampler <b>denoise</b> 조절 — 낮을수록 원본 이미지와 비슷, 높을수록 프롬프트 쪽 특징만 가져감</li>
         <li>왼쪽 위 아이콘 → File → <b>Save</b>(덮어쓰기) / <b>Save As</b>(다른 이름, 예: Basic)</li>
@@ -417,8 +420,8 @@
     <div class="adjust"><b>조절 구간</b> — 설치·모델 다운로드가 늦는 PC 돕기 / 빠른 수강생은 Seed·Steps·cfg를 바꿔 같은 프롬프트 결과 비교</div>
     <div class="out"><b>오늘 결과물</b> — ComfyUI 설치, Basic 워크플로 저장, DreamShaper·Realistic 비교 이미지, LoRA 적용 전후 비교 이미지</div>
 
-    <nav class="snav"><span style=flex:1></span><span class="nx off"><small>02차시 · 준비 중</small>ControlNet · IPAdapter 기초 실습</span></nav>
-    <div class="d-foot">Maya 7 · 01차시</div>
+    <nav class="snav"><span style=flex:1></span><a class="nx" href="02.html"><small>Project 02 →</small>형태와 분위기 잡기 — ControlNet · IPAdapter</a></nav>
+    <div class="d-foot">Maya 7 · Project 01</div>
   </main>
 </div>
 </body>

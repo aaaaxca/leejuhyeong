@@ -43,6 +43,46 @@ if new_block != block:
 js = new_block + "\nprocess.stdout.write(JSON.stringify(DATA));"
 data = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 
+# 2-1) 별도 번호 항목(Maya) — 허브에는 암호화해서 넣고, 학생 페이지는 평소처럼 만든다
+#   평문 원본: maya.local.json (git에 올리지 않음)
+#   MAYA_PASS=번호 python3 build.py  → 원본(없으면 index.html 암호문을 풀어서)으로 페이지 생성 + 암호문 갱신
+#   번호 없이 실행하면 Maya 페이지는 건드리지 않고 그대로 둔다
+import base64
+MAYA_LOCAL = os.path.join(ROOT, "maya.local.json")
+maya = None
+mpw = os.environ.get("MAYA_PASS")
+em = re.search(r'const EXTRA = "([^"]*)";', src)
+if mpw:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    kdf = lambda salt: PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=300000).derive(mpw.encode())
+    b64 = lambda b: base64.b64encode(b).decode()
+    old_txt = None
+    if em and em.group(1):
+        s_, i_, c_ = [base64.b64decode(x) for x in em.group(1).split(".")]
+        try: old_txt = AESGCM(kdf(s_)).decrypt(i_, c_, None).decode()
+        except Exception: sys.exit("MAYA_PASS 번호가 맞지 않습니다")
+    if os.path.exists(MAYA_LOCAL):
+        maya = json.load(open(MAYA_LOCAL, encoding="utf-8"))
+    elif old_txt:
+        maya = json.loads(old_txt)
+    if maya is not None:
+        for it in maya:
+            if not it.get("key"): it["key"] = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(5))
+            if not it.get("tkey"): it["tkey"] = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(8))
+            for q in it.get("projects", []):  # 강사용 원본(tNN.html)이 있는 프로젝트 표시
+                q.pop("t", None)
+                if it.get("content") and q.get("doc") and os.path.exists(os.path.join(ROOT, "content", it["content"], "t" + q["doc"] + ".html")): q["t"] = True
+        json.dump(maya, open(MAYA_LOCAL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        txt = json.dumps(maya, ensure_ascii=False, separators=(",", ":"))
+        if txt != old_txt:
+            salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+            enc = ".".join(b64(x) for x in (salt, iv, AESGCM(kdf(salt)).encrypt(iv, txt.encode(), None)))
+            src = re.sub(r'const EXTRA = "[^"]*";', f'const EXTRA = "{enc}";', src, count=1)
+            open(HUB, "w", encoding="utf-8").write(src)
+        next(c for c in data if c["id"] == "course")["items"].extend(maya)
+
 css = src[src.index("<style>") + 7: src.index("</style>")]
 fonts = "\n".join(re.findall(r'<link rel="stylesheet"[^>]*>', src))
 e = lambda t: html.escape(str(t or ""), quote=True)
@@ -261,8 +301,9 @@ def course_with_content(it, folder):
     meta = "".join(f"<span>{e(m)}</span>" for m in it.get("meta") or [])
     phases = "".join(f"<span>{e(m)}</span>" for m in it.get("phases") or [])
     projs = it.get("projects") or []
-    cards = "".join(f'<a class="pcard" href="{folder}/{p["doc"]}.html"><span class="pno">{p["doc"]}차시</span><h3>{e(p["title"])}</h3><span class="ps">열기 →</span></a>' if p.get("doc")
-                    else f'<div class="pcard ready"><span class="pno">{i:02d}</span><h3>{e(p["title"])}</h3><span class="ps">준비 중</span></div>' for i, p in enumerate(projs, 1))
+    U = lambda n: f'{it["unit"]} {n}' if it.get("unit") else f"{n}차시"
+    cards = "".join(f'<a class="pcard" href="{folder}/{p["doc"]}.html"><span class="pno">{U(p["doc"])}</span><h3>{e(p["title"])}</h3><span class="ps">열기 →</span></a>' if p.get("doc")
+                    else f'<div class="pcard ready"><span class="pno">{U(f"{i:02d}") if it.get("unit") else f"{i:02d}"}</span><h3>{e(p["title"])}</h3><span class="ps">준비 중</span></div>' for i, p in enumerate(projs, 1))
     ov = open(os.path.join(cdir, "overview.html"), encoding="utf-8").read() if os.path.exists(os.path.join(cdir, "overview.html")) else ""
     inner = f"""  <header>
     {tbar([("홈","../index.html#/"),("수업 과정","../index.html#/course"),(it["title"],None)])}
@@ -274,7 +315,7 @@ def course_with_content(it, folder):
     {f'<a class="files-btn" href="{e(it["files"])}" target="_blank" rel="noopener">실습 파일 받기 <span>→</span></a>' if it.get("files") else ""}
   </header>
   <main>
-    <h2 class="d-sec">차시별 수업</h2>
+    <h2 class="d-sec">{"프로젝트 수업" if it.get("unit") else "차시별 수업"}</h2>
     <div class="pgrid">{cards}</div>
     {f'<div class="phase">{phases}</div>' if phases else ""}
     <div class="doc">{strip_emoji(ov)}</div>
@@ -292,25 +333,42 @@ document.querySelectorAll('.pbox:not(.pbox--ex)').forEach(function(b){
 });
 </script>"""
 
-def session_page(it, idx, folder_name):
+TEACHER_CSS = """
+  .t-badge{display:inline-block;font-size:11px;letter-spacing:.1em;color:#d4a72c;border:1px solid #d4a72c66;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .doc h4.n-sec{color:#d4a72c;font-size:19px;font-weight:700;margin:42px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc .n-sub{color:#5b9bd5;font-weight:700;margin:16px 0 4px}
+  .doc .n-it{color:#6aa87a;font-weight:700;margin:10px 0 2px}
+  .doc .n-l{margin:2px 0;line-height:1.75}
+  .doc .n-star{color:var(--ink);background:var(--panel);border-left:2px solid #d4a72c;padding:6px 10px;margin:10px 0}
+  .doc .n-memo{color:var(--sub);font-size:13.5px;border-left:2px solid var(--line);padding:2px 10px;margin:8px 0}
+  .doc .n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:6px 0 14px}
+  @media(max-width:760px){.doc .n-cols{grid-template-columns:1fr}}
+  .doc .say{font-size:.82em;color:#c58fd6;font-weight:400;margin-left:2px;white-space:nowrap}
+  .doc .say::before{content:"("} .doc .say::after{content:")"}
+  .doc kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel);white-space:nowrap}
+"""
+def session_page(it, idx, folder_name, teacher=False):
     projs = it["projects"]; p = projs[idx]
-    raw = open(os.path.join(ROOT, "content", it["content"], p["doc"] + ".html"), encoding="utf-8").read()
+    U = lambda n: f'{it["unit"]} {n}' if it.get("unit") else f"{n}차시"
+    raw = open(os.path.join(ROOT, "content", it["content"], ("t" if teacher else "") + p["doc"] + ".html"), encoding="utf-8").read()
     h3 = re.search(r"<h3>(.*?)</h3>", raw, re.S); goal = re.search(r'<p class="goal">(.*?)</p>', raw, re.S)
     tags = re.search(r'<div class="tags">(.*?)</div>', raw, re.S)
     body = re.sub(r'<div class="day-head">.*?</div>\s*', "", raw, count=1, flags=re.S)
     body = re.sub(r'<p class="goal">.*?</p>\s*', "", body, count=1, flags=re.S)
     body = re.sub(r'<div class="tags">.*?</div>\s*', "", body, count=1, flags=re.S)
-    prev = projs[idx-1] if idx > 0 and projs[idx-1].get("doc") else None; nxt = projs[idx+1] if idx+1 < len(projs) and projs[idx+1].get("doc") else None
-    nav = '<nav class="snav">' + (f'<a href="{prev["doc"]}.html"><small>← {prev["doc"]}차시</small>{e(prev["title"])}</a>' if prev else "<span style=flex:1></span>") \
-        + (f'<a class="nx" href="{nxt["doc"]}.html"><small>{nxt["doc"]}차시 →</small>{e(nxt["title"])}</a>' if nxt
-           else (f'<span class="nx off"><small>{idx+2:02d}차시 · 준비 중</small>{e(projs[idx+1]["title"])}</span>' if idx+1 < len(projs) else "<span style=flex:1></span>")) + "</nav>"
+    has = lambda q: q.get("doc") and (not teacher or os.path.exists(os.path.join(ROOT, "content", it["content"], "t" + q["doc"] + ".html")))
+    prev = projs[idx-1] if idx > 0 and has(projs[idx-1]) else None; nxt = projs[idx+1] if idx+1 < len(projs) and has(projs[idx+1]) else None
+    up = f"../../index.html#/course/{it['id']}" if teacher else f"../{folder_name}.html"
+    nav = '<nav class="snav">' + (f'<a href="{prev["doc"]}.html"><small>← {U(prev["doc"])}</small>{e(prev["title"])}</a>' if prev else "<span style=flex:1></span>") \
+        + (f'<a class="nx" href="{nxt["doc"]}.html"><small>{U(nxt["doc"])} →</small>{e(nxt["title"])}</a>' if nxt
+           else (f'<span class="nx off"><small>{U(f"{idx+2:02d}")} · 준비 중</small>{e(projs[idx+1]["title"])}</span>' if idx+1 < len(projs) else "<span style=flex:1></span>")) + "</nav>"
     full_t = h3.group(1).strip() if h3 else e(p["title"])
     t_main, _, t_sub = full_t.partition(" — ")
     tag_html = re.sub(r'<span class="tag time">.*?</span>', "", tags.group(1)) if tags else ""
     inner = f"""  <header>
-    {tbar([("홈","../../index.html#/"),("수업 과정","../../index.html#/course"),(it["title"],f"../{folder_name}.html"),(p["doc"]+"차시",None)])}
-    <a class="back" href="../{folder_name}.html">← {e(it["title"])} 전체</a><br>
-    <span class="d-eyebrow">{e(it["title"])} · {p["doc"]}차시</span>
+    {tbar([("홈","../../index.html#/"),("수업 과정","../../index.html#/course"),(it["title"],up),(U(p["doc"]),None)])}
+    <a class="back" href="{up}">← {e(it["title"])} 전체</a><br>
+    <span class="d-eyebrow">{e(it["title"])} · {U(p["doc"])}{'<span class="t-badge">강사용</span>' if teacher else ""}</span>
     <h1 class="d-title">{t_main}</h1>
     {f'<p class="lead d-lead">{t_sub}</p>' if t_sub else ""}
     {f'<p class="goal">{goal.group(1)}</p>' if goal else ""}
@@ -319,9 +377,9 @@ def session_page(it, idx, folder_name):
   <main class="doc">
     {strip_emoji(body)}
     {nav}
-    <div class="d-foot">{e(it["title"])} · {p["doc"]}차시</div>
-  </main>""" + (COPY_JS if 'class="pbox"' in body else "")
-    return shell(f'{p["doc"]}차시 · {p["title"]}', inner)
+    <div class="d-foot">{e(it["title"])} · {U(p["doc"])}</div>
+  </main>""" + (COPY_JS if 'class="pbox"' in body else "") + (f"<style>{TEACHER_CSS}</style>" if teacher else "")
+    return shell(("[강사용] " if teacher else "") + f'{U(p["doc"])} · {p["title"]}', inner)
 
 import shutil
 
@@ -344,8 +402,18 @@ for cat in data:
                 if not it["projects"][i].get("doc"): continue
                 open(os.path.join(d, it["projects"][i]["doc"] + ".html"), "w", encoding="utf-8").write(session_page(it, i, base))
             keep.add(base)
+            if it.get("tkey"):  # 강사용 (별도 key 폴더)
+                tb = f'{it["id"]}-{it["tkey"]}'; td = os.path.join(OUT, tb); os.makedirs(td, exist_ok=True)
+                for f in os.listdir(td): os.remove(os.path.join(td, f))
+                for i in range(len(it["projects"])):
+                    d_ = it["projects"][i].get("doc")
+                    if d_ and os.path.exists(os.path.join(ROOT, "content", it["content"], "t" + d_ + ".html")):
+                        open(os.path.join(td, d_ + ".html"), "w", encoding="utf-8").write(session_page(it, i, base, teacher=True))
+                keep.add(tb)
         else:
             open(os.path.join(OUT, name), "w", encoding="utf-8").write(page(cat, it))
+if maya is None:  # 번호 없이 실행 → 기존 Maya 페이지 유지
+    keep.update(f for f in os.listdir(OUT) if f.startswith("maya"))
 for f in os.listdir(OUT):
     fp = os.path.join(OUT, f)
     if f.endswith(".html") and f not in keep: os.remove(fp)

@@ -26,4 +26,11 @@ SBS아카데미AIX 안산 이주형 학과장의 수업 허브. GitHub Pages로 
 - 학생 페이지에는 허브나 다른 과목으로 가는 링크를 넣지 않는다.
 
 ## 과목 id
-시니어: `ai-basic`, `office-basic` / AI: `prompt`, `agent1`, `agent2`, `biz-agent`, `sns`, `short-drama` / 모션: `ae1`, `ae2`, `pr1`, `pr2` / 편집 디자인: `design-basic`, `design-adv` / CG: `maya1`~`maya8` / 세미나: `ai-draw-move`, `figure`, `zbrush`
+시니어: `ai-basic`, `office-basic` / AI: `prompt`, `agent1`, `agent2`, `biz-agent`, `sns`, `short-drama` / 모션: `ae1`, `ae2`, `pr1`, `pr2` / 편집 디자인: `design-basic`, `design-adv` / CG: `maya1`~`maya8` (아래 "별도 번호 항목") / 세미나: `ai-draw-move`, `figure`, `zbrush`
+
+## 별도 번호 항목 (Maya)
+- Maya 과목(maya1~8)은 허브 DATA에 없고, `index.html`의 `const EXTRA`에 **암호화**되어 있다. 허브 입장 창에 별도 번호를 넣거나 `#/unlock`으로 들어가야 수업 과정에 나타난다.
+- 평문 원본은 `maya.local.json`(gitignore, 저장소에 올리지 않음).
+- Maya 작업이 아니면 그냥 `python3 build.py` — Maya 학생 페이지(`c/maya*`)는 그대로 유지된다.
+- Maya를 고칠 때는 사용자에게 번호를 물어 `MAYA_PASS=번호 python3 build.py` (maya.local.json이 없으면 암호문을 풀어 만들어 줌). Maya 과목 정보 수정은 maya.local.json에서 한다.
+- 번호·평문을 커밋·응답에 남기지 않는다.

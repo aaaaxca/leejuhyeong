@@ -267,25 +267,6 @@ const DATA = [
       { title:"AI 종합 응용", doc:"16" },
 
     ] },
-    // ── CG · Maya
-    { id:"maya1", key:"hsw0h", group:"CG · Maya", icon:"cube", title:"Maya 1", tags:["CG"], desc:"인터페이스 · 폴리곤 모델링 기초", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya2", key:"3ayh6", group:"CG · Maya", icon:"cube", title:"Maya 2", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya3", key:"fhef2", group:"CG · Maya", icon:"cube", title:"Maya 3", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya4", key:"4y05w", group:"CG · Maya", icon:"cube", title:"Maya 4", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya5", key:"w57kv", group:"CG · Maya", icon:"cube", title:"Maya 5", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya6", key:"z3evm", group:"CG · Maya", icon:"cube", title:"Maya 6", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
-    { id:"maya7", key:"vtaxa", group:"CG · Maya", icon:"cube", title:"Maya 7", tags:["CG"], subtitle:"AI Creator CG — ComfyUI로 콘셉트 이미지부터 3D·영상까지", desc:"작업한 3D 데이터를 바탕으로 ComfyUI로 다양한 이미지를 만들고, 3D 작업에 필요한 에셋·모델링·텍스처를 AI로 뽑아 작업을 돕습니다. 마지막엔 SF 우주 탐사 세계관의 인물 한 명을 정해 이미지부터 영상까지 완성합니다.", meta:["9차시"], content:"maya7", status:"wip", teacher:"", student:"", projects:[
-      { title:"ComfyUI(Stability Matrix) — 설치와 기본 노드·Checkpoint·LoRA", doc:"01" },
-      { title:"ControlNet · IPAdapter 기초 실습" },
-      { title:"ControlNet · IPAdapter 활용 — Inpaint" },
-      { title:"Upscale — 해상도 높이기" },
-      { title:"캐릭터 시트 — 여러 각도 이미지와 LoRA 학습" },
-      { title:"MECHA — 콘셉트 디자인" },
-      { title:"3D 모델링 · 텍스처 (GrAIBox)" },
-      { title:"영상 제작 — Runway · Sora" },
-      { title:"SF 우주 탐사 프로젝트 — 세계관부터 영상까지" },
-    ] },
-    { id:"maya8", key:"ywu4b", group:"CG · Maya", icon:"cube", title:"Maya 8", tags:["CG"], desc:"", status:"plan", teacher:"", student:"", projects:[] },
   ]},
   { id:"seminar", title:"세미나", desc:"원데이 · 단기 세미나", icon:"mic", items:[
     { id:"ai-draw-move", key:"0wcfv", icon:"draw", title:"AI가 그리고, 내가 움직인다", tags:[], desc:"", status:"plan", teacher:"", student:"", projects:[] },
@@ -298,6 +279,7 @@ const DATA = [
   ]},
   { id:"report", title:"보고서", desc:"보고 자료 PDF · Google 드라이브", icon:"doc", href:"https://drive.google.com/drive/folders/1Ia4LXKDsKZPwEP6oywyVOafAB_2lGRPt", items:[] },
 ];
+const EXTRA = "FBH/5tEdxLUQY84HNf3mRQ==.7TATRiBe0d3zxKl1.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";  /* 별도 번호로 여는 항목(암호화) — build.py가 채움 */
 /* ================================================================== */
 
 const ICONS = {
@@ -375,7 +357,7 @@ function askPin(cat, go){
   el.addEventListener("input",async()=>{
     el.value=el.value.replace(/\D/g,"").slice(0,4);
     if(el.value.length===4){
-      if(await sha(el.value)===cat.lock){ unlockedCat=cat.id; close(); go(); }
+      if(await sha(el.value)===cat.lock || (cat.alt && await cat.alt(el.value))){ unlockedCat=cat.id; close(); go(); }
       else{ const g=m.querySelector(".pins"); g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake");
         m.querySelector(".err").textContent="번호가 맞지 않습니다"; el.value=""; el.focus(); }
     }
@@ -383,16 +365,37 @@ function askPin(cat, go){
   el.addEventListener("keydown",e=>{ if(e.key==="Escape" && cat.closable!==false) close(); });
 }
 
+/* 별도 번호 항목: 맞는 번호면 복호화해서 수업 과정에 추가 */
+async function openExtra(pin){
+  if(!EXTRA || !(window.crypto && crypto.subtle)) return false;
+  try{
+    const [s,i,c] = EXTRA.split(".").map(b=>Uint8Array.from(atob(b),ch=>ch.charCodeAt(0)));
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:s, iterations:300000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const txt = new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:i}, key, c));
+    addExtra(txt); try{ sessionStorage.setItem("x-ok", txt) }catch(e){}
+    return true;
+  }catch(e){ return false; }
+}
+function addExtra(txt){
+  const cat = DATA.find(c=>c.id==="course"); if(!cat) return;
+  JSON.parse(txt).forEach(it=>{ if(!cat.items.some(x=>x.id===it.id)) cat.items.push(it); });
+}
+try{ const t=sessionStorage.getItem("x-ok"); if(t) addExtra(t); }catch(e){}
+
 function route(){
   const [catId, itemId] = curHash().replace(/^#\/?/,"").split("/").filter(Boolean);
   const cat = DATA.find(c=>c.id===catId);
   const item = cat && cat.items.find(i=>i.id===itemId);
   window.scrollTo(0,0);
+  if(catId==="unlock"){
+    return askPin({title:"이주형 클래스", lock:"-", alt:openExtra}, ()=>{ hubOpen = true; try{ sessionStorage.setItem("hub-ok","1") }catch(e){} location.hash = "#/course"; });
+  }
   if(!hubOpen){
     $("#head").innerHTML = ""; $("#view").innerHTML = "";
-    return askPin({title:"이주형 클래스", lock:HUB_LOCK, closable:false}, ()=>{ hubOpen = true; try{ sessionStorage.setItem("hub-ok","1") }catch(e){} route(); });
+    return askPin({title:"이주형 클래스", lock:HUB_LOCK, alt:openExtra, closable:false}, ()=>{ hubOpen = true; try{ sessionStorage.setItem("hub-ok","1") }catch(e){} route(); });
   }
-  if(item && item.key){ location.href = `c/${item.id}-${item.key}.html`; return; }
+  if(item && item.key && !item.tkey){ location.href = `c/${item.id}-${item.key}.html`; return; }
   if(item) return viewItem(cat, item);
   if(cat) return viewCat(cat);
   viewHome();
@@ -421,9 +424,12 @@ function viewCat(cat){
         ? `<a class="card" href="${esc(it.ppt)}" target="_blank" rel="noopener">${head}<span class="more">PPT 열기 ↗</span>${meta(it)}</a>`
         : `<div class="card">${head}<span class="more">PPT 준비중</span>${meta(it)}</div>`;
     }
+    if(it.key && it.tkey){
+      return `<a class="card" href="#/${cat.id}/${it.id}">${head}<span class="more">강사용 · 수강생용 ${(it.projects||[]).filter(p=>p.doc).length}개 →</span></a>`;
+    }
     if(it.key){
       const u = `c/${it.id}-${it.key}.html`;
-      return `<a class="card" href="${u}">${head}<span class="more">${(it.projects||[]).length ? (it.content?"차시":"수업 자료")+" "+(it.projects||[]).length+"개 →" : "페이지 열기 →"}</span>${meta(it)}
+      return `<a class="card" href="${u}">${head}<span class="more">${(it.projects||[]).length ? (it.content?(it.unit?"프로젝트":"차시"):"수업 자료")+" "+(it.projects||[]).length+"개 →" : "페이지 열기 →"}</span>${meta(it)}
         <button class="btn copy" style="margin-top:10px" data-copy="${esc(abs(u))}">학생용 링크 복사</button></a>`;
     }
     return `<a class="card" href="#/${cat.id}/${it.id}">${head}<span class="more">프로젝트 ${(it.projects||[]).length}개 →</span>${meta(it)}</a>`;
@@ -448,15 +454,19 @@ function viewItem(cat, it){
   let ps = it.projects||[], sample = false;
   if(!ps.length){ ps = [{title:"프로젝트 1"},{title:"프로젝트 2"}]; sample = true; }
   const pcard = (p,i)=>{
+    if(p.doc && it.key && it.tkey){
+      const u = `c/${it.id}-${it.key}/${p.doc}.html`, t = `c/${it.id}-${it.tkey}/${p.doc}.html`;
+      return `<div class="pcard"><span class="pno">${it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"")}</span><h3>${esc(p.title)}</h3><div class="row" style="margin-top:10px">${linkBtn(p.t?t:"","강사용",true)}${linkBtn(u,"수강생용",false)}</div></div>`;
+    }
     if(p.doc && it.key){
       const u = `c/${it.id}-${it.key}/${p.doc}.html`;
-      return `<a class="pcard" href="${u}" target="_blank" rel="noopener"><span class="pno">${pad(i+1)}${it.content?"차시":""}</span><h3>${esc(p.title)}</h3><span class="ps">열기 ↗</span></a>`;
+      return `<a class="pcard" href="${u}" target="_blank" rel="noopener"><span class="pno">${it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"")}</span><h3>${esc(p.title)}</h3><span class="ps">열기 ↗</span></a>`;
     }
     const ready = !p.teacher && !p.student;
     if(ready) return `<div class="pcard ready ${sample?'sample':''}"><span class="pno">${pad(i+1)}</span><h3>${esc(p.title)}</h3><span class="ps">${sample?'예시 · 내용 없음':'준비 중'}</span></div>`;
     return `<div class="pcard"><span class="pno">${pad(i+1)}</span><h3>${esc(p.title)}</h3>${p.desc?`<span class="ps" style="margin-top:0">${esc(p.desc)}</span>`:""}${linkRow(p)}</div>`;
   };
-  $("#view").innerHTML = `<h2 class="d-sec">${it.content?"차시별 수업":"수업 자료"}</h2><div class="pgrid">${ps.map(pcard).join("")}</div>
+  $("#view").innerHTML = `<h2 class="d-sec">${it.content?(it.unit?"프로젝트 수업":"차시별 수업"):"수업 자료"}</h2><div class="pgrid">${ps.map(pcard).join("")}</div>
     <div class="d-foot">${esc(["SBS아카데미컴퓨터AIX학원", it.title, it.subtitle].filter(Boolean).join(" · "))}</div>`;
 }
 

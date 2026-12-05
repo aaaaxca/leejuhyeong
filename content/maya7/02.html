@@ -1,0 +1,128 @@
+<div class="day-head"><span class="day-num">Project 02</span><h3>형태와 분위기 잡기 — ControlNet · IPAdapter</h3></div>
+    <p class="goal">사진 한 장에서 선·포즈·깊이를 뽑아 그대로 따라 그리게 하고(ControlNet), 참고 이미지의 분위기와 얼굴 느낌을 가져와(IPAdapter) 원하는 이미지에 가깝게 만듭니다.</p>
+    <div class="tags"><span class="tag src">ComfyUI · Realistic Vision V6.0 · ControlNet · IPAdapter</span></div>
+
+    <h4>이론</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>ControlNet</th><th>IPAdapter</th></tr></thead>
+      <tbody>
+        <tr><td>공식 설명</td><td>2023년 스탠퍼드 연구진(Lvmin Zhang 등)이 발표. 이미 학습된 Stable Diffusion 모델은 그대로 두고, 선·포즈·깊이 같은 <b>조건 이미지</b>를 함께 넣어 생성을 제어하는 신경망 구조</td><td>2023년 Tencent AI Lab이 발표. 텍스트 프롬프트처럼 <b>이미지를 프롬프트로</b> 쓸 수 있게 해 주는 가벼운 어댑터. 텍스트와 이미지를 함께 넣을 수 있다</td></tr>
+        <tr><td>가져오는 것</td><td><b>형태</b> — 외곽선, 포즈, 깊이, 구도</td><td><b>느낌</b> — 스타일, 분위기, 색감, 얼굴 인상</td></tr>
+        <tr><td>한 줄 정리</td><td>"이 모양대로 그려"</td><td>"이 사진 같은 느낌으로 그려"</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">다운로드는 필요한 실습에서만</div><p>ControlNet·IPAdapter 모델은 용량이 커서 수업 중에 한꺼번에 받으면 오래 걸립니다. 각 실습의 준비물에 적힌 것만, 왜 필요한지 확인하고 받으세요. 실습실 PC에는 미리 받아 두었습니다.</p></div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 기본 워크플로 만들기</div>
+      <ol class="num-steps">
+        <li>새 워크플로 → <b>Load Checkpoint</b>: realisticVision</li>
+        <li><b>CLIP Text Encode</b> 두 개(긍정·부정, 노드 색을 다르게) → Load Checkpoint의 CLIP 연결<br>긍정: <code>masterpiece, best quality, a pretty woman, cloth</code> / 부정: <code>text, watermark, low quality</code></li>
+        <li><b>Empty Latent Image</b>: W 728 · H 1024</li>
+        <li><b>KSampler</b>: control after generate randomize · steps 30 · cfg 7 · sampler dpmpp_sde · scheduler karras</li>
+        <li><b>VAE Decode</b>(Load Checkpoint의 VAE) → <b>Save Image</b> → Run</li>
+      </ol>
+    </div>
+
+    <h4>sampler와 scheduler</h4>
+    <p>KSampler는 노이즈를 여러 번에 나눠 걷어 내며 그림을 만듭니다. <b>sampler(샘플러)</b>는 한 번 걷어 낼 때 <b>어떤 계산법</b>으로 할지, <b>scheduler(스케줄러)</b>는 매 단계에서 <b>얼마만큼</b> 걷어 낼지 정합니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>이름</th><th>읽는 법</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td>euler</td><td>오일러</td><td>가장 기본, 빠르고 단순</td></tr>
+        <tr><td>euler_ancestral</td><td>오일러 앤세스트럴</td><td>단계마다 노이즈를 조금 다시 섞음. steps를 바꾸면 그림이 크게 달라짐</td></tr>
+        <tr><td>dpmpp_2m</td><td>디피엠 플러스플러스 투엠</td><td>적은 단계로도 선명하고 세밀. steps를 바꿔도 그림이 안정적</td></tr>
+        <tr><td>dpmpp_sde</td><td>디피엠 플러스플러스 에스디이</td><td>노이즈를 섞어 가며 계산 → 자연스럽고 부드러움. 대신 약 2배 느림</td></tr>
+        <tr><td>karras (scheduler)</td><td>카라스</td><td>뒤로 갈수록 조금씩 걷어 내 마무리 디테일이 좋음. 연구자 Tero Karras의 이름</td></tr>
+        <tr><td>normal · simple</td><td>노멀 · 심플</td><td>고르게 걷어 냄. Z-Image 같은 최신 모델 기본값</td></tr>
+      </tbody>
+    </table></div>
+    <p>SD1.5 실사에서는 <b>dpmpp_2m + karras</b>(선명함) 또는 <b>dpmpp_sde + karras</b>(자연스러움)가 무난합니다.</p>
+    <div class="callout"><div class="callout-label">randomize로 고른 그림이 fixed에서 바뀔 때</div><p>control after generate는 이름 그대로 <b>생성이 끝난 뒤</b> seed를 바꿉니다. randomize로 마음에 드는 그림이 나왔을 때 화면의 seed는 <b>이미 다음 번호</b>로 바뀐 상태라, 그대로 fixed로 돌리면 다른 그림이 나옵니다.<br>
+    해결 ① <b>설정(톱니바퀴) → Comfy → Widget control mode → Before</b>로 바꾸면 생성 <b>전에</b> seed가 바뀌어, 화면 번호 = 방금 쓴 번호가 됩니다.<br>
+    해결 ② 마음에 든 이미지 파일(output 폴더)을 ComfyUI 화면에 <b>끌어다 놓으면</b> 그때의 워크플로와 seed가 그대로 불러와집니다 → fixed로 바꾸고 이어서 작업.</p></div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 B — Canny: 외곽선 따라 그리기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>ComfyUI's ControlNet Auxiliary Preprocessors</b> <span class="meta">· Stability Matrix → Extensions. 사진을 ControlNet이 읽는 선·포즈·깊이 이미지로 바꿔 주는 전처리 노드 모음 (B·C·D에서 모두 사용)</span></li>
+        <li><b>ComfyUI Essentials</b> <span class="meta">· Project 01에서 설치. Image Resize 노드</span></li>
+        <li><b>ControlNet 모델 Canny (SD1.5)</b> <span class="meta">· Model Browser → Hugging Face → ControlNets. 선 이미지를 읽고 그 모양대로 그리게 하는 모델</span></li>
+        <li><b>CG Use Everywhere</b> (선택) <span class="meta">· Anything Everywhere 노드. VAE처럼 여러 곳에 들어가는 선을 자동으로 이어 줘 화면이 깔끔해짐</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li><b>Load Image</b> → 사진 불러오기 → <b>Image Resize</b>: 원본 크기 ÷ 5 정도(8의 배수), method <b>fill / crop</b>, multiple_of 2</li>
+        <li><b>Canny Edge</b> → Image Resize와 연결 → <b>Preview Image</b>로 선 이미지 확인</li>
+        <li><b>Load ControlNet Model</b>: canny 선택</li>
+        <li><b>Apply ControlNet</b>: control_net ← Load ControlNet Model, image ← Canny, positive·negative ← CLIP Text Encode, vae ← Load Checkpoint의 VAE(또는 Anything Everywhere)</li>
+        <li>Apply ControlNet의 positive·negative → KSampler → Run</li>
+        <li>노드를 묶어 Group: <b>Canny</b></li>
+      </ol>
+      <p>Empty Latent Image 크기는 Canny에 쓰는 이미지와 같게 맞춥니다. 선이 너무 강하게 따라가면 Apply ControlNet <b>strength 0.5</b>로 낮춥니다. 긍정에 <code>fully clothed</code>, 부정에 <code>nude</code>를 넣어 둡니다.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 C — OpenPose: 포즈 따라 그리기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>ControlNet 모델 OpenPose (SD1.5)</b> <span class="meta">· 사람의 관절 뼈대(머리·어깨·팔·다리 점)를 읽고 그 포즈대로 그리게 하는 모델</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li>Load Image · Image Resize 복제(크기 ÷ 4)</li>
+        <li><b>OpenPose Pose</b> → Image Resize 연결 → Preview Image로 뼈대 확인</li>
+        <li>Load ControlNet Model: openpose / Apply ControlNet 연결은 B와 같음 → Group: <b>OpenPose</b></li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 D — Depth: 깊이 따라 그리기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>ControlNet 모델 Depth (SD1.5)</b> <span class="meta">· 가까운 곳은 밝게, 먼 곳은 어둡게 표시한 깊이 이미지를 읽고 공간 배치대로 그리게 하는 모델</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li>Load Image · Image Resize 복제(크기 ÷ 4)</li>
+        <li><b>Depth Anything</b> → Image Resize 연결 → Preview Image로 깊이 이미지 확인 (처음 실행은 오래 걸림)</li>
+        <li>Load ControlNet Model: depth / Apply ControlNet 연결 → Group: <b>Depth</b></li>
+        <li>프롬프트에 배경(<code>sea</code>, <code>forest</code>)·옷(<code>cropped tank top</code>, <code>earth-tone sweater</code>)을 바꿔 보고 LoRA도 추가</li>
+      </ol>
+      <p>팔 등이 이상하게 나오면 화면을 캡처해서 사용한 모델·프롬프트와 함께 ChatGPT에 보여 주고 고칠 프롬프트를 물어봅니다.</p>
+    </div>
+
+    <div class="callout callout--warning"><div class="callout-label">주의 — 참고 이미지를 여러 개 함께 쓸 때</div><p>
+    Canny · OpenPose · Depth · IPAdapter는 모두 <b>같은 캔버스에 동시에</b> "여기는 이렇게 생겨야 한다"고 명령합니다. 명령끼리 어긋나면 AI가 둘을 억지로 합치다 몸이 꼬입니다. (예: 상반신 사진의 Canny + 전신 사진의 OpenPose → 골반이 두 개, 다리 자리에 손)<br>
+    1. 함께 쓰는 참고 이미지들은 <b>구도(상반신 / 전신)와 카메라 각도를 맞춥니다.</b> 가장 쉬운 방법은 같은 사진에서 뽑는 것<br>
+    2. Empty Latent와 참고 이미지의 <b>가로:세로 비율을 같게</b> 합니다. 비율이 다르면 ComfyUI가 참고 이미지의 가운데를 잘라 맞추기 때문에 머리·발이 잘리거나 위치가 어긋납니다<br>
+    3. <b>Image Resize</b>는 참고 이미지를 <b>Empty Latent와 같은 크기·비율로 맞출 때</b> 씁니다(클 때 줄이는 용도만이 아님). method <code>pad</code>는 남는 곳을 빈 여백으로 채우는데, 그 여백도 조건으로 읽히므로 <code>fill / crop</code>이 안전합니다<br>
+    4. 프롬프트도 같은 편을 들게 합니다 — 전신이면 <code>full body, standing</code>, 상반신이면 <code>upper body</code><br>
+    5. <b>하나씩 켜서 확인한 뒤 합칩니다.</b> 다른 그룹은 Ctrl+B로 끄고 Canny만 → OpenPose만 → 함께<br>
+    6. 두 개를 같이 쓸 때는 각각 Apply ControlNet <b>strength 0.5~0.7</b>, 보조 쪽은 <b>end_percent 0.5</b>(앞부분 구도만 잡고 뒤는 자유롭게)<br>
+    7. 부정 프롬프트로는 이런 구조 문제를 고칠 수 없습니다. 조건부터 맞추고, 보조로만 씁니다</p></div>
+    <div class="pbox"><div class="pbox-label">몸이 이상할 때 부정 프롬프트 (보조)</div><pre>extra arms, extra legs, extra limbs, fused legs, missing legs, extra hands, bad anatomy, deformed</pre></div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 E — IPAdapter: 참고 이미지의 분위기·얼굴 가져오기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>ComfyUI_IPAdapter_plus</b> <span class="meta">· Extensions. IPAdapter를 ComfyUI에서 쓰게 해 주는 노드 모음</span></li>
+        <li><b>IP Adapter SD 1.5</b> <span class="meta">· Model Browser → Hugging Face → IP Adapters. 이미지에서 뽑은 특징을 그림에 넣어 주는 어댑터 모델</span></li>
+        <li><b>CLIP Vision H</b> <span class="meta">· 참고 이미지를 보고 특징을 숫자로 읽어 내는 "이미지 통역사". IPAdapter가 이 값을 받아 씀</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li>Load Image(분위기·얼굴을 따라 할 사진) → Image Resize</li>
+        <li><b>IPAdapter Model Loader</b>: ip-adapter_sd15 / <b>Load CLIP Vision</b>: clip_vision_h</li>
+        <li><b>IPAdapter Advanced</b>: ipadapter ← Model Loader, image ← Image Resize, clip_vision ← Load CLIP Vision, model ← Load Checkpoint(또는 Load LoRA)의 MODEL</li>
+        <li>IPAdapter Advanced의 MODEL → KSampler의 model → Run → Group: <b>IPAdapter</b></li>
+        <li>LoRA(Hand Detail · Real Face · More Details) 추가 후 다시 Run</li>
+      </ol>
+      <div class="table-scroll"><table>
+        <thead><tr><th>설정</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>weight</td><td>참고 이미지를 얼마나 따를지</td></tr>
+          <tr><td>combine_embeds</td><td>concat: 얼굴에 집중 / average: 전체 느낌</td></tr>
+          <tr><td>embeds_scaling</td><td>K+mean(V) w/ C penalty — 특징점을 쓰되 한쪽 값에 치우치지 않게</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="callout"><div class="callout-label">얼굴이 한쪽 인종으로만 나올 때</div><p>기본 노드만 써도 프롬프트에 인종을 적지 않으면 모델은 <b>자기가 학습한 대로</b> 얼굴을 채웁니다. 먼저 Load Checkpoint의 <b>ckpt_name</b>이 수업용 모델(realisticVision)인지 확인하세요. 다른 실사 모델이 선택돼 있거나 버전이 다르면 기본 얼굴이 달라집니다.<br>원하는 쪽이 있으면 프롬프트에 직접 적습니다(예: <code>korean woman</code>, <code>european woman</code>). ControlNet·IPAdapter·얼굴 LoRA를 더하면 참고 사진과 LoRA의 얼굴도 영향을 줍니다.</p></div>
+
+    <div class="adjust"><b>조절 구간</b> — 모델 다운로드가 늦은 PC 돕기 / 빠른 수강생은 Canny + OpenPose를 함께 연결(Apply ControlNet 두 개를 이어서)</div>
+    <div class="out"><b>오늘 결과물</b> — Canny · OpenPose · Depth · IPAdapter 그룹이 있는 워크플로, 같은 프롬프트로 만든 비교 이미지 4장</div>

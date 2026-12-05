@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[강사용] Project 02 · 형태와 분위기 잡기 — ControlNet · IPAdapter · 이주형 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0e0e0f; --panel:#161617; --ink:#ecebe7; --sub:#9b9a96; --faint:#68676a; --line:#262628;
+    --accent:#e6e3dc; --accent-ink:#0e0e0f;
+    --c-plan:#7d7d80; --c-wip:#c29a5c; --c-live:#7fa487; --c-done:#8e9db5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+  header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:14px;letter-spacing:.01em}
+  .crumb a{color:var(--sub);text-decoration:none} .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:8px 0 0;font-size:14px}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+
+  /* 1단계: 세로 카테고리 */
+  .cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .ic{display:inline-grid;place-items:center;color:var(--sub)}
+  .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .cat .ic{width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:.2s}
+  .cat:hover .ic{color:var(--ink);border-color:var(--sub)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .card .ic{width:22px;height:22px}
+  .lead-ic{width:28px;height:28px;margin-bottom:14px;color:var(--sub)}
+  .cat{display:grid;grid-template-columns:64px 1fr auto 24px;align-items:center;gap:20px;text-decoration:none;color:inherit;
+    padding:32px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+  .cat:hover{background:var(--panel)}
+  .cat .num{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .cat h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .cat p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .cat .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+  .cat .arr{color:var(--faint);transition:transform .2s}
+  .cat:hover .arr{transform:translateX(4px);color:var(--ink)}
+
+  /* 2·3단계 카드 */
+  .grp{margin-bottom:44px}
+  .grp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grp-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .grp-head span{font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;
+    display:flex;flex-direction:column;gap:8px;min-height:168px;color:inherit;text-decoration:none;transition:border-color .2s}
+  a.card:hover{border-color:var(--sub)}
+  .no{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--sub)}
+  .card .more{font-size:12px;color:var(--faint)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+  .tag{color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st.plan{color:var(--c-plan)} .st.wip{color:var(--c-wip)} .st.live{color:var(--c-live)} .st.done{color:var(--c-done)}
+  .row{display:flex;gap:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--sub)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+  .btn.copy{flex:0 0 auto}
+  .empty{color:var(--sub);font-size:14px;padding:40px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+
+
+  /* 번호 잠금 */
+  .pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;backdrop-filter:blur(2px)}
+  .pin-modal.on{display:flex}
+  .gate{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 24px 12px;width:min(260px,100%);text-align:center;position:relative}
+  .gate h4{margin:0 0 2px;font-size:14px;font-weight:600}
+  .gate .x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gate p{color:var(--sub);font-size:12px;margin:0 0 14px}
+  .pins{display:flex;gap:6px;justify-content:center}
+  .pins input{width:140px;height:34px;text-align:center;font:inherit;font-size:14px;letter-spacing:.12em;padding-left:.12em;border:1px solid var(--line);
+    border-radius:6px;background:var(--panel);color:var(--ink);outline:none}
+  .pins input:focus{border-color:var(--sub)}
+  .gate .err{color:#d08a7c;font-size:11px;height:16px;margin-top:8px}
+  .shake{animation:sh .35s}
+  @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .cat .lock{font-size:12px;color:var(--faint)}
+
+  /* 3단계: 과정 상세 */
+  .d-eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .d-title{font-size:36px}
+  .d-title .sub{color:var(--sub);font-weight:500}
+  .d-lead{max-width:560px;font-size:15px;line-height:1.75;margin-top:14px}
+  .d-sec{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0 0 18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;min-height:112px;
+    display:flex;flex-direction:column;gap:6px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s}
+  .pcard .pno{font-size:11px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pcard h3{margin:0;font-size:15px;font-weight:600}
+  .pcard .ps{margin-top:auto;font-size:12px;color:var(--faint)}
+  .pcard.ready{border-style:dashed;background:transparent}
+  .pcard.ready h3{color:var(--sub);font-weight:500}
+  .pcard.sample{opacity:.55}
+  a.pcard:hover{border-color:var(--sub)}
+  .pcard .row{margin-top:auto}
+  .pcard .btn{font-size:12px;padding:6px 8px}
+  .d-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+  @media (max-width:860px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:460px){ .pgrid{grid-template-columns:1fr} .d-title{font-size:27px} }
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 72px} h1{font-size:24px}
+    .cat{grid-template-columns:40px 1fr 16px;gap:12px;padding:24px 4px} .cat .ic{width:40px;height:40px;padding:10px} .cat .cnt{display:none} .cat h2{font-size:18px}
+  }
+
+  .stu header{margin-bottom:40px}
+  a.pcard{cursor:pointer}
+  a.pcard .ps{color:var(--sub)}
+  .notice{color:var(--sub);font-size:14px;padding:32px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--sub)}
+  .meta-row span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);margin:0 8px 2px 0;vertical-align:middle}
+  .phase{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--sub)}
+  .phase span{border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .doc{font-size:15px;line-height:1.8;word-break:keep-all}
+  .doc p{margin:0 0 1em} .doc ul{margin:0 0 1em;padding-left:1.2em} .doc li{margin-bottom:.4em}
+  .doc b,.doc strong{color:var(--ink);font-weight:600}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1em .4em}
+  .hub-section{margin:56px 0 0}
+  .hub-section-head{margin-bottom:16px}
+  .hub-section-head h2{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0}
+  .hub-section-head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .doc table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .doc th,.doc td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .doc th{background:var(--panel);font-weight:600;color:var(--sub);font-size:13px;white-space:nowrap}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc .ok{color:var(--c-live);font-weight:600}
+  .callout{border:1px solid var(--line);border-left:2px solid var(--sub);background:var(--panel);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout-label{font-weight:600;margin-bottom:6px}
+  .callout--tip{border-left-color:var(--c-done)} .callout--tip .callout-label{color:var(--c-done)}
+  .callout--warning{border-left-color:#d08a7c}
+  .goal{font-size:15px;color:var(--sub);max-width:640px;line-height:1.75;margin:14px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tags .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+  .tags .tag.time{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc h4{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:0 0 10px}
+  .practice-card{border:1px solid var(--line);border-left:3px solid var(--c-wip);border-radius:8px;background:var(--panel);padding:18px 20px;margin:16px 0}
+  .practice-title{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--c-wip)}
+  .practice-card>p{margin:0;font-size:14px;color:var(--sub)}
+  .practice-prep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}
+  .practice-prep .prep-label{font-weight:600;margin-bottom:4px;color:var(--sub)}
+  .practice-prep ul{list-style:none;padding:0;margin:0} .practice-prep li{margin:0 0 .2em}
+  .practice-prep .meta{display:inline;color:var(--faint);border:0;padding:0;margin:0;font-size:inherit}
+  .adjust,.out{border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--sub)}
+  .adjust{border:1px dashed var(--line)}
+  .out{background:var(--panel);border:1px solid var(--line)}
+  .doc .timeline{list-style:none;margin:20px 0 8px;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .doc .timeline li{position:relative;margin:0 0 30px}
+  .timeline li:last-child{margin-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-wip);box-shadow:0 0 0 4px var(--bg,#fff)}
+  .tl-year{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--c-wip);letter-spacing:.02em}
+  .tl-title{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin:6px 0 6px}
+  .timeline p{margin:0;color:var(--sub);font-size:14.5px}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin:20px 0 28px}
+  .concept-list{display:flex;flex-direction:column;gap:8px}
+  .concept-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
+  .concept-card:last-child{border-color:color-mix(in srgb,var(--c-wip) 45%,var(--line))}
+  .cc-name{font-weight:600;color:var(--ink);font-size:15px}
+  .concept-card:last-child .cc-name{color:var(--c-wip)}
+  .cc-name small{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+  .concept-card p{margin:3px 0 4px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .cc-ex{font-size:12.5px;color:var(--faint)}
+  @media (max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-grid figure{max-width:360px;margin:0 auto}}
+  .doc ol.steps{margin:12px 0 0;padding-left:1.3em;font-size:14px;color:var(--sub)}
+  .doc ol.steps li{margin-bottom:.55em}
+  .doc ol.steps b{color:var(--ink)}
+  .sec-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:22px 0 8px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sec-nav a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--panel);white-space:nowrap;flex-shrink:0}
+  .sec-nav a:hover{color:var(--ink);border-color:var(--sub)}
+  .sec-nav a span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .doc h2.sec-head{display:flex;align-items:center;gap:12px;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:500;color:var(--ink);margin:64px 0 16px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  .doc .sec-nav + h2.sec-head{border-top:0;padding-top:0;margin-top:44px}
+  .sec-num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);background:color-mix(in srgb,var(--c-wip) 10%,transparent)}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:6px;padding:3px 10px;vertical-align:middle}
+  .dl-btn::before{content:"↓"}
+  .dl-btn:hover{background:color-mix(in srgb,var(--c-wip) 14%,transparent)}
+  .files-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:8px;padding:9px 16px;background:color-mix(in srgb,var(--c-wip) 8%,transparent)}
+  .files-btn:hover{background:color-mix(in srgb,var(--c-wip) 16%,transparent)}
+  .prep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 16px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:14px}
+  .pb-label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-right:2px}
+  .pb-label::before{content:"";width:15px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pb-label::after{content:":";margin-left:-3px}
+  .pb-item{display:inline-flex;align-items:baseline;gap:6px}
+  .pb-num{color:var(--ink);font-weight:600}
+  .pb-item b{color:var(--ink);font-weight:600}
+  .pb-item small{color:var(--faint);font-size:12px}
+  .pb-sep{color:var(--faint)}
+  .doc .hl,.doc b.hl,.doc code.hl{color:var(--c-wip)}
+  .doc code.hl{border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc ol.num-steps{list-style:none;counter-reset:ns;margin:8px 0 12px;padding:0}
+  .doc ol.num-steps>li{counter-increment:ns;position:relative;padding:6px 0 6px 52px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .doc ol.num-steps>li::before{content:counter(ns,decimal-leading-zero);position:absolute;left:0;top:6px;width:30px;padding-right:10px;border-right:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.95;color:var(--faint);text-align:left}
+  .doc ol.num-steps b{color:var(--ink)}
+  .doc ol.sub-steps{list-style:none;counter-reset:ss;margin:8px 0 6px;padding:0}
+  .doc ol.sub-steps li{counter-increment:ss;position:relative;padding:3px 0 3px 26px;font-size:14px}
+  .doc ol.sub-steps li::before{content:counter(ss) ")";position:absolute;left:4px;color:var(--faint);font-size:12.5px}
+  .doc ol.num-steps .meta{display:block;font-size:12.5px;color:var(--faint);margin-top:4px;border:0;padding:0}
+  .step-group{margin:18px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc p.note{font-size:13px;color:var(--faint);margin:2px 0 14px}
+  .duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .duo-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+  .duo-title{font-weight:600;color:var(--c-wip);margin-bottom:6px}
+  .duo-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+  .duo-card p.duo-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:640px){.duo-cards{grid-template-columns:1fr}}
+  .pbox{position:relative;margin:10px 0 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,black)}
+  .pbox-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);padding:8px 14px 0}
+  .pbox pre{margin:0;padding:10px 70px 12px 14px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--ink)}
+  .pbox-copy{position:absolute;top:7px;right:8px;font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
+  .pbox-copy:hover{color:var(--ink);border-color:var(--sub)}
+  .pbox-copy.ok{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .pbox .nc{color:var(--faint);font-size:12.5px;margin-left:6px;user-select:none}
+  .result-box{margin:-4px 0 16px;border-left:2px solid var(--line);padding:4px 0 4px 16px}
+  .result-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+  .result-box p{margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.75}
+  .doc details.toggle{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  .doc details.toggle>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--sub);list-style:none}
+  .doc details.toggle>summary::-webkit-details-marker{display:none}
+  .doc details.toggle>summary::before{content:"+";display:inline-block;width:16px;color:var(--faint)}
+  .doc details.toggle[open]>summary::before{content:"−"}
+  .doc details.toggle .pbox{margin:0 12px 12px}
+  .snav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .snav a{flex:1;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .snav a:hover{border-color:var(--sub)}
+  .snav small{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:2px}
+  .snav .nx{text-align:right}
+  .snav .off{flex:1;border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--faint);font-size:14px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+
+  .tcrumb{display:none} .tcrumb.on{display:flex} .tcrumb.on~.back,.tcrumb.on~.back+br{display:none}
+</style>
+</head>
+<body class="stu">
+<div class="wrap">
+  <header>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../../index.html#/course/maya7">Maya 7</a> <span>/</span> <b>Project 02</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <a class="back" href="../../index.html#/course/maya7">← Maya 7 전체</a><br>
+    <span class="d-eyebrow">Maya 7 · Project 02<span class="t-badge">강사용</span></span>
+    <h1 class="d-title">형태와 분위기 잡기</h1>
+    <p class="lead d-lead">ControlNet · IPAdapter</p>
+    <p class="goal">강사용 진행 노트 — 단축키 · 발음 · 수치값까지</p>
+    
+  </header>
+  <main class="doc">
+    <div class="table-scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>목표</td><td>사진에서 선·포즈·깊이를 뽑아 따라 그리게 하고(ControlNet), 참고 이미지의 분위기·얼굴을 가져온다(IPAdapter)</td></tr><tr><td>미리 준비</td><td>Extension 3개 + ControlNet 3종 + IPAdapter · CLIP Vision <b>실습실 PC에 미리 설치</b>, 전처리 노드 한 번씩 실행(내부 모델 자동 다운), Widget control mode = Before, 모든 PC ckpt_name 확인</td></tr><tr><td>결과물</td><td>Canny · OpenPose · Depth · IPAdapter 그룹 워크플로 + 비교 이미지 4장</td></tr></tbody></table></div>
+<h4 class="n-sec">■지난 수업에서 확인한 것 (12/2)</h4>
+<p class="n-l" style="padding-left:0px">-① 다운로드를 앞에서 한 번에 → 수업이 멈춤 → 미리 설치, 각 실습 직전에 "왜 필요한지"만 소개</p>
+<p class="n-l" style="padding-left:0px">-② 기본 노드만 썼는데 얼굴이 동양인만 (3달 전엔 서양인만) → ■얼굴 인종</p>
+<p class="n-l" style="padding-left:0px">-③ randomize로 고른 그림이 fixed로 바꾸면 달라짐 → ■실습 A</p>
+<p class="n-l" style="padding-left:0px">-④ sampler · scheduler 설명 부족 → ■실습 A</p>
+<p class="n-l" style="padding-left:0px">-⑤ Canny(상반신) + OpenPose(전신) 같이 쓰니 하반신이 망가짐 → ■주의</p>
+<h4 class="n-sec">■이번 프로젝트 단축키</h4>
+<div class="n-cols"><div>
+<p class="n-l" style="padding-left:0px">-빈 곳 <b>더블클릭</b> : 노드 검색 / <kbd>Ctrl</kbd>+<kbd>Enter</kbd> : Run</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> : 연결선까지 복제 (Load Image · Resize 복제)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group / <kbd>Ctrl</kbd>+<kbd>B</kbd> : Bypass (다른 그룹 잠시 끄기)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-l" style="padding-left:0px">-노드 우클릭 → Colors<span class="say">컬러스</span> : 긍정 초록 · 부정 빨강</p>
+<p class="n-l" style="padding-left:0px">-출력 점 드래그 → 빈 곳에 놓기 : 연결 가능한 노드 목록이 바로 뜸</p>
+<p class="n-l" style="padding-left:0px">-이미지 파일을 캔버스에 드래그 : 그때의 워크플로 · seed 불러오기</p>
+</div></div>
+<h4 class="n-sec">■이론 — ControlNet · IPAdapter</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>ControlNet<span class="say">컨트롤넷</span></p>
+<p class="n-l" style="padding-left:0px">-2023, 스탠퍼드 Lvmin Zhang · Anyi Rao · Maneesh Agrawala</p>
+<p class="n-l" style="padding-left:0px">-논문 "Adding Conditional Control to Text-to-Image Diffusion Models"</p>
+<p class="n-l" style="padding-left:0px">-학습된 큰 모델은 잠가 두고(locked), 복사본(trainable copy)에 조건 이미지(선·포즈·깊이)를 학습시켜 더하는 구조</p>
+<p class="n-l" style="padding-left:0px">-가져오는 것 : <b>형태</b> — 외곽선, 포즈, 깊이, 구도</p>
+<p class="n-memo">"이 모양대로 그려" = 트레이싱지를 대고 그리기</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>IPAdapter<span class="say">아이피 어댑터</span></p>
+<p class="n-l" style="padding-left:0px">-2023, Tencent AI Lab</p>
+<p class="n-l" style="padding-left:0px">-논문 "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models"</p>
+<p class="n-l" style="padding-left:0px">-IP = Image Prompt. 이미지를 텍스트 프롬프트처럼 넣는 가벼운 어댑터, 텍스트와 함께 사용 가능</p>
+<p class="n-l" style="padding-left:0px">-가져오는 것 : <b>느낌</b> — 스타일, 분위기, 색감, 얼굴 인상</p>
+<p class="n-memo">"이 사진 같은 느낌으로 그려" = 참고 사진을 옆에 붙여 두고 그리기</p>
+</div></div>
+<p class="n-sub">>공통 흐름 — Preprocessor<span class="say">프리프로세서</span>가 왜 필요한가</p>
+<p class="n-l" style="padding-left:0px">-사진 → 전처리 노드(Canny · OpenPose · Depth)가 ControlNet이 읽는 그림(선 · 뼈대 · 깊이 지도)으로 바꿈</p>
+<p class="n-l" style="padding-left:0px">-그 그림 + ControlNet 모델(그 종류를 읽는 법을 학습) → Apply ControlNet이 프롬프트에 조건을 붙임 → KSampler</p>
+<p class="n-star">실습마다 "전처리 노드 + 같은 종류 ControlNet 모델"이 짝으로 필요</p>
+<h4 class="n-sec">■실습 A — 기본 워크플로 · sampler · seed</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>작업(Basic)</p>
+<p class="n-it">ㆍNew Workflow → Load Checkpoint : realisticVisionV60B1</p>
+<p class="n-it">ㆍCLIP Text Encode 2개 (Colors 긍정 초록 · 부정 빨강)</p>
+<p class="n-l" style="padding-left:0px">-긍정 : masterpiece, best quality, a pretty woman, cloth</p>
+<p class="n-l" style="padding-left:0px">-부정 : text, watermark, low quality</p>
+<p class="n-it">ㆍEmpty Latent Image : W 728 · H 1024</p>
+<p class="n-it">ㆍKSampler</p>
+<p class="n-l" style="padding-left:0px">-control : randomize / steps : 30 / cfg : 7</p>
+<p class="n-l" style="padding-left:0px">-sampler : dpmpp_sde / scheduler : karras</p>
+<p class="n-it">ㆍVAE Decode → Save Image</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>randomize → fixed에서 그림이 바뀌는 이유</p>
+<p class="n-l" style="padding-left:0px">-control after generate = 생성이 <b>끝난 뒤</b> seed를 바꿈</p>
+<p class="n-l" style="padding-left:0px">-마음에 드는 그림이 나온 순간 화면의 seed는 이미 다음 번호 → fixed로 바꾸면 다른 그림</p>
+<p class="n-sub">>해결</p>
+<p class="n-l" style="padding-left:0px">-① Settings → Comfy → Widget control mode<span class="say">위젯 컨트롤 모드</span> : <b>Before</b><span class="say">비포</span> → 생성 전에 바뀜 → 화면 번호 = 방금 쓴 번호</p>
+<p class="n-l" style="padding-left:0px">-② 마음에 든 이미지를 캔버스로 드래그 → 그때 seed 불러오기 → fixed</p>
+<p class="n-l" style="padding-left:0px">-③ Queue · History에서 이미지 클릭 → Load Workflow</p>
+</div></div>
+<p class="n-sub">>sampler<span class="say">샘플러</span> — 한 번 걷어 낼 때 계산법 (= 붓 종류)</p>
+<div class="table-scroll"><table><thead><tr><th>이름</th><th>발음</th><th>뜻</th><th>특징 · 언제</th></tr></thead><tbody><tr><td>euler</td><td>오일러</td><td>가장 기본 계산법</td><td>빠르고 단순, 테스트용</td></tr><tr><td>euler_ancestral</td><td>오일러 앤세스트럴</td><td>단계마다 노이즈를 다시 섞음</td><td>steps만 바꿔도 그림이 크게 바뀜 → 고정 작업엔 불리</td></tr><tr><td>dpmpp_2m</td><td>디피엠 플러스플러스 투엠</td><td>DPM-Solver++ 2M, 앞 단계 결과까지 참고</td><td>적은 steps로 선명·세밀, 안정적 → 기본 추천</td></tr><tr><td>dpmpp_sde</td><td>디피엠 플러스플러스 에스디이</td><td>SDE(확률 미분 방정식), 노이즈를 섞으며 계산</td><td>자연스러움, 실사 피부. 한 단계 두 번 계산 → 약 2배 느림</td></tr><tr><td>dpmpp_2m_sde</td><td>디피엠 플러스플러스 투엠 에스디이</td><td>두 방식 혼합</td><td>디테일 + 자연스러움</td></tr></tbody></table></div>
+<p class="n-sub">>scheduler<span class="say">스케줄러</span> — 단계마다 얼마나 걷어 낼지 (= 붓질 힘)</p>
+<div class="table-scroll"><table><thead><tr><th>이름</th><th>발음</th><th>특징 · 언제</th></tr></thead><tbody><tr><td>normal</td><td>노멀</td><td>고르게, 무난</td></tr><tr><td>karras</td><td>카라스</td><td>연구자 Tero Karras 이름. 처음 크게 → 뒤로 갈수록 조금씩 → 마무리 디테일 좋음 → SD1.5 기본</td></tr><tr><td>exponential</td><td>익스포넨셜</td><td>뒤쪽을 더 잘게, 부드러움</td></tr><tr><td>simple · sgm_uniform</td><td>심플 · 에스지엠 유니폼</td><td>최신 모델(Z-Image 등) 기본</td></tr></tbody></table></div>
+<p class="n-memo">"SD1.5 실사는 dpmpp_2m(또는 sde) + karras면 된다"</p>
+<h4 class="n-sec">■실습 B — Canny<span class="say">캐니</span> 외곽선</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>여기서 소개 (미리 설치됨)</p>
+<p class="n-it">ㆍComfyUI's ControlNet Auxiliary Preprocessors<span class="say">옥실리어리 프리프로세서스</span></p>
+<p class="n-l" style="padding-left:0px">-Extension. 사진 → 선·뼈대·깊이 그림으로 바꾸는 전처리 모음 (이번 프로젝트 내내)</p>
+<p class="n-it">ㆍcontrol_v11p_sd15_canny<span class="say">컨트롤 브이 일일 피 에스디 일오 캐니</span></p>
+<p class="n-l" style="padding-left:0px">-Model Browser → Hugging Face → ControlNets (SD1.5) → models\controlnet</p>
+<p class="n-l" style="padding-left:0px">-선 그림을 읽고 그 모양대로 그리게 하는 모델. sd15 = SD1.5용</p>
+<p class="n-it">ㆍCG Use Everywhere (선택)</p>
+<p class="n-l" style="padding-left:0px">-Anything Everywhere<span class="say">애니싱 에브리웨어</span> : VAE 등을 자동 연결 → 선이 안 엉킴</p>
+<p class="n-memo">Impact Pack은 이번엔 X (Project 03 Inpaint)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>작업</p>
+<p class="n-it">ㆍLoad Image → 사진</p>
+<p class="n-it">ㆍImage Resize : 원본 ÷ 5 (8의 배수) / method : fill / crop / multiple_of : 2</p>
+<p class="n-it">ㆍCanny Edge<span class="say">캐니 엣지</span> ← Resize → Preview Image로 선 확인</p>
+<p class="n-l" style="padding-left:0px">-low · high threshold<span class="say">스레숄드</span> 올리면 약한 선이 빠짐</p>
+<p class="n-it">ㆍLoad ControlNet Model : canny</p>
+<p class="n-it">ㆍApply ControlNet<span class="say">어플라이 컨트롤넷</span></p>
+<p class="n-l" style="padding-left:0px">-positive · negative ← CLIP Text Encode</p>
+<p class="n-l" style="padding-left:0px">-control_net ← Load ControlNet Model / image ← Canny Edge</p>
+<p class="n-l" style="padding-left:0px">-vae ← Checkpoint(VAE) 또는 Anything Everywhere</p>
+<p class="n-l" style="padding-left:0px">-출력 positive · negative → KSampler</p>
+<p class="n-it">ㆍEmpty Latent = Resize와 같은 크기 → Run → <kbd>Ctrl</kbd>+<kbd>G</kbd> : Canny</p>
+</div></div>
+<div class="table-scroll"><table><thead><tr><th>Apply ControlNet</th><th>발음</th><th>뜻</th><th>조절</th></tr></thead><tbody><tr><td>strength</td><td>스트렝스</td><td>조건을 따르는 강도</td><td>선이 그대로 보이면 0.5. 낮추면 자유도↑</td></tr><tr><td>start_percent</td><td>스타트 퍼센트</td><td>몇 % 단계부터</td><td>보통 0</td></tr><tr><td>end_percent</td><td>엔드 퍼센트</td><td>몇 % 단계까지</td><td>0.6~0.8 → 마무리는 자유롭게, 더 자연스러움</td></tr></tbody></table></div>
+<p class="n-star">선정적 결과 방지 : 긍정 fully clothed / 부정 nude</p>
+<h4 class="n-sec">■실습 C · D — OpenPose · Depth</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>OpenPose<span class="say">오픈포즈</span> — 관절 점(머리·어깨·팔꿈치·무릎)</p>
+<p class="n-it">ㆍcontrol_v11p_sd15_openpose : 뼈대를 읽고 그 포즈대로</p>
+<p class="n-it">ㆍOpenPose Pose (Aux 포함) : 사진 → 뼈대. 첫 실행 자동 다운</p>
+<p class="n-l" style="padding-left:0px">-Load Image · Resize 복제(원본 ÷ 4)</p>
+<p class="n-l" style="padding-left:0px">-OpenPose Pose ← Resize → Preview Image</p>
+<p class="n-l" style="padding-left:7px">-detect_hand · body · face : enable</p>
+<p class="n-l" style="padding-left:0px">-Load ControlNet Model : openpose → Apply ControlNet → Group : OpenPose</p>
+<p class="n-memo">포즈 사진 : posemaniacs.com, 전신이 잘린 사진은 다리가 이상해짐</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>Depth<span class="say">뎁스</span> — 가까운 곳 밝게, 먼 곳 어둡게</p>
+<p class="n-it">ㆍcontrol_v11f1p_sd15_depth<span class="say">에프원</span> : 깊이 지도대로 앞뒤 배치</p>
+<p class="n-it">ㆍDepth Anything<span class="say">뎁스 애니싱</span> (Aux 포함) : 첫 실행 오래 걸림</p>
+<p class="n-l" style="padding-left:0px">-Load Image · Resize 복제(원본 ÷ 4) → Depth Anything → Preview</p>
+<p class="n-l" style="padding-left:0px">-Load ControlNet Model : depth → Apply ControlNet → Group : Depth</p>
+<p class="n-l" style="padding-left:0px">-프롬프트 바꾸기 : sea · forest / cropped tank top · earth-tone sweater</p>
+<p class="n-l" style="padding-left:0px">-LoRA 추가해 보기</p>
+<p class="n-memo">팔이 이상하면 캡처 + 모델·프롬프트를 ChatGPT에 → 수정 프롬프트</p>
+</div></div>
+<h4 class="n-sec">■주의 — 참고 이미지를 여러 개 함께 쓸 때 (12/2 수업 사례)</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>무슨 일이 있었나</p>
+<p class="n-l" style="padding-left:0px">-Canny : 상반신 사진 / OpenPose : 전신 사진</p>
+<p class="n-l" style="padding-left:0px">-프롬프트 : masterpiece, best quality, a pretty woman, cloth</p>
+<p class="n-l" style="padding-left:0px">-결과 : 상반신 정상, 하반신은 골반 두 개 · 다리 하나 · 다리 자리에 손</p>
+<p class="n-l" style="padding-left:0px">-다시 돌려도, 부정 추가해도 반복</p>
+<p class="n-l" style="padding-left:0px">-해결 : Canny와 비슷한 해상도·비율 + 비슷한 카메라 구도 OpenPose → 크게 줄어듦</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>원인</p>
+<p class="n-l" style="padding-left:0px">-ControlNet 여러 개 = 같은 캔버스에 동시에 명령 → 같은 자리에 Canny "몸통·팔 선" + OpenPose "골반·다리" → 겹쳐 그림</p>
+<p class="n-l" style="padding-left:0px">-프롬프트에 full body / upper body 없음 → 어느 편도 안 듦</p>
+<p class="n-l" style="padding-left:0px">-비율이 다르면 ComfyUI가 조건 이미지 <b>가운데를 잘라(center crop)</b> 맞춤 → 머리·발 잘림, 위치 어긋남 (comfy/controlnet.py 확인)</p>
+<p class="n-l" style="padding-left:0px">-부정 프롬프트는 약한 힌트 → 구조 충돌은 못 이김</p>
+<p class="n-l" style="padding-left:7px">(bad amatomy는 오타, 2body · 2hand는 학습 안 된 표현)</p>
+</div></div>
+<p class="n-sub">>수업 메모 검토</p>
+<div class="table-scroll"><table><thead><tr><th>원래 문장</th><th>판정</th><th>고친 문장</th></tr></thead><tbody><tr><td>1. 제공하는 ipadapter에서 확인할 수 없는 데이터까지는 생각해서 만들어내기가 어렵다</td><td>부정확 — 원인은 ControlNet 두 개의 충돌</td><td>함께 쓰는 참고 이미지들의 구도(상반신/전신)·카메라 각도를 맞춘다</td></tr><tr><td>2. Empty Latent : controlnet 데이터 해상도와 다를 경우 → 어렵다</td><td>반만 맞음 — 문제는 비율</td><td>Empty Latent와 참고 이미지의 가로:세로 비율을 같게</td></tr><tr><td>3. resize : 연결된 이미지의 해상도가 클 경우에만 사용</td><td>틀림</td><td>Resize는 참고 이미지를 Latent와 같은 크기·비율로 맞출 때. pad 대신 fill / crop</td></tr></tbody></table></div>
+<p class="n-sub">>학생에게 줄 순서</p>
+<p class="n-l" style="padding-left:0px">-① 구도 맞추기 (같은 사진에서 Canny · OpenPose · Depth 뽑기가 가장 쉬움)</p>
+<p class="n-l" style="padding-left:0px">-② Resize 크기 = Empty Latent, fill / crop</p>
+<p class="n-l" style="padding-left:0px">-③ 프롬프트도 같은 편 : full body, standing / upper body</p>
+<p class="n-l" style="padding-left:0px">-④ 하나씩 켜서 확인 → 합치기 (나머지 <kbd>Ctrl</kbd>+<kbd>B</kbd>)</p>
+<p class="n-l" style="padding-left:0px">-⑤ 함께 쓸 때 strength 0.5~0.7, 보조 쪽 end_percent 0.5</p>
+<p class="n-l" style="padding-left:0px">-⑥ 마지막에 부정 : extra arms, extra legs, extra limbs, fused legs, missing legs, extra hands, bad anatomy, deformed</p>
+<p class="n-star">SD1.5 전신은 손·다리가 원래 약함 → 512×768로 작게, 키우는 건 Project 04 Upscale</p>
+<h4 class="n-sec">■실습 E — IPAdapter 분위기 · 얼굴</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>여기서 소개 (미리 설치됨)</p>
+<p class="n-it">ㆍComfyUI_IPAdapter_plus<span class="say">아이피 어댑터 플러스</span> : Extension, IPAdapter 노드 모음</p>
+<p class="n-it">ㆍip-adapter_sd15<span class="say">에스디 일오</span> : Hugging Face → IP Adapters → models\ipadapter. 이미지 특징을 그림에 넣는 본체</p>
+<p class="n-it">ㆍCLIP Vision H<span class="say">클립 비전 에이치</span> : Hugging Face → CLIP Vision → models\clip_vision. 참고 이미지를 숫자로 읽는 "이미지 통역사"</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>작업</p>
+<p class="n-it">ㆍLoad Image : 분위기·얼굴 따라 할 사진 → Image Resize (fill / crop)</p>
+<p class="n-it">ㆍIPAdapter Model Loader<span class="say">모델 로더</span> : ip-adapter_sd15</p>
+<p class="n-it">ㆍLoad CLIP Vision<span class="say">로드 클립 비전</span> : clip_vision_h</p>
+<p class="n-it">ㆍIPAdapter Advanced<span class="say">어드밴스드</span></p>
+<p class="n-l" style="padding-left:0px">-ipadapter ← Model Loader / image ← Resize</p>
+<p class="n-l" style="padding-left:0px">-clip_vision ← Load CLIP Vision</p>
+<p class="n-l" style="padding-left:0px">-model ← Checkpoint(MODEL) 또는 Load LoRA(MODEL)</p>
+<p class="n-l" style="padding-left:0px">-출력 MODEL → KSampler(model)</p>
+<p class="n-it">ㆍRun → Group : IPAdapter → LoRA 추가(Hand · Real Face · More Details)</p>
+</div></div>
+<div class="table-scroll"><table><thead><tr><th>IPAdapter Advanced</th><th>발음</th><th>뜻</th><th>조절</th></tr></thead><tbody><tr><td>weight</td><td>웨이트</td><td>참고 이미지를 따르는 정도</td><td>0.6~0.8부터. 높으면 사진 복사처럼</td></tr><tr><td>combine_embeds</td><td>컴바인 임베즈</td><td>특징을 합치는 방식</td><td>concat<span class="say">콘캣</span> 얼굴 집중 / average<span class="say">애버리지</span> 전체 느낌</td></tr><tr><td>embeds_scaling</td><td>임베즈 스케일링</td><td>특징 값 크기 조절</td><td>K+mean(V) w/ C penalty<span class="say">케이 플러스 민 브이 위드 씨 페널티</span> : 특징점 + 평균, 한쪽에 치우치지 않게</td></tr><tr><td>start_at · end_at</td><td>스타트 앳 · 엔드 앳</td><td>적용 구간</td><td>end_at 0.8 → 프롬프트 반영 늘어남</td></tr></tbody></table></div>
+<p class="n-memo">헷갈리면 IPAdapter Unified Loader<span class="say">유니파이드 로더</span> (preset : PLUS) 하나로 자동 — Project 03</p>
+<h4 class="n-sec">■얼굴이 한쪽 인종으로만 나올 때</h4>
+<p class="n-l" style="padding-left:0px">-12/2 : ControlNet·IPAdapter·LoRA 없이 기본 노드만 → 동양인만 / 3달 전 서양인만</p>
+<p class="n-l" style="padding-left:0px">-기본 노드만이면 변수는 Checkpoint 파일 · 프롬프트 · seed · KSampler뿐 → 반 전체가 같은 쪽이면 Checkpoint나 프롬프트</p>
+<div class="table-scroll"><table><thead><tr><th>원인 후보</th><th>확인</th><th>해결</th></tr></thead><tbody><tr><td>① 다른 Checkpoint 선택 (가장 유력) — 예전에 받아 둔 동양인 특화 실사 모델(majicMIX realistic, BRA, ChilloutMix 등)이 목록 맨 위라 기본 선택</td><td>ckpt_name 확인 / 결과 이미지 드래그 → 불러온 ckpt_name</td><td>수업용 하나만 남기거나 01_realisticVision으로 이름 변경</td></tr><tr><td>② 같은 이름 다른 버전 — V5.1 · V6.0 B1 · Hyper · noVAE</td><td>Checkpoint Manager 파일 비교</td><td>수업용 버전 통일</td></tr><tr><td>③ 프롬프트 단어 — pretty, cute, idol 등</td><td>같은 seed에서 단어만 바꿔 비교</td><td>인종을 직접 적기 : korean woman / european woman</td></tr><tr><td>④ seed · sampler</td><td>강사 PC 같은 조건 비교</td><td>이것만으로 반 전체 쏠림은 어려움</td></tr></tbody></table></div>
+<p class="n-memo">"AI는 말하지 않은 건 자기가 배운 대로 채운다 → 중요한 건 직접 적는다"</p>
+<h4 class="n-sec">■자주 나는 문제</h4>
+<p class="n-l" style="padding-left:0px">-ControlNet 목록 비어 있음 → models\controlnet 확인 → <kbd>R</kbd></p>
+<p class="n-l" style="padding-left:0px">-shape mismatch<span class="say">셰이프 미스매치</span> → SDXL용 모델을 SD1.5에 씀 → 파일명 sd15 확인</p>
+<p class="n-l" style="padding-left:0px">-ClipVision model not found → CLIP Vision 파일명 확인 또는 Unified Loader</p>
+<p class="n-l" style="padding-left:0px">-사진이 그대로 복사됨 → ControlNet strength · IPAdapter weight 낮추기</p>
+<p class="n-l" style="padding-left:0px">-Preprocessor 첫 실행이 멈춘 듯 → 내부 모델 자동 다운 중, 기다리기</p>
+<h4 class="n-sec">■체크 리스트</h4>
+<p class="n-l" style="padding-left:0px">-□ 수업 전 : Widget control mode = Before, Extension·모델 설치, Preprocessor 한 번씩 실행, ckpt_name 확인</p>
+<p class="n-l" style="padding-left:0px">-□ ControlNet과 IPAdapter 차이 한 문장</p>
+<p class="n-l" style="padding-left:0px">-□ "전처리 노드 + ControlNet 모델" 짝 설명</p>
+<p class="n-l" style="padding-left:0px">-□ sampler · scheduler 표로 dpmpp + karras 이유</p>
+<p class="n-l" style="padding-left:0px">-□ randomize로 고른 그림을 fixed로 다시 만들 수 있다</p>
+<p class="n-l" style="padding-left:0px">-□ Canny · OpenPose · Depth 각각 작동</p>
+<p class="n-l" style="padding-left:0px">-□ 여러 조건을 함께 쓸 때 구도·비율 맞춤 → 하반신 정상</p>
+<p class="n-l" style="padding-left:0px">-□ IPAdapter로 분위기·얼굴 반영</p>
+<p class="n-l" style="padding-left:0px">-□ 인종·인상을 프롬프트로 직접 지정</p>
+
+    <nav class="snav"><a href="01.html"><small>← Project 01</small>ComfyUI 시작하기 — 설치·기본 노드·Checkpoint·프롬프트·LoRA</a><span class="nx off"><small>Project 03 · 준비 중</small>우주 전사 콘셉트 — Sora 콘셉트 · 포즈 변경 · Inpaint</span></nav>
+    <div class="d-foot">Maya 7 · Project 02</div>
+  </main><style>
+  .t-badge{display:inline-block;font-size:11px;letter-spacing:.1em;color:#d4a72c;border:1px solid #d4a72c66;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .doc h4.n-sec{color:#d4a72c;font-size:19px;font-weight:700;margin:42px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc .n-sub{color:#5b9bd5;font-weight:700;margin:16px 0 4px}
+  .doc .n-it{color:#6aa87a;font-weight:700;margin:10px 0 2px}
+  .doc .n-l{margin:2px 0;line-height:1.75}
+  .doc .n-star{color:var(--ink);background:var(--panel);border-left:2px solid #d4a72c;padding:6px 10px;margin:10px 0}
+  .doc .n-memo{color:var(--sub);font-size:13.5px;border-left:2px solid var(--line);padding:2px 10px;margin:8px 0}
+  .doc .n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:6px 0 14px}
+  @media(max-width:760px){.doc .n-cols{grid-template-columns:1fr}}
+  .doc .say{font-size:.82em;color:#c58fd6;font-weight:400;margin-left:2px;white-space:nowrap}
+  .doc .say::before{content:"("} .doc .say::after{content:")"}
+  .doc kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel);white-space:nowrap}
+</style>
+</div>
+</body>
+</html>

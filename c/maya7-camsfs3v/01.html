@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[강사용] Project 01 · ComfyUI 시작하기 — 설치·기본 노드·Checkpoint·프롬프트·LoRA · 이주형 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0e0e0f; --panel:#161617; --ink:#ecebe7; --sub:#9b9a96; --faint:#68676a; --line:#262628;
+    --accent:#e6e3dc; --accent-ink:#0e0e0f;
+    --c-plan:#7d7d80; --c-wip:#c29a5c; --c-live:#7fa487; --c-done:#8e9db5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+  header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:14px;letter-spacing:.01em}
+  .crumb a{color:var(--sub);text-decoration:none} .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:8px 0 0;font-size:14px}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+
+  /* 1단계: 세로 카테고리 */
+  .cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .ic{display:inline-grid;place-items:center;color:var(--sub)}
+  .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .cat .ic{width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:.2s}
+  .cat:hover .ic{color:var(--ink);border-color:var(--sub)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .card .ic{width:22px;height:22px}
+  .lead-ic{width:28px;height:28px;margin-bottom:14px;color:var(--sub)}
+  .cat{display:grid;grid-template-columns:64px 1fr auto 24px;align-items:center;gap:20px;text-decoration:none;color:inherit;
+    padding:32px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+  .cat:hover{background:var(--panel)}
+  .cat .num{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .cat h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .cat p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .cat .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+  .cat .arr{color:var(--faint);transition:transform .2s}
+  .cat:hover .arr{transform:translateX(4px);color:var(--ink)}
+
+  /* 2·3단계 카드 */
+  .grp{margin-bottom:44px}
+  .grp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grp-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .grp-head span{font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;
+    display:flex;flex-direction:column;gap:8px;min-height:168px;color:inherit;text-decoration:none;transition:border-color .2s}
+  a.card:hover{border-color:var(--sub)}
+  .no{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--sub)}
+  .card .more{font-size:12px;color:var(--faint)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+  .tag{color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st.plan{color:var(--c-plan)} .st.wip{color:var(--c-wip)} .st.live{color:var(--c-live)} .st.done{color:var(--c-done)}
+  .row{display:flex;gap:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--sub)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+  .btn.copy{flex:0 0 auto}
+  .empty{color:var(--sub);font-size:14px;padding:40px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+
+
+  /* 번호 잠금 */
+  .pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;backdrop-filter:blur(2px)}
+  .pin-modal.on{display:flex}
+  .gate{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 24px 12px;width:min(260px,100%);text-align:center;position:relative}
+  .gate h4{margin:0 0 2px;font-size:14px;font-weight:600}
+  .gate .x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gate p{color:var(--sub);font-size:12px;margin:0 0 14px}
+  .pins{display:flex;gap:6px;justify-content:center}
+  .pins input{width:140px;height:34px;text-align:center;font:inherit;font-size:14px;letter-spacing:.12em;padding-left:.12em;border:1px solid var(--line);
+    border-radius:6px;background:var(--panel);color:var(--ink);outline:none}
+  .pins input:focus{border-color:var(--sub)}
+  .gate .err{color:#d08a7c;font-size:11px;height:16px;margin-top:8px}
+  .shake{animation:sh .35s}
+  @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .cat .lock{font-size:12px;color:var(--faint)}
+
+  /* 3단계: 과정 상세 */
+  .d-eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .d-title{font-size:36px}
+  .d-title .sub{color:var(--sub);font-weight:500}
+  .d-lead{max-width:560px;font-size:15px;line-height:1.75;margin-top:14px}
+  .d-sec{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0 0 18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;min-height:112px;
+    display:flex;flex-direction:column;gap:6px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s}
+  .pcard .pno{font-size:11px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pcard h3{margin:0;font-size:15px;font-weight:600}
+  .pcard .ps{margin-top:auto;font-size:12px;color:var(--faint)}
+  .pcard.ready{border-style:dashed;background:transparent}
+  .pcard.ready h3{color:var(--sub);font-weight:500}
+  .pcard.sample{opacity:.55}
+  a.pcard:hover{border-color:var(--sub)}
+  .pcard .row{margin-top:auto}
+  .pcard .btn{font-size:12px;padding:6px 8px}
+  .d-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+  @media (max-width:860px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:460px){ .pgrid{grid-template-columns:1fr} .d-title{font-size:27px} }
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 72px} h1{font-size:24px}
+    .cat{grid-template-columns:40px 1fr 16px;gap:12px;padding:24px 4px} .cat .ic{width:40px;height:40px;padding:10px} .cat .cnt{display:none} .cat h2{font-size:18px}
+  }
+
+  .stu header{margin-bottom:40px}
+  a.pcard{cursor:pointer}
+  a.pcard .ps{color:var(--sub)}
+  .notice{color:var(--sub);font-size:14px;padding:32px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--sub)}
+  .meta-row span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);margin:0 8px 2px 0;vertical-align:middle}
+  .phase{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--sub)}
+  .phase span{border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .doc{font-size:15px;line-height:1.8;word-break:keep-all}
+  .doc p{margin:0 0 1em} .doc ul{margin:0 0 1em;padding-left:1.2em} .doc li{margin-bottom:.4em}
+  .doc b,.doc strong{color:var(--ink);font-weight:600}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1em .4em}
+  .hub-section{margin:56px 0 0}
+  .hub-section-head{margin-bottom:16px}
+  .hub-section-head h2{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0}
+  .hub-section-head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .doc table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .doc th,.doc td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .doc th{background:var(--panel);font-weight:600;color:var(--sub);font-size:13px;white-space:nowrap}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc .ok{color:var(--c-live);font-weight:600}
+  .callout{border:1px solid var(--line);border-left:2px solid var(--sub);background:var(--panel);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout-label{font-weight:600;margin-bottom:6px}
+  .callout--tip{border-left-color:var(--c-done)} .callout--tip .callout-label{color:var(--c-done)}
+  .callout--warning{border-left-color:#d08a7c}
+  .goal{font-size:15px;color:var(--sub);max-width:640px;line-height:1.75;margin:14px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tags .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+  .tags .tag.time{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc h4{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:0 0 10px}
+  .practice-card{border:1px solid var(--line);border-left:3px solid var(--c-wip);border-radius:8px;background:var(--panel);padding:18px 20px;margin:16px 0}
+  .practice-title{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--c-wip)}
+  .practice-card>p{margin:0;font-size:14px;color:var(--sub)}
+  .practice-prep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}
+  .practice-prep .prep-label{font-weight:600;margin-bottom:4px;color:var(--sub)}
+  .practice-prep ul{list-style:none;padding:0;margin:0} .practice-prep li{margin:0 0 .2em}
+  .practice-prep .meta{display:inline;color:var(--faint);border:0;padding:0;margin:0;font-size:inherit}
+  .adjust,.out{border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--sub)}
+  .adjust{border:1px dashed var(--line)}
+  .out{background:var(--panel);border:1px solid var(--line)}
+  .doc .timeline{list-style:none;margin:20px 0 8px;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .doc .timeline li{position:relative;margin:0 0 30px}
+  .timeline li:last-child{margin-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-wip);box-shadow:0 0 0 4px var(--bg,#fff)}
+  .tl-year{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--c-wip);letter-spacing:.02em}
+  .tl-title{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin:6px 0 6px}
+  .timeline p{margin:0;color:var(--sub);font-size:14.5px}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin:20px 0 28px}
+  .concept-list{display:flex;flex-direction:column;gap:8px}
+  .concept-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
+  .concept-card:last-child{border-color:color-mix(in srgb,var(--c-wip) 45%,var(--line))}
+  .cc-name{font-weight:600;color:var(--ink);font-size:15px}
+  .concept-card:last-child .cc-name{color:var(--c-wip)}
+  .cc-name small{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+  .concept-card p{margin:3px 0 4px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .cc-ex{font-size:12.5px;color:var(--faint)}
+  @media (max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-grid figure{max-width:360px;margin:0 auto}}
+  .doc ol.steps{margin:12px 0 0;padding-left:1.3em;font-size:14px;color:var(--sub)}
+  .doc ol.steps li{margin-bottom:.55em}
+  .doc ol.steps b{color:var(--ink)}
+  .sec-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:22px 0 8px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sec-nav a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--panel);white-space:nowrap;flex-shrink:0}
+  .sec-nav a:hover{color:var(--ink);border-color:var(--sub)}
+  .sec-nav a span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .doc h2.sec-head{display:flex;align-items:center;gap:12px;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:500;color:var(--ink);margin:64px 0 16px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  .doc .sec-nav + h2.sec-head{border-top:0;padding-top:0;margin-top:44px}
+  .sec-num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);background:color-mix(in srgb,var(--c-wip) 10%,transparent)}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:6px;padding:3px 10px;vertical-align:middle}
+  .dl-btn::before{content:"↓"}
+  .dl-btn:hover{background:color-mix(in srgb,var(--c-wip) 14%,transparent)}
+  .files-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:8px;padding:9px 16px;background:color-mix(in srgb,var(--c-wip) 8%,transparent)}
+  .files-btn:hover{background:color-mix(in srgb,var(--c-wip) 16%,transparent)}
+  .prep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 16px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:14px}
+  .pb-label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-right:2px}
+  .pb-label::before{content:"";width:15px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pb-label::after{content:":";margin-left:-3px}
+  .pb-item{display:inline-flex;align-items:baseline;gap:6px}
+  .pb-num{color:var(--ink);font-weight:600}
+  .pb-item b{color:var(--ink);font-weight:600}
+  .pb-item small{color:var(--faint);font-size:12px}
+  .pb-sep{color:var(--faint)}
+  .doc .hl,.doc b.hl,.doc code.hl{color:var(--c-wip)}
+  .doc code.hl{border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc ol.num-steps{list-style:none;counter-reset:ns;margin:8px 0 12px;padding:0}
+  .doc ol.num-steps>li{counter-increment:ns;position:relative;padding:6px 0 6px 52px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .doc ol.num-steps>li::before{content:counter(ns,decimal-leading-zero);position:absolute;left:0;top:6px;width:30px;padding-right:10px;border-right:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.95;color:var(--faint);text-align:left}
+  .doc ol.num-steps b{color:var(--ink)}
+  .doc ol.sub-steps{list-style:none;counter-reset:ss;margin:8px 0 6px;padding:0}
+  .doc ol.sub-steps li{counter-increment:ss;position:relative;padding:3px 0 3px 26px;font-size:14px}
+  .doc ol.sub-steps li::before{content:counter(ss) ")";position:absolute;left:4px;color:var(--faint);font-size:12.5px}
+  .doc ol.num-steps .meta{display:block;font-size:12.5px;color:var(--faint);margin-top:4px;border:0;padding:0}
+  .step-group{margin:18px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc p.note{font-size:13px;color:var(--faint);margin:2px 0 14px}
+  .duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .duo-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+  .duo-title{font-weight:600;color:var(--c-wip);margin-bottom:6px}
+  .duo-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+  .duo-card p.duo-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:640px){.duo-cards{grid-template-columns:1fr}}
+  .pbox{position:relative;margin:10px 0 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,black)}
+  .pbox-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);padding:8px 14px 0}
+  .pbox pre{margin:0;padding:10px 70px 12px 14px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--ink)}
+  .pbox-copy{position:absolute;top:7px;right:8px;font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
+  .pbox-copy:hover{color:var(--ink);border-color:var(--sub)}
+  .pbox-copy.ok{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .pbox .nc{color:var(--faint);font-size:12.5px;margin-left:6px;user-select:none}
+  .result-box{margin:-4px 0 16px;border-left:2px solid var(--line);padding:4px 0 4px 16px}
+  .result-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+  .result-box p{margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.75}
+  .doc details.toggle{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  .doc details.toggle>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--sub);list-style:none}
+  .doc details.toggle>summary::-webkit-details-marker{display:none}
+  .doc details.toggle>summary::before{content:"+";display:inline-block;width:16px;color:var(--faint)}
+  .doc details.toggle[open]>summary::before{content:"−"}
+  .doc details.toggle .pbox{margin:0 12px 12px}
+  .snav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .snav a{flex:1;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .snav a:hover{border-color:var(--sub)}
+  .snav small{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:2px}
+  .snav .nx{text-align:right}
+  .snav .off{flex:1;border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--faint);font-size:14px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+
+  .tcrumb{display:none} .tcrumb.on{display:flex} .tcrumb.on~.back,.tcrumb.on~.back+br{display:none}
+</style>
+</head>
+<body class="stu">
+<div class="wrap">
+  <header>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../../index.html#/course/maya7">Maya 7</a> <span>/</span> <b>Project 01</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <a class="back" href="../../index.html#/course/maya7">← Maya 7 전체</a><br>
+    <span class="d-eyebrow">Maya 7 · Project 01<span class="t-badge">강사용</span></span>
+    <h1 class="d-title">ComfyUI 시작하기</h1>
+    <p class="lead d-lead">설치·기본 노드·Checkpoint·프롬프트·LoRA</p>
+    <p class="goal">강사용 진행 노트 — 단축키 · 발음 · 수치값까지</p>
+    
+  </header>
+  <main class="doc">
+    <div class="table-scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>목표</td><td>Stability Matrix로 ComfyUI 설치 → 기본 노드로 생성 → Checkpoint·프롬프트·이미지·LoRA를 바꿔 가며 비교</td></tr><tr><td>미리 준비</td><td>실습실 PC Stability Matrix <b>같은 버전</b>, DreamShaper · Realistic Vision V6.0 · LoRA 미리 다운, CivitAI NSFW 숨김</td></tr><tr><td>결과물</td><td>Basic 워크플로 저장, DreamShaper·Realistic 비교, LoRA 전후 비교</td></tr></tbody></table></div>
+<h4 class="n-sec">■ComfyUI 공통 단축키</h4>
+<div class="n-cols"><div>
+<p class="n-l" style="padding-left:0px">-빈 곳 <b>더블클릭</b> : 노드 검색·생성</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Enter</kbd> : Run (실행)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd> : 노드 복제</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> : 연결선까지 복제</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>B</kbd> : Bypass<span class="say">바이패스</span> 건너뛰기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>M</kbd> : Mute<span class="say">뮤트</span> 끄기</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group<span class="say">그룹</span> 묶기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Z</kbd> : 되돌리기 / <kbd>Ctrl</kbd>+<kbd>S</kbd> : 저장</p>
+<p class="n-l" style="padding-left:0px">-<kbd>R</kbd> : 모델 목록 새로고침</p>
+<p class="n-l" style="padding-left:0px">-<kbd>.</kbd> : 노드 전체가 보이게 화면 맞추기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Space</kbd>+드래그 : 화면 이동 / 휠 : 확대·축소</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+드래그 : 박스 선택 / <kbd>Shift</kbd>+클릭 : 선택 추가</p>
+</div></div>
+<h4 class="n-sec">■이론</h4>
+<p class="n-l" style="padding-left:0px">-Stable Diffusion<span class="say">스테이블 디퓨전</span> : 텍스트 → 이미지 생성 AI 모델</p>
+<p class="n-l" style="padding-left:0px">-Stability Matrix : Stable Diffusion 관련 프로그램 설치·관리 런처</p>
+<p class="n-l" style="padding-left:0px">-ComfyUI : 이미지 생성 과정을 노드로 연결해 직접 만드는 툴</p>
+<h4 class="n-sec">■실습 A — 설치</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Python<span class="say">파이썬</span> 검색 후</p>
+<p class="n-l" style="padding-left:0px">-python.org → Downloads<span class="say">다운로즈</span> → Windows</p>
+<p class="n-l" style="padding-left:0px">-최신 Windows installer (64-bit)<span class="say">윈도우즈 인스톨러</span> 다운 → 실행</p>
+<p class="n-l" style="padding-left:0px">-<b>Add python.exe to PATH</b><span class="say">애드 파이썬 닷 엑세 투 패스</span> 체크 → Install Now</p>
+<p class="n-l" style="padding-left:7px">(PATH = 윈도우가 프로그램을 찾는 주소록. 빠지면 ComfyUI가 Python을 못 찾음 → 설치 파일 다시 실행 → Modify로 체크)</p>
+<p class="n-sub">>Git<span class="say">깃</span> 검색 후</p>
+<p class="n-l" style="padding-left:0px">-git-scm.com → Downloads → Windows → Click here to download</p>
+<p class="n-l" style="padding-left:0px">-설치 : 계속 Next<span class="say">넥스트</span></p>
+<p class="n-l" style="padding-left:0px">-View Release Notes<span class="say">뷰 릴리즈 노츠</span> 체크 해제 → Finish<span class="say">피니시</span></p>
+<p class="n-l" style="padding-left:7px">(Release Notes = 이번 버전 변경 안내 문서, 설치와 무관)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>Stability Matrix<span class="say">스테빌리티 매트릭스</span> 검색 후 → Lykos AI<span class="say">라이코스 에이아이</span></p>
+<p class="n-l" style="padding-left:0px">-Downloads → Windows → Download</p>
+<p class="n-l" style="padding-left:0px">-설치할 위치에 압축 풀기 (D 드라이브도 가능, 모델이 수십 GB로 늘어남)</p>
+<p class="n-l" style="padding-left:0px">-StabilityMatrix.exe 실행</p>
+<p class="n-l" style="padding-left:7px">-Portable Mode<span class="say">포터블 모드</span> : 프로그램·모델이 모두 이 폴더 안에 저장</p>
+<p class="n-l" style="padding-left:7px">-Share Analytics<span class="say">셰어 애널리틱스</span> : 사용 기록을 이름 없이 개발사에 보낼지 (기능 차이 없음)</p>
+<p class="n-l" style="padding-left:7px">-ComfyUI<span class="say">컴피 유아이</span> → Download → 대기</p>
+<p class="n-l" style="padding-left:7px">-Packages<span class="say">패키지스</span> 목록에 ComfyUI 표시되면 완료</p>
+<p class="n-star">업데이트 알림이 떠도 수업 중엔 누르지 않기 (학생마다 버전이 달라짐)</p>
+</div></div>
+<p class="n-sub">>Stability Matrix 메뉴</p>
+<div class="table-scroll"><table><thead><tr><th>메뉴</th><th>발음</th><th>하는 일</th></tr></thead><tbody><tr><td>Packages</td><td>패키지스</td><td>설치된 생성 프로그램 목록 · Launch</td></tr><tr><td>Inference</td><td>인퍼런스</td><td>노드 없이 간단한 화면으로 생성</td></tr><tr><td>Checkpoint Manager</td><td>체크포인트 매니저</td><td>받은 체크포인트 관리</td></tr><tr><td>Model Browser</td><td>모델 브라우저</td><td>CivitAI · Hugging Face 모델 바로 받기</td></tr><tr><td>Image Lab</td><td>이미지 랩</td><td>클라우드 AI(Gemini)로 채팅식 생성·편집. API 키 필요, 이번 과정 사용 X</td></tr><tr><td>Output Browser</td><td>아웃풋 브라우저</td><td>만든 이미지 확인</td></tr><tr><td>Extensions</td><td>익스텐션스</td><td>커스텀 노드 설치</td></tr></tbody></table></div>
+<h4 class="n-sec">■실습 B — 실행하고 오류 확인 (ComfyUI Basic)</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Launch<span class="say">런치</span></p>
+<p class="n-l" style="padding-left:0px">-Packages → ComfyUI → Launch</p>
+<p class="n-l" style="padding-left:0px">-로그에 <kbd>http://127.0.0.1:8188</kbd> → 브라우저로 열림</p>
+<p class="n-l" style="padding-left:7px">(127.0.0.1 = 내 컴퓨터 자신)</p>
+<p class="n-sub">>Setting(왼쪽 위 메뉴 또는 왼쪽 아래 톱니바퀴)</p>
+<p class="n-l" style="padding-left:0px">-Settings<span class="say">세팅스</span></p>
+<p class="n-l" style="padding-left:7px">-Comfy : 언어 (수업은 영어 메뉴 기준 — 노드 검색이 영어)</p>
+<p class="n-l" style="padding-left:7px">-LiteGraph<span class="say">라이트그래프</span> : Link Render Mode<span class="say">링크 렌더 모드</span> : <b>Linear</b><span class="say">리니어</span></p>
+<p class="n-l" style="padding-left:14px">(연결선이 곧게 → 어디로 가는지 따라가기 쉬움)</p>
+<p class="n-l" style="padding-left:7px">-Comfy → Widget control mode<span class="say">위젯 컨트롤 모드</span> : <b>Before</b><span class="say">비포</span></p>
+<p class="n-l" style="padding-left:14px">(Project 02에서 설명 — seed 고정 문제 예방, 미리 바꿔 두기)</p>
+<p class="n-it">ㆍWorkflow<span class="say">워크플로</span></p>
+<p class="n-l" style="padding-left:0px">-Unsaved Workflow tab 닫으면 기본 노드 항목이 나타난다</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>기본 노드 흐름 (업데이트 후 Z-Image Turbo<span class="say">지 이미지 터보</span> 기준)</p>
+<p class="n-l" style="padding-left:0px">-Load Diffusion Model<span class="say">로드 디퓨전 모델</span> : 그림 그리는 본체 = 화가</p>
+<p class="n-l" style="padding-left:0px">-ModelSamplingAuraFlow<span class="say">모델 샘플링 오라플로우</span> : 붓질 방식 맞춤, 건드리지 않음</p>
+<p class="n-l" style="padding-left:0px">-Load CLIP<span class="say">로드 클립</span> : 프롬프트 통역사</p>
+<p class="n-l" style="padding-left:0px">-CLIP Text Encode<span class="say">클립 텍스트 인코드</span> : 긍정 / 부정</p>
+<p class="n-l" style="padding-left:0px">-EmptySD3LatentImage<span class="say">엠티 에스디쓰리 레이턴트 이미지</span> : 빈 캔버스 1024×1024</p>
+<p class="n-l" style="padding-left:0px">-KSampler<span class="say">케이 샘플러</span> : 노이즈를 걷어 내며 그림 완성 (섞기)</p>
+<p class="n-l" style="padding-left:0px">-Load VAE · VAE Decode<span class="say">브이에이이 디코드</span> : 수치값을 이미지로 = 인화기</p>
+<p class="n-l" style="padding-left:0px">-Save Image<span class="say">세이브 이미지</span> : 결과</p>
+</div></div>
+<p class="n-sub">>Run<span class="say">런</span></p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Enter</kbd></p>
+<p class="n-l" style="padding-left:0px">-Canvas에 있는 Node들을 통해 계산</p>
+<p class="n-l" style="padding-left:0px">(모델이 없기 때문에 오류 → Missing Models<span class="say">미싱 모델스</span> 창)</p>
+<h4 class="n-sec">■누락된 모델 — 오류가 나는 이유</h4>
+<div class="n-cols"><div>
+<p class="n-it">ㆍ누락 모델 (Z-Image Turbo)</p>
+<p class="n-l" style="padding-left:0px">-qwen_3_4b<span class="say">큐원 쓰리 포비</span> : Text Encoder 7.49GB (통역사)</p>
+<p class="n-l" style="padding-left:0px">-z_image_turbo_bf16 : Diffusion Model 11.46GB (화가)</p>
+<p class="n-l" style="padding-left:0px">-ae<span class="say">에이이</span> : VAE 335MB (인화기)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-star">약 19GB → 수업 중 다운 X, SD1.5 Checkpoint로 진행</p>
+<p class="n-memo">"옛날 DreamShaper(SD1.5)는 셋이 합쳐져도 2GB. Z-Image는 통역사가 언어 모델 하나를 통째로 써서 한글·긴 문장을 잘 알아듣지만 무겁다"</p>
+<p class="n-l" style="padding-left:0px">-Load Checkpoint 하나 = 모델·CLIP·VAE 합친 파일 / 세 노드로 나뉜 것 = 최신 모델</p>
+</div></div>
+<h4 class="n-sec">■실습 C — Checkpoint 받아서 실행하기</h4>
+<p class="n-sub">>Checkpoint model</p>
+<p class="n-it">ㆍCivitAI<span class="say">시비타이</span> 홈페이지</p>
+<p class="n-l" style="padding-left:0px">-Models → Filters<span class="say">필터스</span> : All Time · Checkpoint · SD 1.5</p>
+<p class="n-l" style="padding-left:0px">-DreamShaper<span class="say">드림셰이퍼</span> · Realistic Vision V6.0<span class="say">리얼리스틱 비전</span> 다운</p>
+<p class="n-l" style="padding-left:7px">(noVAE 버전 X → 색이 뿌옇게 나옴)</p>
+<p class="n-l" style="padding-left:0px">-Documents\ComfyUI\models\checkpoints 에 넣기</p>
+<p class="n-l" style="padding-left:7px">(Stability Matrix 공용 : Data\Models\StableDiffusion)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>R</kbd> 새로고침 → 안 보이면 ComfyUI 재실행</p>
+<div class="n-cols"><div>
+<p class="n-sub">>Load Checkpoint로 다시 연결</p>
+<p class="n-l" style="padding-left:0px">-더블클릭 → Load Checkpoint<span class="say">로드 체크포인트</span></p>
+<p class="n-l" style="padding-left:7px">-MODEL → KSampler(model)</p>
+<p class="n-l" style="padding-left:7px">-CLIP → CLIP Text Encode 두 개(clip)</p>
+<p class="n-l" style="padding-left:7px">-VAE → VAE Decode(vae)</p>
+<p class="n-l" style="padding-left:0px">-더블클릭 → Empty Latent Image<span class="say">엠티 레이턴트 이미지</span> → KSampler(latent_image)</p>
+<p class="n-l" style="padding-left:0px">-Z-Image 노드 5개 선택 → <kbd>Delete</kbd></p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>비교</p>
+<p class="n-it">ㆍDreamShaper → Run</p>
+<p class="n-it">ㆍRealistic → Run</p>
+<p class="n-it">ㆍSave Image Node 복제 : <kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></p>
+<p class="n-l" style="padding-left:0px">-Node 연결/해제 : 출력 점 드래그 / 입력 점에서 끌어내 빈 곳에 놓기</p>
+<p class="n-l" style="padding-left:0px">(KSampler : control after generate : fixed</p>
+<p class="n-l" style="padding-left:7px">-설정값이 변경되면 전체적인 구도, 느낌은 비슷하다</p>
+<p class="n-l" style="padding-left:7px">-프롬프트를 바꾸면 완전 달라진다)</p>
+</div></div>
+<h4 class="n-sec">■노드 설정 — KSampler · Latent · Save Image (SD1.5 수치)</h4>
+<div class="table-scroll"><table><thead><tr><th>속성</th><th>발음</th><th>값</th><th>뜻 · 조절</th></tr></thead><tbody><tr><td>seed</td><td>시드</td><td>—</td><td>경우의 수 번호. 같은 seed + 같은 설정 = 같은 그림</td></tr><tr><td>control after generate</td><td>컨트롤 애프터 제너레이트</td><td>fixed</td><td>fixed<span class="say">픽스드</span> 고정 / randomize<span class="say">랜더마이즈</span> 매번 바뀜</td></tr><tr><td>steps</td><td>스텝스</td><td>30</td><td>노이즈 걷는 횟수. 20~50. 높을수록 세밀·느림</td></tr><tr><td>cfg</td><td>씨에프지</td><td>7.5</td><td>프롬프트를 따르는 강도. 7~10. 너무 높으면 색이 타고 딱딱해짐</td></tr><tr><td>sampler_name</td><td>샘플러 네임</td><td>dpmpp_2m</td><td>디피엠 플러스플러스 투엠 : 세밀·선명 / dpmpp_sde : 자연스러움(2배 느림)</td></tr><tr><td>scheduler</td><td>스케줄러</td><td>karras</td><td>카라스 : 뒤로 갈수록 조금씩 걷어 내 디테일 좋음</td></tr><tr><td>denoise</td><td>디노이즈</td><td>1.0</td><td>빈 캔버스는 1. img2img는 0.6~0.9. 0.3 이하면 거의 안 바뀜</td></tr><tr><td>width · height</td><td>위드스 · 하이트</td><td>512 · 768</td><td>8의 배수. SD1.5는 512 기준 학습 → 크게 하면 사람이 둘</td></tr><tr><td>batch_size</td><td>배치 사이즈</td><td>1</td><td>한 번에 뽑는 장수. 늘리면 VRAM 부족</td></tr><tr><td>filename_prefix</td><td>파일네임 프리픽스</td><td>bottle</td><td>image/bottle → image 폴더 안. _00001은 번호</td></tr></tbody></table></div>
+<p class="n-star">결과 : Assets 패널 / Documents\ComfyUI\output (Save Image 미리보기는 껐다 켜면 사라짐)</p>
+<p class="n-star">CivitAI 결과물 클릭 → 오른쪽 Prompt · Other metadata(KSampler 값) 그대로 참고</p>
+<h4 class="n-sec">■실습 D — 프롬프트 다듬기</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Checkpoint : realistic / Empty Latent : W 512 · H 768</p>
+<p class="n-sub">>일반 프롬프트</p>
+<p class="n-l" style="padding-left:0px">-긍정 : masterpiece, best quality, a handsome young man, forest, cloth</p>
+<p class="n-l" style="padding-left:0px">-부정 : text, watermark, low quality</p>
+<p class="n-sub">>ChatGPT : 프롬프트 얻기</p>
+<p class="n-l" style="padding-left:0px">-추천하는 옷 · 카메라 앵글 질문 → 단어 적용</p>
+<p class="n-l" style="padding-left:0px">-fixed : 같은 인물(분위기만) / randomize : 다른 인물</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>순서 : 퀄리티 → 피사체 → 장소 → 복장 → 카메라 → 조명 → 색감</p>
+<p class="n-l" style="padding-left:0px">-masterpiece<span class="say">마스터피스</span>, best quality, photorealistic<span class="say">포토리얼리스틱</span></p>
+<p class="n-l" style="padding-left:0px">-handsome young man in forest</p>
+<p class="n-l" style="padding-left:0px">-earth tone forest ranger outfit</p>
+<p class="n-l" style="padding-left:0px">-medium shot, three-quarter view<span class="say">쓰리쿼터 뷰 : 45도</span>, 85mm lens, shallow depth of field<span class="say">섈로우 뎁스 오브 필드 : 배경 흐림</span></p>
+<p class="n-l" style="padding-left:0px">-soft sunlight through trees, warm natural lighting</p>
+<p class="n-l" style="padding-left:0px">-cinematic color grading<span class="say">시네마틱 컬러 그레이딩</span></p>
+<p class="n-star">두 명 나올 때 : 부정 multiple people, two people, 2boys / 긍정 solo, 1boy / 세로 512×768</p>
+</div></div>
+<h4 class="n-sec">■실습 E — 이미지로 Latent 지정하기</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>준비</p>
+<p class="n-l" style="padding-left:0px">-Stability Matrix → Extensions → ComfyUI Essentials<span class="say">에센셜스</span> → 재실행</p>
+<p class="n-it">ㆍLoad Image : 원하는 분위기 사진 (Pexels · Pixabay)</p>
+<p class="n-it">ㆍImage Resize<span class="say">이미지 리사이즈</span></p>
+<p class="n-l" style="padding-left:0px">-512 · 768 (8의 배수)</p>
+<p class="n-l" style="padding-left:0px">-method<span class="say">메소드</span> : pad<span class="say">패드</span> 여백 채움 / fill / crop<span class="say">필 크롭</span> 비율 유지하며 자름 / stretch<span class="say">스트레치</span> 늘림 / keep proportion<span class="say">킵 프로포션</span> 비율 유지</p>
+<p class="n-l" style="padding-left:0px">-multiple_of<span class="say">멀티플 오브</span> : 2</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-it">ㆍVAE Encode<span class="say">브이에이이 인코드</span></p>
+<p class="n-l" style="padding-left:0px">-Resize(IMAGE) → pixels<span class="say">픽셀스</span></p>
+<p class="n-l" style="padding-left:0px">-Load Checkpoint(VAE) → vae</p>
+<p class="n-l" style="padding-left:0px">-LATENT → KSampler(latent_image)</p>
+<p class="n-it">ㆍKSampler denoise</p>
+<p class="n-l" style="padding-left:0px">-0.6 : 원본 구도 거의 유지 / 0.9 : 프롬프트 쪽으로 크게 바뀜</p>
+<p class="n-sub">>Workspace 저장</p>
+<p class="n-l" style="padding-left:0px">-왼쪽 위 메뉴 → File → Save(덮어쓰기) / Save As((세이브 애즈), 다른 이름) : Basic</p>
+</div></div>
+<h4 class="n-sec">■실습 F — LoRA 적용하기</h4>
+<div class="n-cols"><div>
+<p class="n-l" style="padding-left:0px">-LoRA<span class="say">로라</span> : 특정 느낌만 학습한 작은 추가 모델 (프롬프트 한계 보완)</p>
+<p class="n-sub">>CivitAI (SD1.5용)</p>
+<p class="n-l" style="padding-left:0px">-디테일 : Add More Details<span class="say">애드 모어 디테일스</span></p>
+<p class="n-l" style="padding-left:0px">-빛 : Light Control - Back Front (+ 정면광 / − 역광)</p>
+<p class="n-l" style="padding-left:0px">-얼굴 : Real Face (ff_v3)</p>
+<p class="n-l" style="padding-left:0px">-손 : SD1.5용으로 (Hand Detail FLUX & XL은 SD1.5에서 안 맞음)</p>
+<p class="n-l" style="padding-left:0px">-Data\Models\Lora 로 이동 → <kbd>R</kbd></p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>노드</p>
+<p class="n-l" style="padding-left:0px">-Checkpoint 노드들 <kbd>Ctrl</kbd>+드래그 → <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> → 아래로</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group Checkpoint / Lora (우클릭 Edit Group : Color · Size)</p>
+<p class="n-it">ㆍLoad LoRA<span class="say">로드 로라</span></p>
+<p class="n-l" style="padding-left:0px">-Checkpoint(MODEL, CLIP) → LoRA(model, clip)</p>
+<p class="n-l" style="padding-left:0px">-LoRA(MODEL) → KSampler / LoRA(CLIP) → CLIP Text Encode</p>
+<p class="n-it">ㆍImage Compare<span class="say">이미지 컴페어</span> (Extensions 설치)</p>
+<p class="n-l" style="padding-left:0px">-두 VAE Decode(IMAGE) 연결 → 슬라이더로 A/B</p>
+</div></div>
+<div class="table-scroll"><table><thead><tr><th>LoRA</th><th>strength_model<span class="say">스트렝스 모델</span> 그림 영향</th><th>strength_clip<span class="say">스트렝스 클립</span> 프롬프트 해석</th></tr></thead><tbody><tr><td>more_detail</td><td>0.8</td><td>1</td></tr><tr><td>ff_v3 (Real Face)</td><td>0.7</td><td>1</td></tr><tr><td>손 디테일</td><td>0.8</td><td>0.8</td></tr><tr><td>Backlight_Slider</td><td>-3 (−5 ~ +5, −는 역광)</td><td>1</td></tr></tbody></table></div>
+<p class="n-star">KSampler steps 40~50 → 더 세밀 / 안 쓰는 노드 <kbd>Ctrl</kbd>+<kbd>B</kbd></p>
+<h4 class="n-sec">■자주 나는 문제</h4>
+<p class="n-l" style="padding-left:0px">-Python was not found<span class="say">파이썬 워즈 낫 파운드</span> → PATH 체크 누락 → Modify</p>
+<p class="n-l" style="padding-left:0px">-Checkpoint 목록 비어 있음 → 폴더 위치 → <kbd>R</kbd> → 재실행</p>
+<p class="n-l" style="padding-left:0px">-Out of memory<span class="say">아웃 오브 메모리</span> → 512, batch 1, 다른 프로그램 끄기</p>
+<p class="n-l" style="padding-left:0px">-색이 뿌옇다 → noVAE 모델 → VAE 포함 버전 / Load VAE로 vae-ft-mse</p>
+<p class="n-l" style="padding-left:0px">-빨간 노드 Missing Node<span class="say">미싱 노드</span> → Manager → Install Missing Custom Nodes</p>
+<h4 class="n-sec">■체크 리스트</h4>
+<p class="n-l" style="padding-left:0px">-□ 모든 PC에서 127.0.0.1:8188 열림 / Widget control mode = Before</p>
+<p class="n-l" style="padding-left:0px">-□ 기본 노드 흐름 · 누락 모델 설명</p>
+<p class="n-l" style="padding-left:0px">-□ Load Checkpoint 재연결 → DreamShaper · Realistic 비교</p>
+<p class="n-l" style="padding-left:0px">-□ fixed / randomize 차이 확인</p>
+<p class="n-l" style="padding-left:0px">-□ 프롬프트 순서대로 한 명 인물</p>
+<p class="n-l" style="padding-left:0px">-□ img2img denoise 비교</p>
+<p class="n-l" style="padding-left:0px">-□ LoRA 전후 Image Compare</p>
+<p class="n-l" style="padding-left:0px">-□ Basic 저장</p>
+
+    <nav class="snav"><span style=flex:1></span><a class="nx" href="02.html"><small>Project 02 →</small>형태와 분위기 잡기 — ControlNet · IPAdapter</a></nav>
+    <div class="d-foot">Maya 7 · Project 01</div>
+  </main><style>
+  .t-badge{display:inline-block;font-size:11px;letter-spacing:.1em;color:#d4a72c;border:1px solid #d4a72c66;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .doc h4.n-sec{color:#d4a72c;font-size:19px;font-weight:700;margin:42px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc .n-sub{color:#5b9bd5;font-weight:700;margin:16px 0 4px}
+  .doc .n-it{color:#6aa87a;font-weight:700;margin:10px 0 2px}
+  .doc .n-l{margin:2px 0;line-height:1.75}
+  .doc .n-star{color:var(--ink);background:var(--panel);border-left:2px solid #d4a72c;padding:6px 10px;margin:10px 0}
+  .doc .n-memo{color:var(--sub);font-size:13.5px;border-left:2px solid var(--line);padding:2px 10px;margin:8px 0}
+  .doc .n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:6px 0 14px}
+  @media(max-width:760px){.doc .n-cols{grid-template-columns:1fr}}
+  .doc .say{font-size:.82em;color:#c58fd6;font-weight:400;margin-left:2px;white-space:nowrap}
+  .doc .say::before{content:"("} .doc .say::after{content:")"}
+  .doc kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel);white-space:nowrap}
+</style>
+</div>
+</body>
+</html>

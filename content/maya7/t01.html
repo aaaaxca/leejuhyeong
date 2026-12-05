@@ -1,0 +1,194 @@
+<div class="day-head"><span class="day-num">Project 01</span><h3>ComfyUI 시작하기 — 설치·기본 노드·Checkpoint·프롬프트·LoRA</h3></div>
+<p class="goal">강사용 진행 노트 — 단축키 · 발음 · 수치값까지</p>
+<div class="table-scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>목표</td><td>Stability Matrix로 ComfyUI 설치 → 기본 노드로 생성 → Checkpoint·프롬프트·이미지·LoRA를 바꿔 가며 비교</td></tr><tr><td>미리 준비</td><td>실습실 PC Stability Matrix <b>같은 버전</b>, DreamShaper · Realistic Vision V6.0 · LoRA 미리 다운, CivitAI NSFW 숨김</td></tr><tr><td>결과물</td><td>Basic 워크플로 저장, DreamShaper·Realistic 비교, LoRA 전후 비교</td></tr></tbody></table></div>
+<h4 class="n-sec">■ComfyUI 공통 단축키</h4>
+<div class="n-cols"><div>
+<p class="n-l" style="padding-left:0px">-빈 곳 <b>더블클릭</b> : 노드 검색·생성</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Enter</kbd> : Run (실행)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd> : 노드 복제</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> : 연결선까지 복제</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>B</kbd> : Bypass<span class="say">바이패스</span> 건너뛰기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>M</kbd> : Mute<span class="say">뮤트</span> 끄기</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group<span class="say">그룹</span> 묶기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Z</kbd> : 되돌리기 / <kbd>Ctrl</kbd>+<kbd>S</kbd> : 저장</p>
+<p class="n-l" style="padding-left:0px">-<kbd>R</kbd> : 모델 목록 새로고침</p>
+<p class="n-l" style="padding-left:0px">-<kbd>.</kbd> : 노드 전체가 보이게 화면 맞추기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Space</kbd>+드래그 : 화면 이동 / 휠 : 확대·축소</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+드래그 : 박스 선택 / <kbd>Shift</kbd>+클릭 : 선택 추가</p>
+</div></div>
+<h4 class="n-sec">■이론</h4>
+<p class="n-l" style="padding-left:0px">-Stable Diffusion<span class="say">스테이블 디퓨전</span> : 텍스트 → 이미지 생성 AI 모델</p>
+<p class="n-l" style="padding-left:0px">-Stability Matrix : Stable Diffusion 관련 프로그램 설치·관리 런처</p>
+<p class="n-l" style="padding-left:0px">-ComfyUI : 이미지 생성 과정을 노드로 연결해 직접 만드는 툴</p>
+<h4 class="n-sec">■실습 A — 설치</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Python<span class="say">파이썬</span> 검색 후</p>
+<p class="n-l" style="padding-left:0px">-python.org → Downloads<span class="say">다운로즈</span> → Windows</p>
+<p class="n-l" style="padding-left:0px">-최신 Windows installer (64-bit)<span class="say">윈도우즈 인스톨러</span> 다운 → 실행</p>
+<p class="n-l" style="padding-left:0px">-<b>Add python.exe to PATH</b><span class="say">애드 파이썬 닷 엑세 투 패스</span> 체크 → Install Now</p>
+<p class="n-l" style="padding-left:7px">(PATH = 윈도우가 프로그램을 찾는 주소록. 빠지면 ComfyUI가 Python을 못 찾음 → 설치 파일 다시 실행 → Modify로 체크)</p>
+<p class="n-sub">>Git<span class="say">깃</span> 검색 후</p>
+<p class="n-l" style="padding-left:0px">-git-scm.com → Downloads → Windows → Click here to download</p>
+<p class="n-l" style="padding-left:0px">-설치 : 계속 Next<span class="say">넥스트</span></p>
+<p class="n-l" style="padding-left:0px">-View Release Notes<span class="say">뷰 릴리즈 노츠</span> 체크 해제 → Finish<span class="say">피니시</span></p>
+<p class="n-l" style="padding-left:7px">(Release Notes = 이번 버전 변경 안내 문서, 설치와 무관)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>Stability Matrix<span class="say">스테빌리티 매트릭스</span> 검색 후 → Lykos AI<span class="say">라이코스 에이아이</span></p>
+<p class="n-l" style="padding-left:0px">-Downloads → Windows → Download</p>
+<p class="n-l" style="padding-left:0px">-설치할 위치에 압축 풀기 (D 드라이브도 가능, 모델이 수십 GB로 늘어남)</p>
+<p class="n-l" style="padding-left:0px">-StabilityMatrix.exe 실행</p>
+<p class="n-l" style="padding-left:7px">-Portable Mode<span class="say">포터블 모드</span> : 프로그램·모델이 모두 이 폴더 안에 저장</p>
+<p class="n-l" style="padding-left:7px">-Share Analytics<span class="say">셰어 애널리틱스</span> : 사용 기록을 이름 없이 개발사에 보낼지 (기능 차이 없음)</p>
+<p class="n-l" style="padding-left:7px">-ComfyUI<span class="say">컴피 유아이</span> → Download → 대기</p>
+<p class="n-l" style="padding-left:7px">-Packages<span class="say">패키지스</span> 목록에 ComfyUI 표시되면 완료</p>
+<p class="n-star">★업데이트 알림이 떠도 수업 중엔 누르지 않기 (학생마다 버전이 달라짐)</p>
+</div></div>
+<p class="n-sub">>Stability Matrix 메뉴</p>
+<div class="table-scroll"><table><thead><tr><th>메뉴</th><th>발음</th><th>하는 일</th></tr></thead><tbody><tr><td>Packages</td><td>패키지스</td><td>설치된 생성 프로그램 목록 · Launch</td></tr><tr><td>Inference</td><td>인퍼런스</td><td>노드 없이 간단한 화면으로 생성</td></tr><tr><td>Checkpoint Manager</td><td>체크포인트 매니저</td><td>받은 체크포인트 관리</td></tr><tr><td>Model Browser</td><td>모델 브라우저</td><td>CivitAI · Hugging Face 모델 바로 받기</td></tr><tr><td>Image Lab</td><td>이미지 랩</td><td>클라우드 AI(Gemini)로 채팅식 생성·편집. API 키 필요, 이번 과정 사용 X</td></tr><tr><td>Output Browser</td><td>아웃풋 브라우저</td><td>만든 이미지 확인</td></tr><tr><td>Extensions</td><td>익스텐션스</td><td>커스텀 노드 설치</td></tr></tbody></table></div>
+<h4 class="n-sec">■실습 B — 실행하고 오류 확인 (ComfyUI Basic)</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Launch<span class="say">런치</span></p>
+<p class="n-l" style="padding-left:0px">-Packages → ComfyUI → Launch</p>
+<p class="n-l" style="padding-left:0px">-로그에 <kbd>http://127.0.0.1:8188</kbd> → 브라우저로 열림</p>
+<p class="n-l" style="padding-left:7px">(127.0.0.1 = 내 컴퓨터 자신)</p>
+<p class="n-sub">>Setting(왼쪽 위 메뉴 또는 왼쪽 아래 톱니바퀴)</p>
+<p class="n-l" style="padding-left:0px">-Settings<span class="say">세팅스</span></p>
+<p class="n-l" style="padding-left:7px">-Comfy : 언어 (수업은 영어 메뉴 기준 — 노드 검색이 영어)</p>
+<p class="n-l" style="padding-left:7px">-LiteGraph<span class="say">라이트그래프</span> : Link Render Mode<span class="say">링크 렌더 모드</span> : <b>Linear</b><span class="say">리니어</span></p>
+<p class="n-l" style="padding-left:14px">(연결선이 곧게 → 어디로 가는지 따라가기 쉬움)</p>
+<p class="n-l" style="padding-left:7px">-Comfy → Widget control mode<span class="say">위젯 컨트롤 모드</span> : <b>Before</b><span class="say">비포</span></p>
+<p class="n-l" style="padding-left:14px">(Project 02에서 설명 — seed 고정 문제 예방, 미리 바꿔 두기)</p>
+<p class="n-it">ㆍWorkflow<span class="say">워크플로</span></p>
+<p class="n-l" style="padding-left:0px">-Unsaved Workflow tab 닫으면 기본 노드 항목이 나타난다</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>기본 노드 흐름 (업데이트 후 Z-Image Turbo<span class="say">지 이미지 터보</span> 기준)</p>
+<p class="n-l" style="padding-left:0px">-Load Diffusion Model<span class="say">로드 디퓨전 모델</span> : 그림 그리는 본체 = 화가</p>
+<p class="n-l" style="padding-left:0px">-ModelSamplingAuraFlow<span class="say">모델 샘플링 오라플로우</span> : 붓질 방식 맞춤, 건드리지 않음</p>
+<p class="n-l" style="padding-left:0px">-Load CLIP<span class="say">로드 클립</span> : 프롬프트 통역사</p>
+<p class="n-l" style="padding-left:0px">-CLIP Text Encode<span class="say">클립 텍스트 인코드</span> : 긍정 / 부정</p>
+<p class="n-l" style="padding-left:0px">-EmptySD3LatentImage<span class="say">엠티 에스디쓰리 레이턴트 이미지</span> : 빈 캔버스 1024×1024</p>
+<p class="n-l" style="padding-left:0px">-KSampler<span class="say">케이 샘플러</span> : 노이즈를 걷어 내며 그림 완성 (섞기)</p>
+<p class="n-l" style="padding-left:0px">-Load VAE · VAE Decode<span class="say">브이에이이 디코드</span> : 수치값을 이미지로 = 인화기</p>
+<p class="n-l" style="padding-left:0px">-Save Image<span class="say">세이브 이미지</span> : 결과</p>
+</div></div>
+<p class="n-sub">>Run<span class="say">런</span></p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Enter</kbd></p>
+<p class="n-l" style="padding-left:0px">-Canvas에 있는 Node들을 통해 계산</p>
+<p class="n-l" style="padding-left:0px">(모델이 없기 때문에 오류 → Missing Models<span class="say">미싱 모델스</span> 창)</p>
+<h4 class="n-sec">■누락된 모델 — 오류가 나는 이유</h4>
+<div class="n-cols"><div>
+<p class="n-it">ㆍ누락 모델 (Z-Image Turbo)</p>
+<p class="n-l" style="padding-left:0px">-qwen_3_4b<span class="say">큐원 쓰리 포비</span> : Text Encoder 7.49GB (통역사)</p>
+<p class="n-l" style="padding-left:0px">-z_image_turbo_bf16 : Diffusion Model 11.46GB (화가)</p>
+<p class="n-l" style="padding-left:0px">-ae<span class="say">에이이</span> : VAE 335MB (인화기)</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-star">★약 19GB → 수업 중 다운 X, SD1.5 Checkpoint로 진행</p>
+<p class="n-memo">"옛날 DreamShaper(SD1.5)는 셋이 합쳐져도 2GB. Z-Image는 통역사가 언어 모델 하나를 통째로 써서 한글·긴 문장을 잘 알아듣지만 무겁다"</p>
+<p class="n-l" style="padding-left:0px">-Load Checkpoint 하나 = 모델·CLIP·VAE 합친 파일 / 세 노드로 나뉜 것 = 최신 모델</p>
+</div></div>
+<h4 class="n-sec">■실습 C — Checkpoint 받아서 실행하기</h4>
+<p class="n-sub">>Checkpoint model</p>
+<p class="n-it">ㆍCivitAI<span class="say">시비타이</span> 홈페이지</p>
+<p class="n-l" style="padding-left:0px">-Models → Filters<span class="say">필터스</span> : All Time · Checkpoint · SD 1.5</p>
+<p class="n-l" style="padding-left:0px">-DreamShaper<span class="say">드림셰이퍼</span> · Realistic Vision V6.0<span class="say">리얼리스틱 비전</span> 다운</p>
+<p class="n-l" style="padding-left:7px">(noVAE 버전 X → 색이 뿌옇게 나옴)</p>
+<p class="n-l" style="padding-left:0px">-Documents\ComfyUI\models\checkpoints 에 넣기</p>
+<p class="n-l" style="padding-left:7px">(Stability Matrix 공용 : Data\Models\StableDiffusion)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>R</kbd> 새로고침 → 안 보이면 ComfyUI 재실행</p>
+<div class="n-cols"><div>
+<p class="n-sub">>Load Checkpoint로 다시 연결</p>
+<p class="n-l" style="padding-left:0px">-더블클릭 → Load Checkpoint<span class="say">로드 체크포인트</span></p>
+<p class="n-l" style="padding-left:7px">-MODEL → KSampler(model)</p>
+<p class="n-l" style="padding-left:7px">-CLIP → CLIP Text Encode 두 개(clip)</p>
+<p class="n-l" style="padding-left:7px">-VAE → VAE Decode(vae)</p>
+<p class="n-l" style="padding-left:0px">-더블클릭 → Empty Latent Image<span class="say">엠티 레이턴트 이미지</span> → KSampler(latent_image)</p>
+<p class="n-l" style="padding-left:0px">-Z-Image 노드 5개 선택 → <kbd>Delete</kbd></p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>비교</p>
+<p class="n-it">ㆍDreamShaper → Run</p>
+<p class="n-it">ㆍRealistic → Run</p>
+<p class="n-it">ㆍSave Image Node 복제 : <kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></p>
+<p class="n-l" style="padding-left:0px">-Node 연결/해제 : 출력 점 드래그 / 입력 점에서 끌어내 빈 곳에 놓기</p>
+<p class="n-l" style="padding-left:0px">(KSampler : control after generate : fixed</p>
+<p class="n-l" style="padding-left:7px">-설정값이 변경되면 전체적인 구도, 느낌은 비슷하다</p>
+<p class="n-l" style="padding-left:7px">-프롬프트를 바꾸면 완전 달라진다)</p>
+</div></div>
+<h4 class="n-sec">■노드 설정 — KSampler · Latent · Save Image (SD1.5 수치)</h4>
+<div class="table-scroll"><table><thead><tr><th>속성</th><th>발음</th><th>값</th><th>뜻 · 조절</th></tr></thead><tbody><tr><td>seed</td><td>시드</td><td>—</td><td>경우의 수 번호. 같은 seed + 같은 설정 = 같은 그림</td></tr><tr><td>control after generate</td><td>컨트롤 애프터 제너레이트</td><td>fixed</td><td>fixed<span class="say">픽스드</span> 고정 / randomize<span class="say">랜더마이즈</span> 매번 바뀜</td></tr><tr><td>steps</td><td>스텝스</td><td>30</td><td>노이즈 걷는 횟수. 20~50. 높을수록 세밀·느림</td></tr><tr><td>cfg</td><td>씨에프지</td><td>7.5</td><td>프롬프트를 따르는 강도. 7~10. 너무 높으면 색이 타고 딱딱해짐</td></tr><tr><td>sampler_name</td><td>샘플러 네임</td><td>dpmpp_2m</td><td>디피엠 플러스플러스 투엠 : 세밀·선명 / dpmpp_sde : 자연스러움(2배 느림)</td></tr><tr><td>scheduler</td><td>스케줄러</td><td>karras</td><td>카라스 : 뒤로 갈수록 조금씩 걷어 내 디테일 좋음</td></tr><tr><td>denoise</td><td>디노이즈</td><td>1.0</td><td>빈 캔버스는 1. img2img는 0.6~0.9. 0.3 이하면 거의 안 바뀜</td></tr><tr><td>width · height</td><td>위드스 · 하이트</td><td>512 · 768</td><td>8의 배수. SD1.5는 512 기준 학습 → 크게 하면 사람이 둘</td></tr><tr><td>batch_size</td><td>배치 사이즈</td><td>1</td><td>한 번에 뽑는 장수. 늘리면 VRAM 부족</td></tr><tr><td>filename_prefix</td><td>파일네임 프리픽스</td><td>bottle</td><td>image/bottle → image 폴더 안. _00001은 번호</td></tr></tbody></table></div>
+<p class="n-star">★결과 : Assets 패널 / Documents\ComfyUI\output (Save Image 미리보기는 껐다 켜면 사라짐)</p>
+<p class="n-star">★CivitAI 결과물 클릭 → 오른쪽 Prompt · Other metadata(KSampler 값) 그대로 참고</p>
+<h4 class="n-sec">■실습 D — 프롬프트 다듬기</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Checkpoint : realistic / Empty Latent : W 512 · H 768</p>
+<p class="n-sub">>일반 프롬프트</p>
+<p class="n-l" style="padding-left:0px">-긍정 : masterpiece, best quality, a handsome young man, forest, cloth</p>
+<p class="n-l" style="padding-left:0px">-부정 : text, watermark, low quality</p>
+<p class="n-sub">>ChatGPT : 프롬프트 얻기</p>
+<p class="n-l" style="padding-left:0px">-추천하는 옷 · 카메라 앵글 질문 → 단어 적용</p>
+<p class="n-l" style="padding-left:0px">-fixed : 같은 인물(분위기만) / randomize : 다른 인물</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>순서 : 퀄리티 → 피사체 → 장소 → 복장 → 카메라 → 조명 → 색감</p>
+<p class="n-l" style="padding-left:0px">-masterpiece<span class="say">마스터피스</span>, best quality, photorealistic<span class="say">포토리얼리스틱</span></p>
+<p class="n-l" style="padding-left:0px">-handsome young man in forest</p>
+<p class="n-l" style="padding-left:0px">-earth tone forest ranger outfit</p>
+<p class="n-l" style="padding-left:0px">-medium shot, three-quarter view<span class="say">쓰리쿼터 뷰 : 45도</span>, 85mm lens, shallow depth of field<span class="say">섈로우 뎁스 오브 필드 : 배경 흐림</span></p>
+<p class="n-l" style="padding-left:0px">-soft sunlight through trees, warm natural lighting</p>
+<p class="n-l" style="padding-left:0px">-cinematic color grading<span class="say">시네마틱 컬러 그레이딩</span></p>
+<p class="n-star">★두 명 나올 때 : 부정 multiple people, two people, 2boys / 긍정 solo, 1boy / 세로 512×768</p>
+</div></div>
+<h4 class="n-sec">■실습 E — 이미지로 Latent 지정하기</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>준비</p>
+<p class="n-l" style="padding-left:0px">-Stability Matrix → Extensions → ComfyUI Essentials<span class="say">에센셜스</span> → 재실행</p>
+<p class="n-it">ㆍLoad Image : 원하는 분위기 사진 (Pexels · Pixabay)</p>
+<p class="n-it">ㆍImage Resize<span class="say">이미지 리사이즈</span></p>
+<p class="n-l" style="padding-left:0px">-512 · 768 (8의 배수)</p>
+<p class="n-l" style="padding-left:0px">-method<span class="say">메소드</span> : pad<span class="say">패드</span> 여백 채움 / fill / crop<span class="say">필 크롭</span> 비율 유지하며 자름 / stretch<span class="say">스트레치</span> 늘림 / keep proportion<span class="say">킵 프로포션</span> 비율 유지</p>
+<p class="n-l" style="padding-left:0px">-multiple_of<span class="say">멀티플 오브</span> : 2</p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-it">ㆍVAE Encode<span class="say">브이에이이 인코드</span></p>
+<p class="n-l" style="padding-left:0px">-Resize(IMAGE) → pixels<span class="say">픽셀스</span></p>
+<p class="n-l" style="padding-left:0px">-Load Checkpoint(VAE) → vae</p>
+<p class="n-l" style="padding-left:0px">-LATENT → KSampler(latent_image)</p>
+<p class="n-it">ㆍKSampler denoise</p>
+<p class="n-l" style="padding-left:0px">-0.6 : 원본 구도 거의 유지 / 0.9 : 프롬프트 쪽으로 크게 바뀜</p>
+<p class="n-sub">>Workspace 저장</p>
+<p class="n-l" style="padding-left:0px">-왼쪽 위 메뉴 → File → Save(덮어쓰기) / Save As((세이브 애즈), 다른 이름) : Basic</p>
+</div></div>
+<h4 class="n-sec">■실습 F — LoRA 적용하기</h4>
+<div class="n-cols"><div>
+<p class="n-l" style="padding-left:0px">-LoRA<span class="say">로라</span> : 특정 느낌만 학습한 작은 추가 모델 (프롬프트 한계 보완)</p>
+<p class="n-sub">>CivitAI (SD1.5용)</p>
+<p class="n-l" style="padding-left:0px">-디테일 : Add More Details<span class="say">애드 모어 디테일스</span></p>
+<p class="n-l" style="padding-left:0px">-빛 : Light Control - Back Front (+ 정면광 / − 역광)</p>
+<p class="n-l" style="padding-left:0px">-얼굴 : Real Face (ff_v3)</p>
+<p class="n-l" style="padding-left:0px">-손 : SD1.5용으로 (Hand Detail FLUX & XL은 SD1.5에서 안 맞음)</p>
+<p class="n-l" style="padding-left:0px">-Data\Models\Lora 로 이동 → <kbd>R</kbd></p>
+<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-sub">>노드</p>
+<p class="n-l" style="padding-left:0px">-Checkpoint 노드들 <kbd>Ctrl</kbd>+드래그 → <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> → 아래로</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group Checkpoint / Lora (우클릭 Edit Group : Color · Size)</p>
+<p class="n-it">ㆍLoad LoRA<span class="say">로드 로라</span></p>
+<p class="n-l" style="padding-left:0px">-Checkpoint(MODEL, CLIP) → LoRA(model, clip)</p>
+<p class="n-l" style="padding-left:0px">-LoRA(MODEL) → KSampler / LoRA(CLIP) → CLIP Text Encode</p>
+<p class="n-it">ㆍImage Compare<span class="say">이미지 컴페어</span> (Extensions 설치)</p>
+<p class="n-l" style="padding-left:0px">-두 VAE Decode(IMAGE) 연결 → 슬라이더로 A/B</p>
+</div></div>
+<div class="table-scroll"><table><thead><tr><th>LoRA</th><th>strength_model<span class="say">스트렝스 모델</span> 그림 영향</th><th>strength_clip<span class="say">스트렝스 클립</span> 프롬프트 해석</th></tr></thead><tbody><tr><td>more_detail</td><td>0.8</td><td>1</td></tr><tr><td>ff_v3 (Real Face)</td><td>0.7</td><td>1</td></tr><tr><td>손 디테일</td><td>0.8</td><td>0.8</td></tr><tr><td>Backlight_Slider</td><td>-3 (−5 ~ +5, −는 역광)</td><td>1</td></tr></tbody></table></div>
+<p class="n-star">★KSampler steps 40~50 → 더 세밀 / 안 쓰는 노드 <kbd>Ctrl</kbd>+<kbd>B</kbd></p>
+<h4 class="n-sec">■자주 나는 문제</h4>
+<p class="n-l" style="padding-left:0px">-Python was not found<span class="say">파이썬 워즈 낫 파운드</span> → PATH 체크 누락 → Modify</p>
+<p class="n-l" style="padding-left:0px">-Checkpoint 목록 비어 있음 → 폴더 위치 → <kbd>R</kbd> → 재실행</p>
+<p class="n-l" style="padding-left:0px">-Out of memory<span class="say">아웃 오브 메모리</span> → 512, batch 1, 다른 프로그램 끄기</p>
+<p class="n-l" style="padding-left:0px">-색이 뿌옇다 → noVAE 모델 → VAE 포함 버전 / Load VAE로 vae-ft-mse</p>
+<p class="n-l" style="padding-left:0px">-빨간 노드 Missing Node<span class="say">미싱 노드</span> → Manager → Install Missing Custom Nodes</p>
+<h4 class="n-sec">■체크 리스트</h4>
+<p class="n-l" style="padding-left:0px">-□ 모든 PC에서 127.0.0.1:8188 열림 / Widget control mode = Before</p>
+<p class="n-l" style="padding-left:0px">-□ 기본 노드 흐름 · 누락 모델 설명</p>
+<p class="n-l" style="padding-left:0px">-□ Load Checkpoint 재연결 → DreamShaper · Realistic 비교</p>
+<p class="n-l" style="padding-left:0px">-□ fixed / randomize 차이 확인</p>
+<p class="n-l" style="padding-left:0px">-□ 프롬프트 순서대로 한 명 인물</p>
+<p class="n-l" style="padding-left:0px">-□ img2img denoise 비교</p>
+<p class="n-l" style="padding-left:0px">-□ LoRA 전후 Image Compare</p>
+<p class="n-l" style="padding-left:0px">-□ Basic 저장</p>
