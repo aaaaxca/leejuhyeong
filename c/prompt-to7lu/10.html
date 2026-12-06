@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>10차시 · Kling 시작 — 이미지로 영상 만들기 · 이주형 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0e0e0f; --panel:#161617; --ink:#ecebe7; --sub:#9b9a96; --faint:#68676a; --line:#262628;
+    --accent:#e6e3dc; --accent-ink:#0e0e0f;
+    --c-plan:#7d7d80; --c-wip:#c29a5c; --c-live:#7fa487; --c-done:#8e9db5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+  header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:14px;letter-spacing:.01em}
+  .crumb a{color:var(--sub);text-decoration:none} .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:8px 0 0;font-size:14px}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+
+  /* 1단계: 세로 카테고리 */
+  .cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .ic{display:inline-grid;place-items:center;color:var(--sub)}
+  .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .cat .ic{width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:.2s}
+  .cat:hover .ic{color:var(--ink);border-color:var(--sub)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .card .ic{width:22px;height:22px}
+  .lead-ic{width:28px;height:28px;margin-bottom:14px;color:var(--sub)}
+  .cat{display:grid;grid-template-columns:64px 1fr auto 24px;align-items:center;gap:20px;text-decoration:none;color:inherit;
+    padding:32px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+  .cat:hover{background:var(--panel)}
+  .cat .num{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .cat h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .cat p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .cat .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+  .cat .arr{color:var(--faint);transition:transform .2s}
+  .cat:hover .arr{transform:translateX(4px);color:var(--ink)}
+
+  /* 2·3단계 카드 */
+  .grp{margin-bottom:44px}
+  .grp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grp-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .grp-head span{font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;
+    display:flex;flex-direction:column;gap:8px;min-height:168px;color:inherit;text-decoration:none;transition:border-color .2s}
+  a.card:hover{border-color:var(--sub)}
+  .no{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--sub)}
+  .card .more{font-size:12px;color:var(--faint)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+  .tag{color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st.plan{color:var(--c-plan)} .st.wip{color:var(--c-wip)} .st.live{color:var(--c-live)} .st.done{color:var(--c-done)}
+  .row{display:flex;gap:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--sub)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+  .btn.copy{flex:0 0 auto}
+  .empty{color:var(--sub);font-size:14px;padding:40px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+
+
+  /* 번호 잠금 */
+  .pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;backdrop-filter:blur(2px)}
+  .pin-modal.on{display:flex}
+  .gate{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 24px 12px;width:min(260px,100%);text-align:center;position:relative}
+  .gate h4{margin:0 0 2px;font-size:14px;font-weight:600}
+  .gate .x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gate p{color:var(--sub);font-size:12px;margin:0 0 14px}
+  .pins{display:flex;gap:6px;justify-content:center}
+  .pins input{width:140px;height:34px;text-align:center;font:inherit;font-size:14px;letter-spacing:.12em;padding-left:.12em;border:1px solid var(--line);
+    border-radius:6px;background:var(--panel);color:var(--ink);outline:none}
+  .pins input:focus{border-color:var(--sub)}
+  .gate .err{color:#d08a7c;font-size:11px;height:16px;margin-top:8px}
+  .shake{animation:sh .35s}
+  @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .cat .lock{font-size:12px;color:var(--faint)}
+
+  /* 3단계: 과정 상세 */
+  .d-eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .d-title{font-size:36px}
+  .d-title .sub{color:var(--sub);font-weight:500}
+  .d-lead{max-width:560px;font-size:15px;line-height:1.75;margin-top:14px}
+  .d-sec{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0 0 18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;min-height:112px;
+    display:flex;flex-direction:column;gap:6px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s}
+  .pcard .pno{font-size:11px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pcard h3{margin:0;font-size:15px;font-weight:600}
+  .pcard .ps{margin-top:auto;font-size:12px;color:var(--faint)}
+  .pcard.ready{border-style:dashed;background:transparent}
+  .pcard.ready h3{color:var(--sub);font-weight:500}
+  .pcard.sample{opacity:.55}
+  a.pcard:hover{border-color:var(--sub)}
+  .pcard .row{margin-top:auto}
+  .pcard .btn{font-size:12px;padding:6px 8px}
+  .d-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+  @media (max-width:860px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:460px){ .pgrid{grid-template-columns:1fr} .d-title{font-size:27px} }
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 72px} h1{font-size:24px}
+    .cat{grid-template-columns:40px 1fr 16px;gap:12px;padding:24px 4px} .cat .ic{width:40px;height:40px;padding:10px} .cat .cnt{display:none} .cat h2{font-size:18px}
+  }
+
+  .stu header{margin-bottom:40px}
+  a.pcard{cursor:pointer}
+  a.pcard .ps{color:var(--sub)}
+  .notice{color:var(--sub);font-size:14px;padding:32px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--sub)}
+  .meta-row span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);margin:0 8px 2px 0;vertical-align:middle}
+  .phase{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--sub)}
+  .phase span{border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .doc{font-size:15px;line-height:1.8;word-break:keep-all}
+  .doc p{margin:0 0 1em} .doc ul{margin:0 0 1em;padding-left:1.2em} .doc li{margin-bottom:.4em}
+  .doc b,.doc strong{color:var(--ink);font-weight:600}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1em .4em}
+  .hub-section{margin:56px 0 0}
+  .hub-section-head{margin-bottom:16px}
+  .hub-section-head h2{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0}
+  .hub-section-head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .doc table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .doc th,.doc td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .doc th{background:var(--panel);font-weight:600;color:var(--sub);font-size:13px;white-space:nowrap}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc .ok{color:var(--c-live);font-weight:600}
+  .callout{border:1px solid var(--line);border-left:2px solid var(--sub);background:var(--panel);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout-label{font-weight:600;margin-bottom:6px}
+  .callout--tip{border-left-color:var(--c-done)} .callout--tip .callout-label{color:var(--c-done)}
+  .callout--warning{border-left-color:#d08a7c}
+  .goal{font-size:15px;color:var(--sub);max-width:640px;line-height:1.75;margin:14px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tags .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+  .tags .tag.time{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc h4{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:0 0 10px}
+  .practice-card{border:1px solid var(--line);border-left:3px solid var(--c-wip);border-radius:8px;background:var(--panel);padding:18px 20px;margin:16px 0}
+  .practice-title{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--c-wip)}
+  .practice-card>p{margin:0;font-size:14px;color:var(--sub)}
+  .practice-prep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}
+  .practice-prep .prep-label{font-weight:600;margin-bottom:4px;color:var(--sub)}
+  .practice-prep ul{list-style:none;padding:0;margin:0} .practice-prep li{margin:0 0 .2em}
+  .practice-prep .meta{display:inline;color:var(--faint);border:0;padding:0;margin:0;font-size:inherit}
+  .adjust,.out{border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--sub)}
+  .adjust{border:1px dashed var(--line)}
+  .out{background:var(--panel);border:1px solid var(--line)}
+  .doc .timeline{list-style:none;margin:20px 0 8px;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .doc .timeline li{position:relative;margin:0 0 30px}
+  .timeline li:last-child{margin-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-wip);box-shadow:0 0 0 4px var(--bg,#fff)}
+  .tl-year{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--c-wip);letter-spacing:.02em}
+  .tl-title{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin:6px 0 6px}
+  .timeline p{margin:0;color:var(--sub);font-size:14.5px}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin:20px 0 28px}
+  .concept-list{display:flex;flex-direction:column;gap:8px}
+  .concept-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
+  .concept-card:last-child{border-color:color-mix(in srgb,var(--c-wip) 45%,var(--line))}
+  .cc-name{font-weight:600;color:var(--ink);font-size:15px}
+  .concept-card:last-child .cc-name{color:var(--c-wip)}
+  .cc-name small{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+  .concept-card p{margin:3px 0 4px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .cc-ex{font-size:12.5px;color:var(--faint)}
+  @media (max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-grid figure{max-width:360px;margin:0 auto}}
+  .doc ol.steps{margin:12px 0 0;padding-left:1.3em;font-size:14px;color:var(--sub)}
+  .doc ol.steps li{margin-bottom:.55em}
+  .doc ol.steps b{color:var(--ink)}
+  .sec-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:22px 0 8px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sec-nav a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--panel);white-space:nowrap;flex-shrink:0}
+  .sec-nav a:hover{color:var(--ink);border-color:var(--sub)}
+  .sec-nav a span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .doc h2.sec-head{display:flex;align-items:center;gap:12px;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:500;color:var(--ink);margin:64px 0 16px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  .doc .sec-nav + h2.sec-head{border-top:0;padding-top:0;margin-top:44px}
+  .sec-num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);background:color-mix(in srgb,var(--c-wip) 10%,transparent)}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:6px;padding:3px 10px;vertical-align:middle}
+  .dl-btn::before{content:"↓"}
+  .dl-btn:hover{background:color-mix(in srgb,var(--c-wip) 14%,transparent)}
+  .files-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:8px;padding:9px 16px;background:color-mix(in srgb,var(--c-wip) 8%,transparent)}
+  .files-btn:hover{background:color-mix(in srgb,var(--c-wip) 16%,transparent)}
+  .prep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 16px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:14px}
+  .pb-label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-right:2px}
+  .pb-label::before{content:"";width:15px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pb-label::after{content:":";margin-left:-3px}
+  .pb-item{display:inline-flex;align-items:baseline;gap:6px}
+  .pb-num{color:var(--ink);font-weight:600}
+  .pb-item b{color:var(--ink);font-weight:600}
+  .pb-item small{color:var(--faint);font-size:12px}
+  .pb-sep{color:var(--faint)}
+  .doc .hl,.doc b.hl,.doc code.hl{color:var(--c-wip)}
+  .doc code.hl{border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc ol.num-steps{list-style:none;counter-reset:ns;margin:8px 0 12px;padding:0}
+  .doc ol.num-steps>li{counter-increment:ns;position:relative;padding:6px 0 6px 52px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .doc ol.num-steps>li::before{content:counter(ns,decimal-leading-zero);position:absolute;left:0;top:6px;width:30px;padding-right:10px;border-right:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.95;color:var(--faint);text-align:left}
+  .doc ol.num-steps b{color:var(--ink)}
+  .doc ol.sub-steps{list-style:none;counter-reset:ss;margin:8px 0 6px;padding:0}
+  .doc ol.sub-steps li{counter-increment:ss;position:relative;padding:3px 0 3px 26px;font-size:14px}
+  .doc ol.sub-steps li::before{content:counter(ss) ")";position:absolute;left:4px;color:var(--faint);font-size:12.5px}
+  .doc ol.num-steps .meta{display:block;font-size:12.5px;color:var(--faint);margin-top:4px;border:0;padding:0}
+  .step-group{margin:18px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc p.note{font-size:13px;color:var(--faint);margin:2px 0 14px}
+  .duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .duo-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+  .duo-title{font-weight:600;color:var(--c-wip);margin-bottom:6px}
+  .duo-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+  .duo-card p.duo-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:640px){.duo-cards{grid-template-columns:1fr}}
+  .pbox{position:relative;margin:10px 0 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,black)}
+  .pbox-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);padding:8px 14px 0}
+  .pbox pre{margin:0;padding:10px 70px 12px 14px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--ink)}
+  .pbox-copy{position:absolute;top:7px;right:8px;font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
+  .pbox-copy:hover{color:var(--ink);border-color:var(--sub)}
+  .pbox-copy.ok{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .pbox .nc{color:var(--faint);font-size:12.5px;margin-left:6px;user-select:none}
+  .result-box{margin:-4px 0 16px;border-left:2px solid var(--line);padding:4px 0 4px 16px}
+  .result-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+  .result-box p{margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.75}
+  .doc details.toggle{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  .doc details.toggle>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--sub);list-style:none}
+  .doc details.toggle>summary::-webkit-details-marker{display:none}
+  .doc details.toggle>summary::before{content:"+";display:inline-block;width:16px;color:var(--faint)}
+  .doc details.toggle[open]>summary::before{content:"−"}
+  .doc details.toggle .pbox{margin:0 12px 12px}
+  .snav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .snav a{flex:1;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .snav a:hover{border-color:var(--sub)}
+  .snav small{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:2px}
+  .snav .nx{text-align:right}
+  .snav .off{flex:1;border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--faint);font-size:14px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+
+  .tcrumb{display:none} .tcrumb.on{display:flex} .tcrumb.on~.back,.tcrumb.on~.back+br{display:none}
+</style>
+</head>
+<body class="stu">
+<div class="wrap">
+  <header>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../prompt-to7lu.html">AI 프롬프트 엔지니어링</a> <span>/</span> <b>10차시</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <a class="back" href="../prompt-to7lu.html">← AI 프롬프트 엔지니어링 전체</a><br>
+    <span class="d-eyebrow">AI 프롬프트 엔지니어링 · 10차시</span>
+    <h1 class="d-title">Kling 시작</h1>
+    <p class="lead d-lead">이미지로 영상 만들기</p>
+    <p class="goal">Midjourney로 만든 이미지를 Kling에 넣어 움직이는 영상으로 만듭니다. 이미지 프롬프트와 다른 영상 프롬프트 쓰는 법을 익히고, Kling 4.0의 두 입구인 키프레임과 옴니 레퍼런스로 주인공의 첫 영상, 계절이 바뀌는 영상, 한국어로 말하는 영상을 만들어 봅니다.</p>
+    <div class="tags"><span class="tag">Kling 4.0 (웹)</span><span class="tag">ChatGPT</span><span class="tag">Midjourney</span></div>
+  </header>
+  <main class="doc">
+    <nav class="sec-nav"><a href="#s1"><span>1</span>Kling이란</a><a href="#s2"><span>2</span>화면과 크레딧</a><a href="#s3"><span>3</span>영상 프롬프트</a><a href="#s4"><span>4</span>첫 영상</a><a href="#s5"><span>5</span>시작·끝 프레임</a><a href="#s6"><span>6</span>대사와 소리</a><a href="#s7"><span>7</span>정리</a></nav>
+
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>Kling이란 — Midjourney 영상과 무엇이 다른가</h2>
+    <p>6·7차시에 Midjourney에서도 이미지를 영상으로 만들어 봤습니다. Kling은 처음부터 <b>영상을 만들기 위해</b> 만든 AI라서, 길이와 화질, 카메라 움직임, 소리까지 더 자세히 정할 수 있습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Midjourney 영상</th><th>Kling 4.0</th></tr></thead>
+      <tbody>
+        <tr><td><b>시작</b></td><td>만든 이미지에서만</td><td>글만으로도, 이미지·영상·목소리를 참고로도</td></tr>
+        <tr><td><b>길이</b></td><td>5초, 연장해서 약 21초까지</td><td>한 번에 3초~30초, 1초 단위로 정함</td></tr>
+        <tr><td><b>화질</b></td><td>SD · HD</td><td>720p · 1080p · 4K</td></tr>
+        <tr><td><b>소리</b></td><td>없음</td><td>효과음, 배경음, <b>대사</b>까지 함께 생성 (한국어 포함)</td></tr>
+        <tr><td><b>움직임</b></td><td>자동 · 루프, 약한·강한 모션</td><td>카메라 움직임과 인물 행동을 글로 지시, 컷 나누기</td></tr>
+        <tr><td><b>잘 맞는 일</b></td><td>내 이미지를 살짝 움직이기</td><td>짧은 광고, 쇼츠, 대화 장면처럼 '이야기'가 있는 영상</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">오늘부터 3차시 동안 <b>이미지는 Midjourney로 만들고, 움직임은 Kling에 맡기는</b> 흐름으로 갑니다.</p>
+
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>화면과 크레딧</h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-1 화면 메뉴</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>위치</th><th>이름</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4">왼쪽 메뉴</td><td>Home</td><td>첫 화면. 가운데 입력창에서 바로 만들 수 있음</td></tr>
+        <tr><td>Generate</td><td>만들기 전용 화면. 만든 기록이 옆에 쌓임</td></tr>
+        <tr><td>Assets</td><td>내가 만든 영상·이미지, 올린 파일 모음</td></tr>
+        <tr><td>왼쪽 아래 숫자</td><td>남은 크레딧 (예: 1.9k = 약 1,900)</td></tr>
+        <tr><td rowspan="2">입력창</td><td>+ 버튼</td><td>이미지·영상 올리기</td></tr>
+        <tr><td>@</td><td>올린 이미지를 글 속에서 부르기 (@Image1, @Image2 …)</td></tr>
+        <tr><td rowspan="4">입력창 아래</td><td>Video Generation</td><td>영상 만들기 (Image Generation으로 바꾸면 이미지)</td></tr>
+        <tr><td>Kling 4.0</td><td>모델. 가벼운 <b>Kling 4.0 Flash</b>도 있음 (720p만, 끝 프레임 불가)</td></tr>
+        <tr><td>Omni reference</td><td>입구 고르기 — 아래 표</td></tr>
+        <tr><td>1080p · 10s · 16:9 · 1</td><td>화질 · 길이 · 비율 · 개수</td></tr>
+      </tbody>
+    </table></div>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-2 영상 시작 방식 두 가지</h4>
+    <p>Kling 4.0에는 입구가 <b>두 개</b> 있고, 한 번 만들 때 하나만 고릅니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>입구</th><th>무엇을 넣나</th><th>이럴 때</th></tr></thead>
+      <tbody>
+        <tr><td><b>Omni Reference</b> (기본)</td><td>글만, 또는 이미지·영상·목소리를 참고로</td><td>"이 사람이 이렇게 움직이게"처럼 참고해서 새로 만들 때</td></tr>
+        <tr><td><b>Keyframes</b></td><td>이미지만 (첫 프레임, 첫·끝 프레임, 중간 프레임 최대 10장)</td><td>"영상이 정확히 이 그림으로 시작하고 이 그림으로 끝나게" 할 때</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>비율은 입구에 따라 정해지는 곳이 다릅니다.</b> Keyframes는 올린 이미지가 영상의 첫 장면 그대로 되기 때문에, 설정의 비율과 상관없이 <b>첫 이미지의 비율</b>로 나옵니다. Omni Reference는 이미지를 참고만 하고 장면을 새로 만들기 때문에 <b>설정한 비율</b>로 나옵니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>올린 이미지</th><th>Keyframes</th><th>Omni Reference (16:9 설정)</th></tr></thead>
+      <tbody>
+        <tr><td>1:1 이미지</td><td>1:1 정사각형 영상</td><td>16:9 가로 영상</td></tr>
+        <tr><td>16:9 이미지</td><td>16:9 가로 영상</td><td>16:9 가로 영상</td></tr>
+        <tr><td>9:16 이미지</td><td>9:16 세로 영상</td><td>16:9 가로 영상</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Keyframes로 가로 영상을 원하면 Midjourney에서 처음부터 <code>--ar 16:9</code>로 만들어 가져옵니다. 이미지 크기(해상도)는 맞추지 않아도 됩니다. 영상 크기는 설정한 720p 기준에 맞춰 비율대로 나옵니다. 예를 들어 1024×1024 이미지를 넣으면 약 <b>940×940</b>, 16:9 이미지는 <b>1280×720</b>으로 나옵니다.</p>
+    <details class="toggle"><summary>왜 1:1은 720×720이 아니라 940×940일까?</summary>
+      <ul>
+        <li>720p는 원래 가로 영상 <b>1280×720</b>을 말하고, 이 화면은 점(픽셀)이 약 <b>92만 개</b>입니다.</li>
+        <li>Kling은 비율이 달라도 이 <b>점의 개수</b>를 비슷하게 맞춥니다.</li>
+        <li>정사각형으로 92만 개를 채우면 한 변이 약 960이 되고, Kling이 조금 맞춰서 <b>940×940</b>으로 나옵니다.</li>
+        <li>그래서 1:1 영상은 720×720보다 더 선명합니다.</li>
+      </ul>
+    </details>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-3 크레딧</h4>
+    <div class="callout"><div class="callout-label">오늘의 크레딧 규칙</div><p>Kling은 영상을 만들 때마다 크레딧을 씁니다. 길이가 길수록, 화질이 높을수록 많이 씁니다. 그래서 오늘 실습은 모두 <b>720p · 5초 · 1개</b>로 만들고, 영상은 <b>3개만</b> 만듭니다.</p><p><b>Generate</b>를 누르기 전에 버튼에 표시된 크레딧을 꼭 확인하세요. 프롬프트는 ChatGPT로 먼저 다듬고, 영상은 한 번에 만든다는 생각으로 진행합니다.</p></div>
+    <div class="practice-card">
+      <div class="practice-title">준비 — 설정 맞추기</div>
+      <ol class="num-steps">
+        <li>왼쪽 <b>Generate</b>로 들어가 <b>Video Generation</b>, <b>Kling 4.0</b>인지 확인합니다</li>
+        <li>설정(1080p · 10s · 16:9 · 1)을 눌러 <b>720p · 5s · 16:9 · 1</b>로 바꿉니다. 16:9는 Omni Reference에서 쓰이고, Keyframes에서는 이미지 비율을 따릅니다</li>
+        <li>남은 크레딧을 적어 둡니다. 수업이 끝날 때 얼마나 썼는지 확인합니다</li>
+      </ol>
+    </div>
+
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>영상 프롬프트 — 생김새가 아니라 '움직임'을 쓴다</h2>
+    <p>이미지 프롬프트는 <b>한 장면이 어떻게 생겼는지</b>를 씁니다. 영상 프롬프트는 이미지가 이미 생김새를 알려 주니, <b>무엇이 어떻게 움직이는지</b>를 씁니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>순서</th><th>쓸 것</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>0. 이미지 역할</td><td>올린 이미지를 어떻게 쓸지 (옴니 레퍼런스일 때)</td><td><code>@Image1: keep the girl's appearance.</code></td></tr>
+        <tr><td>1. 어디서</td><td>장소와 분위기</td><td><code>In a quiet cafe by the window,</code></td></tr>
+        <tr><td>2. 누가</td><td>주인공 (이미지가 있으면 짧게)</td><td><code>the girl</code></td></tr>
+        <tr><td>3. 무엇을</td><td>행동 하나</td><td><code>slowly lifts her cup and smiles,</code></td></tr>
+        <tr><td>4. 카메라</td><td>카메라가 어떻게 움직이는지</td><td><code>the camera slowly pushes in,</code></td></tr>
+        <tr><td>5. 분위기 · 소리</td><td>빛, 느낌, 소리</td><td><code>warm afternoon light, soft cafe noise</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">5초에는 행동 하나, 한 컷</div><p>5초 영상에 여러 행동을 넣으면 어색해지거나 중간에서 끊깁니다. <b>행동 하나, 카메라 움직임 하나</b>가 가장 자연스럽습니다. Kling 4.0은 기본으로 컷을 나누려고 하니, 한 장면으로 받고 싶으면 끝에 <code>single continuous shot</code>(끊김 없는 한 컷)을 붙입니다.</p></div>
+
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>첫 영상 — 주인공을 움직이게 (Keyframes)</h2>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 한국인 소녀로 5초 영상</div>
+      <ol class="num-steps">
+        <li><b>이미지 준비</b> — 9차시에 만든 <b>한국인 소녀</b> 이미지를 저장합니다. 없거나 가로 영상을 원하면 Midjourney에서 새로 만듭니다
+          <div class="pbox"><div class="pbox-label">뜻 — 카페 창가에 앉은 한국인 소녀, 따뜻한 오후의 빛 · 16:9 가로</div><pre>A korean girl sitting by a cafe window, warm afternoon light --ar 16:9</pre></div>
+          <span class="meta">9차시 이미지가 1:1이면 영상도 1:1 정사각형으로 나옵니다 (2-2).</span>
+        </li>
+        <li><b>입구 고르기</b> — 입력창 아래 <b>Omni reference</b>를 눌러 <b>Keyframes</b>로 바꾸고, <b>First Frame</b>(첫 프레임) 칸에 주인공 이미지를 올립니다</li>
+        <li><b>프롬프트</b> — 키트 11로 받은 프롬프트를 넣습니다. 막히면 아래 예시를 그대로 써도 됩니다
+          <div class="pbox"><div class="pbox-label">뜻 — 소녀가 천천히 고개를 돌려 카메라를 보며 미소 짓는다. 부드러운 바람에 머리카락이 날리고, 카메라는 천천히 다가간다. 따뜻한 오후의 빛, 끊김 없는 한 컷</div><pre>The girl slowly turns her head toward the camera and smiles, a soft breeze moves her hair, the camera slowly pushes in, warm afternoon light, single continuous shot.</pre></div>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 카페 창가에 앉은 한국인 소녀</span>
+[끝 장면] <span class="nc">← 예: 없음</span>
+[움직임·변화] <span class="nc">← 예: 천천히 고개를 돌려 카메라를 보며 웃는다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: 없음</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li><b>확인하고 만들기</b> — 설정이 <b>720p · 5s · 1</b>인지, 버튼의 크레딧을 확인하고 <b>Generate</b></li>
+        <li><b>보기</b> — 첫 장면이 올린 이미지와 똑같이 시작하는지, 움직임이 자연스러운지 봅니다</li>
+      </ol>
+      <p class="note">결과가 아쉬워도 바로 다시 만들지 말고, 무엇이 어색했는지 먼저 적어 보세요. 키트 11에 "고개 돌리는 게 너무 빨랐어, 더 천천히"처럼 말하면 프롬프트만 고칠 수 있습니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>시작·끝 프레임 — 처음과 끝을 정해 주기 (Keyframes)</h2>
+    <p>이미지 두 장을 <b>첫 장면</b>과 <b>마지막 장면</b>으로 주면, Kling이 그 사이를 자연스럽게 이어 줍니다. 계절이 바뀌거나, 낮이 밤이 되거나, 물건이 변하는 장면을 만들 때 좋습니다. 중간 장면까지 정하면 최대 10장까지 넣을 수 있습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 디오라마의 계절이 바뀌는 영상</div>
+      <ol class="num-steps">
+        <li><b>이미지 두 장 준비</b> — 7차시에 만든 디오라마 원본과, 빠른 편집으로 만든 <b>겨울 디오라마</b>를 저장합니다. 구도가 같은 두 장일수록 자연스럽게 이어집니다</li>
+        <li><b>Keyframes</b>에서 <b>First Frame</b>(첫 프레임)에 원본, <b>Last frame</b>(끝 프레임)에 겨울 이미지를 올립니다</li>
+        <li><b>프롬프트</b> — 키트 11의 [첫 장면]에 원본, [끝 장면]에 겨울 디오라마를 적어 받습니다. 막히면 아래 예시를 그대로 써도 됩니다
+          <div class="pbox"><div class="pbox-label">뜻 — 계절이 천천히 여름에서 겨울로 바뀐다. 눈이 내리기 시작해 작은 빵집 섬을 덮고, 카메라는 고정, 끊김 없는 한 컷</div><pre>The season slowly changes from summer to winter, snow begins to fall and gently covers the tiny bakery island, static camera, single continuous shot.</pre></div>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 작은 빵집이 있는 여름 섬 디오라마</span>
+[끝 장면] <span class="nc">← 예: 같은 섬, 눈 덮인 겨울</span>
+[움직임·변화] <span class="nc">← 예: 여름에서 겨울로 바뀌며 눈이 내린다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: 없음</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+      </ol>
+      <p class="note">끝 프레임은 Kling 4.0과 3.0에서 됩니다. <b>Kling 4.0 Flash</b>에는 Last frame 칸이 없으니 모델을 확인하세요. 7차시 디오라마가 없으면 같은 장소의 <b>낮</b>과 <b>밤</b> 이미지를 Midjourney 빠른 편집으로 만들어 써도 됩니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>대사와 소리 — 주인공이 말하게 (Omni Reference)</h2>
+    <p>Kling 4.0은 영상과 함께 <b>소리</b>도 만듭니다. 프롬프트에 대사를 큰따옴표 " " 안에 쓰면 그 말을 하는 입 모양과 목소리가 함께 나옵니다. 한국어 대사도 됩니다. 이번에는 이미지를 '첫 장면'이 아니라 <b>참고</b>로 쓰는 옴니 레퍼런스로 만들어 봅니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 주인공의 한마디</div>
+      <ol class="num-steps">
+        <li>입구를 <b>Omni Reference</b>로 두고, 입력창 <b>+</b>로 실습 A의 소녀 이미지를 올립니다. 올린 이미지는 자동으로 <b>@Image1</b>이 됩니다</li>
+        <li><b>프롬프트</b> — 이미지 역할을 먼저 쓰고, 대사는 한국어로 씁니다
+          <div class="pbox"><div class="pbox-label">뜻 — @Image1: 이 소녀의 생김새를 유지. 아늑한 카페에서 소녀가 카메라를 보며 밝은 목소리로 한국어로 말한다. "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요." 잔잔한 카페 소음, 카메라 고정, 끊김 없는 한 컷, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the girl's appearance. In a cozy cafe, the girl looks at the camera and says in Korean with a bright voice, "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요." Soft cafe background noise, static camera, single continuous shot, no subtitles, no background music.</pre></div>
+      <p class="note"><b>맨 앞의 <code>@Image1: keep the girl's appearance.</code>는 왜 쓰나요?</b> Keyframes는 이미지가 첫 장면 그대로 되니 따로 말할 필요가 없습니다. 하지만 Omni Reference는 이미지를 <b>참고</b>만 하기 때문에, 이 이미지에서 무엇을 가져갈지(얼굴인지, 옷인지, 배경인지, 그림 느낌인지) Kling이 스스로 짐작합니다. 그래서 맨 앞에 <b>이미지 이름 + 가져갈 것</b>을 적어 줍니다.</p>
+      <div class="table-scroll"><table>
+      <thead><tr><th>부분</th><th>뜻</th><th>하는 일</th></tr></thead>
+      <tbody>
+      <tr><td><code>@Image1</code></td><td>첫 번째로 올린 이미지</td><td>어떤 이미지를 말하는지 가리킴. 이미지가 여러 장일 때 꼭 필요 (11차시 대화 장면)</td></tr>
+      <tr><td><code>keep the girl's appearance</code></td><td>소녀의 생김새를 유지해</td><td>얼굴·머리·옷만 가져가고, 장소와 구도는 글대로 새로 만들게 함</td></tr>
+      </tbody>
+      </table></div>
+      <p class="note">이 줄이 없으면 얼굴이 조금씩 달라지거나, 반대로 원본 이미지의 배경까지 그대로 따라올 수 있습니다.</p>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 참고 이미지(@Image1) — 한국인 소녀, 장면은 아늑한 카페</span>
+[끝 장면] <span class="nc">← 예: 없음</span>
+[움직임·변화] <span class="nc">← 예: 카메라를 보며 밝게 인사한다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요."</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.
+7. 맨 앞에 @Image1: keep the girl's appearance.를 붙여줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+        <li><b>듣기</b> — 입 모양이 말과 맞는지, 목소리가 인물과 어울리는지, 실습 A(키프레임)와 무엇이 다른지 봅니다</li>
+      </ol>
+      <p class="note">Kling은 말하지 않아도 자막과 배경음악을 넣는 경우가 있어서 <code>no subtitles, no background music</code>을 붙였습니다. 대사는 5초 안에 말할 수 있게 한 문장, 15글자 안팎으로 씁니다.</p>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>실습 A · B (Keyframes)</th><th>실습 C (Omni Reference)</th></tr></thead>
+      <tbody>
+        <tr><td><b>이미지의 역할</b></td><td>영상의 첫 장면·끝 장면 그 자체</td><td>생김새를 참고하는 자료</td></tr>
+        <tr><td><b>결과</b></td><td>올린 그림과 똑같이 시작하고 끝남</td><td>같은 사람이지만 장면·구도는 새로 그림</td></tr>
+      </tbody>
+    </table></div>
+    <details class="toggle"><summary>더 해 보기 (추가 크레딧) — 제품 소개 영상 (이미지 2장 · 10초 · 1080p)</summary>
+      <p>내 캐릭터가 제품을 소개하는 <b>새 영상</b>을 만듭니다. Omni Reference에 이미지를 <b>두 장</b> 올려, 인물(@Image1)과 제품(@Image2)을 함께 참고하게 합니다. 이미지가 여러 장이면 올린 순서대로 @Image1, @Image2가 됩니다.</p>
+      <ol class="num-steps">
+        <li><b>제품 사진 구하기</b> — 인터넷에서 소개할 제품 사진을 한 장 저장합니다. <b>흰 배경에 제품만 있는 사진</b>이 좋습니다. 손이나 다른 물건이 같이 찍혀 있으면 그것까지 따라옵니다
+          <span class="meta">상표가 영상에 그대로 나올 수 있으니, 이 영상은 수업 안에서만 쓰고 SNS에는 올리지 않습니다.</span>
+        </li>
+        <li><b>10초 프롬프트 만들기</b> — ChatGPT에 <b>캐릭터 사진과 제품 사진을 순서대로 함께 첨부</b>하고 아래 키트를 붙여 넣습니다. 사진을 보면 ChatGPT가 인물을 부르는 말과 제품 이름(립밤인지 틴트인지), 어울리는 동작을 정확히 써 줍니다
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트 (제품 · 10초)</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+첨부한 사진 두 장 중 첫 번째는 @Image1(인물), 두 번째는 @Image2(제품)로 Kling에 넣을 거야.
+
+[장면] <span class="nc">← 예: 링라이트가 있는 밝은 방</span>
+[움직임] <span class="nc">← 예: 제품을 카메라 쪽으로 들어 보인 뒤, 뚜껑을 열어 입술에 바른다</span>
+[길이] <span class="nc">← 예: 10초</span>
+[대사] <span class="nc">← 예: "이거 요즘 제일 좋아하는 립밤이에요."</span>
+
+1. 맨 앞에 @Image1: keep the [인물]'s appearance. @Image2: keep the [제품]'s design.을 붙여줘.
+2. 인물과 제품은 사진을 보고 the girl, the lip balm처럼 영어로 짧고 정확하게 불러줘. 생김새와 디자인은 길게 설명하지 마.
+3. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+4. 10초라서 행동은 두 개까지 순서대로 넣고, 카메라 움직임은 하나만 넣어줘. 끝에 single continuous shot을 붙여줘.
+5. 대사는 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+          <details class="toggle"><summary>예시 결과 — 립밤 소개 10초</summary>
+            <div class="pbox"><div class="pbox-label">뜻 — @Image1: 소녀의 생김새 유지. @Image2: 립밤의 디자인 유지. 링라이트가 있는 밝은 방, 가슴 위까지 보이는 구도. 소녀가 립밤을 카메라 쪽으로 들어 보이며 한국어로 말한 뒤, 뚜껑을 열어 입술에 바른다. 고정 카메라, 잔잔한 방 소리, 끊김 없는 한 컷, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the girl's appearance. @Image2: keep the lip balm's design. In a bright bedroom studio with a ring light, medium close-up, the girl holds up the lip balm to the camera and says in Korean, "이거 요즘 제일 좋아하는 립밤이에요." Then she opens the cap and gently applies it to her lips. Static camera, soft room tone, single continuous shot, no subtitles, no background music.</pre></div>
+          </details>
+        </li>
+        <li><b>이미지 두 장 올리기</b> — Omni Reference에서 <b>+</b>로 캐릭터 사진을 <b>먼저</b>(@Image1), 제품 사진을 <b>두 번째</b>(@Image2)로 올리고 받은 프롬프트를 넣습니다</li>
+        <li><b>1080p로 만들기</b> — 설정을 <b>1080p · 10s · 16:9 · 1</b>로 바꿉니다. 720p · 5초보다 크레딧이 몇 배 드니 버튼의 숫자를 꼭 확인하고 <b>Generate</b></li>
+        <li><b>보기</b> — 캐릭터 얼굴이 유지되는지, 제품이 사진과 같은 모양인지, 실습 C(720p · 5초)와 화질이 어떻게 다른지 봅니다</li>
+      </ol>
+      <p class="note">여러 영상을 한 편으로 잇는 것, 그리고 한 영상 안에서 컷을 나누는 것(예: 5초 + 5초)은 11차시 멀티샷에서 배웁니다.</p>
+    </details>
+
+    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>정리</h2>
+    <p>오늘 만든 영상 세 개를 Assets에서 확인하고, 처음 적어 둔 크레딧과 지금 남은 크레딧을 비교해 보세요.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>확인할 것</th><th>스스로 묻기</th></tr></thead>
+      <tbody>
+        <tr><td><b>영상 프롬프트</b></td><td>생김새가 아니라 움직임과 카메라를 썼나?</td></tr>
+        <tr><td><b>5초에 하나</b></td><td>행동 하나, 카메라 움직임 하나, 한 컷으로 썼나?</td></tr>
+        <tr><td><b>두 입구</b></td><td>똑같이 시작해야 하면 Keyframes, 참고만 하면 Omni Reference를 골랐나?</td></tr>
+        <tr><td><b>대사</b></td><td>대사는 큰따옴표 안에 짧게, 자막·배경음악은 빼 달라고 했나?</td></tr>
+        <tr><td><b>크레딧</b></td><td>Generate 전에 크레딧을 확인했나?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">다음 차시 예고</div><p>11차시에는 카메라를 감독처럼 움직여 봅니다. 다가가기, 돌아가기, 따라가기 같은 <b>카메라 무빙</b>을 익히고, 한 영상 안에서 컷을 나누는 <b>멀티샷</b>으로 짧은 대화 장면과 스토리보드 영상을 만듭니다.</p></div>
+
+    <nav class="snav"><a href="09.html"><small>← 09차시</small>장면 연출과 나만의 스타일</a><span class="nx off"><small>11차시 · 준비 중</small>Kling 심화 — 카메라 무빙·스토리보드</span></nav>
+    <div class="d-foot">AI 프롬프트 엔지니어링 · 10차시</div>
+  </main><script>
+document.querySelectorAll('.pbox:not(.pbox--ex)').forEach(function(b){
+  var btn=document.createElement('button');btn.className='pbox-copy';btn.type='button';btn.textContent='복사';
+  btn.onclick=function(){var c=b.querySelector('pre').cloneNode(true);c.querySelectorAll('.nc').forEach(function(n){n.remove()});var txt=c.textContent.replace(/[ \t]+$/gm,'');
+    var done=function(){btn.textContent='복사됨';btn.classList.add('ok');setTimeout(function(){btn.textContent='복사';btn.classList.remove('ok')},1500)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done)}else{var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}};
+  b.appendChild(btn);
+});
+</script>
+</div>
+</body>
+</html>

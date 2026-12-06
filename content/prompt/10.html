@@ -1,0 +1,249 @@
+<div class="day-head"><span class="day-num">10차시</span><h3>Kling 시작 — 이미지로 영상 만들기</h3></div>
+    <p class="goal">Midjourney로 만든 이미지를 Kling에 넣어 움직이는 영상으로 만듭니다. 이미지 프롬프트와 다른 영상 프롬프트 쓰는 법을 익히고, Kling 4.0의 두 입구인 키프레임과 옴니 레퍼런스로 주인공의 첫 영상, 계절이 바뀌는 영상, 한국어로 말하는 영상을 만들어 봅니다.</p>
+    <div class="tags"><span class="tag">Kling 4.0 (웹)</span><span class="tag">ChatGPT</span><span class="tag">Midjourney</span></div>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>Kling이란</a><a href="#s2"><span>2</span>화면과 크레딧</a><a href="#s3"><span>3</span>영상 프롬프트</a><a href="#s4"><span>4</span>첫 영상</a><a href="#s5"><span>5</span>시작·끝 프레임</a><a href="#s6"><span>6</span>대사와 소리</a><a href="#s7"><span>7</span>정리</a></nav>
+
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>Kling이란 — Midjourney 영상과 무엇이 다른가</h2>
+    <p>6·7차시에 Midjourney에서도 이미지를 영상으로 만들어 봤습니다. Kling은 처음부터 <b>영상을 만들기 위해</b> 만든 AI라서, 길이와 화질, 카메라 움직임, 소리까지 더 자세히 정할 수 있습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Midjourney 영상</th><th>Kling 4.0</th></tr></thead>
+      <tbody>
+        <tr><td><b>시작</b></td><td>만든 이미지에서만</td><td>글만으로도, 이미지·영상·목소리를 참고로도</td></tr>
+        <tr><td><b>길이</b></td><td>5초, 연장해서 약 21초까지</td><td>한 번에 3초~30초, 1초 단위로 정함</td></tr>
+        <tr><td><b>화질</b></td><td>SD · HD</td><td>720p · 1080p · 4K</td></tr>
+        <tr><td><b>소리</b></td><td>없음</td><td>효과음, 배경음, <b>대사</b>까지 함께 생성 (한국어 포함)</td></tr>
+        <tr><td><b>움직임</b></td><td>자동 · 루프, 약한·강한 모션</td><td>카메라 움직임과 인물 행동을 글로 지시, 컷 나누기</td></tr>
+        <tr><td><b>잘 맞는 일</b></td><td>내 이미지를 살짝 움직이기</td><td>짧은 광고, 쇼츠, 대화 장면처럼 '이야기'가 있는 영상</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">오늘부터 3차시 동안 <b>이미지는 Midjourney로 만들고, 움직임은 Kling에 맡기는</b> 흐름으로 갑니다.</p>
+
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>화면과 크레딧</h2>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-1 화면 메뉴</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>위치</th><th>이름</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4">왼쪽 메뉴</td><td>Home</td><td>첫 화면. 가운데 입력창에서 바로 만들 수 있음</td></tr>
+        <tr><td>Generate</td><td>만들기 전용 화면. 만든 기록이 옆에 쌓임</td></tr>
+        <tr><td>Assets</td><td>내가 만든 영상·이미지, 올린 파일 모음</td></tr>
+        <tr><td>왼쪽 아래 숫자</td><td>남은 크레딧 (예: 1.9k = 약 1,900)</td></tr>
+        <tr><td rowspan="2">입력창</td><td>+ 버튼</td><td>이미지·영상 올리기</td></tr>
+        <tr><td>@</td><td>올린 이미지를 글 속에서 부르기 (@Image1, @Image2 …)</td></tr>
+        <tr><td rowspan="4">입력창 아래</td><td>Video Generation</td><td>영상 만들기 (Image Generation으로 바꾸면 이미지)</td></tr>
+        <tr><td>Kling 4.0</td><td>모델. 가벼운 <b>Kling 4.0 Flash</b>도 있음 (720p만, 끝 프레임 불가)</td></tr>
+        <tr><td>Omni reference</td><td>입구 고르기 — 아래 표</td></tr>
+        <tr><td>1080p · 10s · 16:9 · 1</td><td>화질 · 길이 · 비율 · 개수</td></tr>
+      </tbody>
+    </table></div>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-2 영상 시작 방식 두 가지</h4>
+    <p>Kling 4.0에는 입구가 <b>두 개</b> 있고, 한 번 만들 때 하나만 고릅니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>입구</th><th>무엇을 넣나</th><th>이럴 때</th></tr></thead>
+      <tbody>
+        <tr><td><b>Omni Reference</b> (기본)</td><td>글만, 또는 이미지·영상·목소리를 참고로</td><td>"이 사람이 이렇게 움직이게"처럼 참고해서 새로 만들 때</td></tr>
+        <tr><td><b>Keyframes</b></td><td>이미지만 (첫 프레임, 첫·끝 프레임, 중간 프레임 최대 10장)</td><td>"영상이 정확히 이 그림으로 시작하고 이 그림으로 끝나게" 할 때</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>비율은 입구에 따라 정해지는 곳이 다릅니다.</b> Keyframes는 올린 이미지가 영상의 첫 장면 그대로 되기 때문에, 설정의 비율과 상관없이 <b>첫 이미지의 비율</b>로 나옵니다. Omni Reference는 이미지를 참고만 하고 장면을 새로 만들기 때문에 <b>설정한 비율</b>로 나옵니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>올린 이미지</th><th>Keyframes</th><th>Omni Reference (16:9 설정)</th></tr></thead>
+      <tbody>
+        <tr><td>1:1 이미지</td><td>1:1 정사각형 영상</td><td>16:9 가로 영상</td></tr>
+        <tr><td>16:9 이미지</td><td>16:9 가로 영상</td><td>16:9 가로 영상</td></tr>
+        <tr><td>9:16 이미지</td><td>9:16 세로 영상</td><td>16:9 가로 영상</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Keyframes로 가로 영상을 원하면 Midjourney에서 처음부터 <code>--ar 16:9</code>로 만들어 가져옵니다. 이미지 크기(해상도)는 맞추지 않아도 됩니다. 영상 크기는 설정한 720p 기준에 맞춰 비율대로 나옵니다. 예를 들어 1024×1024 이미지를 넣으면 약 <b>940×940</b>, 16:9 이미지는 <b>1280×720</b>으로 나옵니다.</p>
+    <details class="toggle"><summary>왜 1:1은 720×720이 아니라 940×940일까?</summary>
+      <ul>
+        <li>720p는 원래 가로 영상 <b>1280×720</b>을 말하고, 이 화면은 점(픽셀)이 약 <b>92만 개</b>입니다.</li>
+        <li>Kling은 비율이 달라도 이 <b>점의 개수</b>를 비슷하게 맞춥니다.</li>
+        <li>정사각형으로 92만 개를 채우면 한 변이 약 960이 되고, Kling이 조금 맞춰서 <b>940×940</b>으로 나옵니다.</li>
+        <li>그래서 1:1 영상은 720×720보다 더 선명합니다.</li>
+      </ul>
+    </details>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">2-3 크레딧</h4>
+    <div class="callout"><div class="callout-label">오늘의 크레딧 규칙</div><p>Kling은 영상을 만들 때마다 크레딧을 씁니다. 길이가 길수록, 화질이 높을수록 많이 씁니다. 그래서 오늘 실습은 모두 <b>720p · 5초 · 1개</b>로 만들고, 영상은 <b>3개만</b> 만듭니다.</p><p><b>Generate</b>를 누르기 전에 버튼에 표시된 크레딧을 꼭 확인하세요. 프롬프트는 ChatGPT로 먼저 다듬고, 영상은 한 번에 만든다는 생각으로 진행합니다.</p></div>
+    <div class="practice-card">
+      <div class="practice-title">준비 — 설정 맞추기</div>
+      <ol class="num-steps">
+        <li>왼쪽 <b>Generate</b>로 들어가 <b>Video Generation</b>, <b>Kling 4.0</b>인지 확인합니다</li>
+        <li>설정(1080p · 10s · 16:9 · 1)을 눌러 <b>720p · 5s · 16:9 · 1</b>로 바꿉니다. 16:9는 Omni Reference에서 쓰이고, Keyframes에서는 이미지 비율을 따릅니다</li>
+        <li>남은 크레딧을 적어 둡니다. 수업이 끝날 때 얼마나 썼는지 확인합니다</li>
+      </ol>
+    </div>
+
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>영상 프롬프트 — 생김새가 아니라 '움직임'을 쓴다</h2>
+    <p>이미지 프롬프트는 <b>한 장면이 어떻게 생겼는지</b>를 씁니다. 영상 프롬프트는 이미지가 이미 생김새를 알려 주니, <b>무엇이 어떻게 움직이는지</b>를 씁니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>순서</th><th>쓸 것</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>0. 이미지 역할</td><td>올린 이미지를 어떻게 쓸지 (옴니 레퍼런스일 때)</td><td><code>@Image1: keep the girl's appearance.</code></td></tr>
+        <tr><td>1. 어디서</td><td>장소와 분위기</td><td><code>In a quiet cafe by the window,</code></td></tr>
+        <tr><td>2. 누가</td><td>주인공 (이미지가 있으면 짧게)</td><td><code>the girl</code></td></tr>
+        <tr><td>3. 무엇을</td><td>행동 하나</td><td><code>slowly lifts her cup and smiles,</code></td></tr>
+        <tr><td>4. 카메라</td><td>카메라가 어떻게 움직이는지</td><td><code>the camera slowly pushes in,</code></td></tr>
+        <tr><td>5. 분위기 · 소리</td><td>빛, 느낌, 소리</td><td><code>warm afternoon light, soft cafe noise</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">5초에는 행동 하나, 한 컷</div><p>5초 영상에 여러 행동을 넣으면 어색해지거나 중간에서 끊깁니다. <b>행동 하나, 카메라 움직임 하나</b>가 가장 자연스럽습니다. Kling 4.0은 기본으로 컷을 나누려고 하니, 한 장면으로 받고 싶으면 끝에 <code>single continuous shot</code>(끊김 없는 한 컷)을 붙입니다.</p></div>
+
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>첫 영상 — 주인공을 움직이게 (Keyframes)</h2>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 한국인 소녀로 5초 영상</div>
+      <ol class="num-steps">
+        <li><b>이미지 준비</b> — 9차시에 만든 <b>한국인 소녀</b> 이미지를 저장합니다. 없거나 가로 영상을 원하면 Midjourney에서 새로 만듭니다
+          <div class="pbox"><div class="pbox-label">뜻 — 카페 창가에 앉은 한국인 소녀, 따뜻한 오후의 빛 · 16:9 가로</div><pre>A korean girl sitting by a cafe window, warm afternoon light --ar 16:9</pre></div>
+          <span class="meta">9차시 이미지가 1:1이면 영상도 1:1 정사각형으로 나옵니다 (2-2).</span>
+        </li>
+        <li><b>입구 고르기</b> — 입력창 아래 <b>Omni reference</b>를 눌러 <b>Keyframes</b>로 바꾸고, <b>First Frame</b>(첫 프레임) 칸에 주인공 이미지를 올립니다</li>
+        <li><b>프롬프트</b> — 키트 11로 받은 프롬프트를 넣습니다. 막히면 아래 예시를 그대로 써도 됩니다
+          <div class="pbox"><div class="pbox-label">뜻 — 소녀가 천천히 고개를 돌려 카메라를 보며 미소 짓는다. 부드러운 바람에 머리카락이 날리고, 카메라는 천천히 다가간다. 따뜻한 오후의 빛, 끊김 없는 한 컷</div><pre>The girl slowly turns her head toward the camera and smiles, a soft breeze moves her hair, the camera slowly pushes in, warm afternoon light, single continuous shot.</pre></div>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 카페 창가에 앉은 한국인 소녀</span>
+[끝 장면] <span class="nc">← 예: 없음</span>
+[움직임·변화] <span class="nc">← 예: 천천히 고개를 돌려 카메라를 보며 웃는다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: 없음</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li><b>확인하고 만들기</b> — 설정이 <b>720p · 5s · 1</b>인지, 버튼의 크레딧을 확인하고 <b>Generate</b></li>
+        <li><b>보기</b> — 첫 장면이 올린 이미지와 똑같이 시작하는지, 움직임이 자연스러운지 봅니다</li>
+      </ol>
+      <p class="note">결과가 아쉬워도 바로 다시 만들지 말고, 무엇이 어색했는지 먼저 적어 보세요. 키트 11에 "고개 돌리는 게 너무 빨랐어, 더 천천히"처럼 말하면 프롬프트만 고칠 수 있습니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>시작·끝 프레임 — 처음과 끝을 정해 주기 (Keyframes)</h2>
+    <p>이미지 두 장을 <b>첫 장면</b>과 <b>마지막 장면</b>으로 주면, Kling이 그 사이를 자연스럽게 이어 줍니다. 계절이 바뀌거나, 낮이 밤이 되거나, 물건이 변하는 장면을 만들 때 좋습니다. 중간 장면까지 정하면 최대 10장까지 넣을 수 있습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 디오라마의 계절이 바뀌는 영상</div>
+      <ol class="num-steps">
+        <li><b>이미지 두 장 준비</b> — 7차시에 만든 디오라마 원본과, 빠른 편집으로 만든 <b>겨울 디오라마</b>를 저장합니다. 구도가 같은 두 장일수록 자연스럽게 이어집니다</li>
+        <li><b>Keyframes</b>에서 <b>First Frame</b>(첫 프레임)에 원본, <b>Last frame</b>(끝 프레임)에 겨울 이미지를 올립니다</li>
+        <li><b>프롬프트</b> — 키트 11의 [첫 장면]에 원본, [끝 장면]에 겨울 디오라마를 적어 받습니다. 막히면 아래 예시를 그대로 써도 됩니다
+          <div class="pbox"><div class="pbox-label">뜻 — 계절이 천천히 여름에서 겨울로 바뀐다. 눈이 내리기 시작해 작은 빵집 섬을 덮고, 카메라는 고정, 끊김 없는 한 컷</div><pre>The season slowly changes from summer to winter, snow begins to fall and gently covers the tiny bakery island, static camera, single continuous shot.</pre></div>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 작은 빵집이 있는 여름 섬 디오라마</span>
+[끝 장면] <span class="nc">← 예: 같은 섬, 눈 덮인 겨울</span>
+[움직임·변화] <span class="nc">← 예: 여름에서 겨울로 바뀌며 눈이 내린다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: 없음</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+      </ol>
+      <p class="note">끝 프레임은 Kling 4.0과 3.0에서 됩니다. <b>Kling 4.0 Flash</b>에는 Last frame 칸이 없으니 모델을 확인하세요. 7차시 디오라마가 없으면 같은 장소의 <b>낮</b>과 <b>밤</b> 이미지를 Midjourney 빠른 편집으로 만들어 써도 됩니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>대사와 소리 — 주인공이 말하게 (Omni Reference)</h2>
+    <p>Kling 4.0은 영상과 함께 <b>소리</b>도 만듭니다. 프롬프트에 대사를 큰따옴표 " " 안에 쓰면 그 말을 하는 입 모양과 목소리가 함께 나옵니다. 한국어 대사도 됩니다. 이번에는 이미지를 '첫 장면'이 아니라 <b>참고</b>로 쓰는 옴니 레퍼런스로 만들어 봅니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 주인공의 한마디</div>
+      <ol class="num-steps">
+        <li>입구를 <b>Omni Reference</b>로 두고, 입력창 <b>+</b>로 실습 A의 소녀 이미지를 올립니다. 올린 이미지는 자동으로 <b>@Image1</b>이 됩니다</li>
+        <li><b>프롬프트</b> — 이미지 역할을 먼저 쓰고, 대사는 한국어로 씁니다
+          <div class="pbox"><div class="pbox-label">뜻 — @Image1: 이 소녀의 생김새를 유지. 아늑한 카페에서 소녀가 카메라를 보며 밝은 목소리로 한국어로 말한다. "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요." 잔잔한 카페 소음, 카메라 고정, 끊김 없는 한 컷, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the girl's appearance. In a cozy cafe, the girl looks at the camera and says in Korean with a bright voice, "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요." Soft cafe background noise, static camera, single continuous shot, no subtitles, no background music.</pre></div>
+      <p class="note"><b>맨 앞의 <code>@Image1: keep the girl's appearance.</code>는 왜 쓰나요?</b> Keyframes는 이미지가 첫 장면 그대로 되니 따로 말할 필요가 없습니다. 하지만 Omni Reference는 이미지를 <b>참고</b>만 하기 때문에, 이 이미지에서 무엇을 가져갈지(얼굴인지, 옷인지, 배경인지, 그림 느낌인지) Kling이 스스로 짐작합니다. 그래서 맨 앞에 <b>이미지 이름 + 가져갈 것</b>을 적어 줍니다.</p>
+      <div class="table-scroll"><table>
+      <thead><tr><th>부분</th><th>뜻</th><th>하는 일</th></tr></thead>
+      <tbody>
+      <tr><td><code>@Image1</code></td><td>첫 번째로 올린 이미지</td><td>어떤 이미지를 말하는지 가리킴. 이미지가 여러 장일 때 꼭 필요 (11차시 대화 장면)</td></tr>
+      <tr><td><code>keep the girl's appearance</code></td><td>소녀의 생김새를 유지해</td><td>얼굴·머리·옷만 가져가고, 장소와 구도는 글대로 새로 만들게 함</td></tr>
+      </tbody>
+      </table></div>
+      <p class="note">이 줄이 없으면 얼굴이 조금씩 달라지거나, 반대로 원본 이미지의 배경까지 그대로 따라올 수 있습니다.</p>
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[첫 장면] <span class="nc">← 예: 참고 이미지(@Image1) — 한국인 소녀, 장면은 아늑한 카페</span>
+[끝 장면] <span class="nc">← 예: 없음</span>
+[움직임·변화] <span class="nc">← 예: 카메라를 보며 밝게 인사한다</span>
+[길이] <span class="nc">← 예: 5초</span>
+[대사] <span class="nc">← 예: "안녕하세요, 오늘은 제가 좋아하는 카페를 소개할게요."</span>
+
+1. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+2. 이미지가 생김새를 알려 주니 다시 설명하지 말고, 주인공은 the girl, the island처럼 짧게 불러줘.
+3. 끝 장면이 있으면 처음에서 끝으로 무엇이 어떻게 바뀌는지 한 문장으로 쓰고, 카메라는 static camera로 해줘.
+4. 길이에 맞게 행동은 하나, 카메라 움직임도 하나만 넣고, 끝에 single continuous shot을 붙여줘.
+5. 대사가 있으면 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.
+7. 맨 앞에 @Image1: keep the girl's appearance.를 붙여줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+        <li><b>듣기</b> — 입 모양이 말과 맞는지, 목소리가 인물과 어울리는지, 실습 A(키프레임)와 무엇이 다른지 봅니다</li>
+      </ol>
+      <p class="note">Kling은 말하지 않아도 자막과 배경음악을 넣는 경우가 있어서 <code>no subtitles, no background music</code>을 붙였습니다. 대사는 5초 안에 말할 수 있게 한 문장, 15글자 안팎으로 씁니다.</p>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>실습 A · B (Keyframes)</th><th>실습 C (Omni Reference)</th></tr></thead>
+      <tbody>
+        <tr><td><b>이미지의 역할</b></td><td>영상의 첫 장면·끝 장면 그 자체</td><td>생김새를 참고하는 자료</td></tr>
+        <tr><td><b>결과</b></td><td>올린 그림과 똑같이 시작하고 끝남</td><td>같은 사람이지만 장면·구도는 새로 그림</td></tr>
+      </tbody>
+    </table></div>
+    <details class="toggle"><summary>더 해 보기 (추가 크레딧) — 제품 소개 영상 (이미지 2장 · 10초 · 1080p)</summary>
+      <p>내 캐릭터가 제품을 소개하는 <b>새 영상</b>을 만듭니다. Omni Reference에 이미지를 <b>두 장</b> 올려, 인물(@Image1)과 제품(@Image2)을 함께 참고하게 합니다. 이미지가 여러 장이면 올린 순서대로 @Image1, @Image2가 됩니다.</p>
+      <ol class="num-steps">
+        <li><b>제품 사진 구하기</b> — 인터넷에서 소개할 제품 사진을 한 장 저장합니다. <b>흰 배경에 제품만 있는 사진</b>이 좋습니다. 손이나 다른 물건이 같이 찍혀 있으면 그것까지 따라옵니다
+          <span class="meta">상표가 영상에 그대로 나올 수 있으니, 이 영상은 수업 안에서만 쓰고 SNS에는 올리지 않습니다.</span>
+        </li>
+        <li><b>10초 프롬프트 만들기</b> — ChatGPT에 <b>캐릭터 사진과 제품 사진을 순서대로 함께 첨부</b>하고 아래 키트를 붙여 넣습니다. 사진을 보면 ChatGPT가 인물을 부르는 말과 제품 이름(립밤인지 틴트인지), 어울리는 동작을 정확히 써 줍니다
+          <details class="toggle"><summary>키트 11 · 영상 프롬프트 (제품 · 10초)</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+첨부한 사진 두 장 중 첫 번째는 @Image1(인물), 두 번째는 @Image2(제품)로 Kling에 넣을 거야.
+
+[장면] <span class="nc">← 예: 링라이트가 있는 밝은 방</span>
+[움직임] <span class="nc">← 예: 제품을 카메라 쪽으로 들어 보인 뒤, 뚜껑을 열어 입술에 바른다</span>
+[길이] <span class="nc">← 예: 10초</span>
+[대사] <span class="nc">← 예: "이거 요즘 제일 좋아하는 립밤이에요."</span>
+
+1. 맨 앞에 @Image1: keep the [인물]'s appearance. @Image2: keep the [제품]'s design.을 붙여줘.
+2. 인물과 제품은 사진을 보고 the girl, the lip balm처럼 영어로 짧고 정확하게 불러줘. 생김새와 디자인은 길게 설명하지 마.
+3. 어디서 → 누가 → 무엇을 → 카메라 → 분위기·소리 순서로, 영어 두세 문장으로 짧게 써줘.
+4. 10초라서 행동은 두 개까지 순서대로 넣고, 카메라 움직임은 하나만 넣어줘. 끝에 single continuous shot을 붙여줘.
+5. 대사는 한국어 그대로 큰따옴표 안에 넣고, no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+          <details class="toggle"><summary>예시 결과 — 립밤 소개 10초</summary>
+            <div class="pbox"><div class="pbox-label">뜻 — @Image1: 소녀의 생김새 유지. @Image2: 립밤의 디자인 유지. 링라이트가 있는 밝은 방, 가슴 위까지 보이는 구도. 소녀가 립밤을 카메라 쪽으로 들어 보이며 한국어로 말한 뒤, 뚜껑을 열어 입술에 바른다. 고정 카메라, 잔잔한 방 소리, 끊김 없는 한 컷, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the girl's appearance. @Image2: keep the lip balm's design. In a bright bedroom studio with a ring light, medium close-up, the girl holds up the lip balm to the camera and says in Korean, "이거 요즘 제일 좋아하는 립밤이에요." Then she opens the cap and gently applies it to her lips. Static camera, soft room tone, single continuous shot, no subtitles, no background music.</pre></div>
+          </details>
+        </li>
+        <li><b>이미지 두 장 올리기</b> — Omni Reference에서 <b>+</b>로 캐릭터 사진을 <b>먼저</b>(@Image1), 제품 사진을 <b>두 번째</b>(@Image2)로 올리고 받은 프롬프트를 넣습니다</li>
+        <li><b>1080p로 만들기</b> — 설정을 <b>1080p · 10s · 16:9 · 1</b>로 바꿉니다. 720p · 5초보다 크레딧이 몇 배 드니 버튼의 숫자를 꼭 확인하고 <b>Generate</b></li>
+        <li><b>보기</b> — 캐릭터 얼굴이 유지되는지, 제품이 사진과 같은 모양인지, 실습 C(720p · 5초)와 화질이 어떻게 다른지 봅니다</li>
+      </ol>
+      <p class="note">여러 영상을 한 편으로 잇는 것, 그리고 한 영상 안에서 컷을 나누는 것(예: 5초 + 5초)은 11차시 멀티샷에서 배웁니다.</p>
+    </details>
+
+    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>정리</h2>
+    <p>오늘 만든 영상 세 개를 Assets에서 확인하고, 처음 적어 둔 크레딧과 지금 남은 크레딧을 비교해 보세요.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>확인할 것</th><th>스스로 묻기</th></tr></thead>
+      <tbody>
+        <tr><td><b>영상 프롬프트</b></td><td>생김새가 아니라 움직임과 카메라를 썼나?</td></tr>
+        <tr><td><b>5초에 하나</b></td><td>행동 하나, 카메라 움직임 하나, 한 컷으로 썼나?</td></tr>
+        <tr><td><b>두 입구</b></td><td>똑같이 시작해야 하면 Keyframes, 참고만 하면 Omni Reference를 골랐나?</td></tr>
+        <tr><td><b>대사</b></td><td>대사는 큰따옴표 안에 짧게, 자막·배경음악은 빼 달라고 했나?</td></tr>
+        <tr><td><b>크레딧</b></td><td>Generate 전에 크레딧을 확인했나?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">다음 차시 예고</div><p>11차시에는 카메라를 감독처럼 움직여 봅니다. 다가가기, 돌아가기, 따라가기 같은 <b>카메라 무빙</b>을 익히고, 한 영상 안에서 컷을 나누는 <b>멀티샷</b>으로 짧은 대화 장면과 스토리보드 영상을 만듭니다.</p></div>
