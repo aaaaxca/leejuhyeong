@@ -341,6 +341,9 @@ TEACHER_CSS = """
   .doc .n-l{margin:2px 0;line-height:1.75}
   .doc .n-star{color:var(--ink);background:var(--panel);border-left:2px solid #d4a72c;padding:6px 10px;margin:10px 0}
   .doc .n-memo{color:var(--sub);font-size:13.5px;border-left:2px solid var(--line);padding:2px 10px;margin:8px 0}
+  .doc .n-cell{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
+  .doc .n-click{display:inline-block;margin-top:4px;font-size:12.5px;color:#6aa87a}
+  .doc .n-click a{color:#8fb8e8}
   .doc .n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:6px 0 14px}
   @media(max-width:760px){.doc .n-cols{grid-template-columns:1fr}}
   .doc .say{font-size:.82em;color:#c58fd6;font-weight:400;margin-left:2px;white-space:nowrap}

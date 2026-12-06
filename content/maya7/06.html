@@ -1,0 +1,145 @@
+<div class="day-head"><span class="day-num">Project 06</span><h3>Character Sheet — 캐릭터 시트 · LoRA 학습 · 장면 만들기</h3></div>
+    <p class="goal">캐릭터 콘셉트 이미지 한 장으로 여러 각도의 캐릭터 시트를 만들고, 그 이미지로 나만의 캐릭터 LoRA를 학습시켜 원하는 장면에 같은 캐릭터를 등장시킵니다.</p>
+    <div class="tags"><span class="tag src">ComfyUI · Qwen-Image-Edit · Pinokio(FluxGym) · Flux · Photoshop</span></div>
+
+    <h4>이론</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>단계</th><th>하는 일</th><th>도구</th></tr></thead>
+      <tbody>
+        <tr><td>① 캐릭터 시트</td><td>콘셉트 이미지 한 장 → 정면·옆면·뒷면·얼굴 등 여러 각도 이미지</td><td>ComfyUI + Qwen-Image-Edit</td></tr>
+        <tr><td>② LoRA 학습</td><td>시트 이미지들로 "이 캐릭터"를 기억하는 작은 모델 만들기</td><td>Pinokio → FluxGym</td></tr>
+        <tr><td>③ 장면</td><td>LoRA + 프롬프트로 같은 캐릭터를 다른 장면에 등장시키기</td><td>ComfyUI + Flux</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">모델 용량이 큽니다</div><p>이번 프로젝트의 모델들은 하나에 10~20GB입니다. 실습실 PC에는 미리 받아 두었고, 집에서 할 때는 디스크 여유 공간(100GB 이상)과 그래픽카드 메모리를 먼저 확인하세요.</p></div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 0 — 캐릭터 콘셉트 만들기</div>
+      <p>시트는 콘셉트 이미지 한 장을 보고 다른 각도를 다시 그립니다. <b>전신(발까지) · 정면 · 똑바로 선 자세 · 단색 배경 · 한 명</b>인 이미지여야 시트가 깨지지 않습니다.</p>
+      <ol class="num-steps">
+        <li>Project 01에서 저장한 <b>Basic</b> 워크플로 열기</li>
+        <li>아래 키트를 ChatGPT에 붙여 넣고 [ ] 안에 만들고 싶은 캐릭터 느낌 적기 → 받은 긍정·부정 프롬프트를 CLIP Text Encode에 넣기</li>
+        <li>Empty Latent Image <b>512 × 768</b> → KSampler randomize로 여러 장 → 마음에 드는 것 저장</li>
+      </ol>
+      <div class="pbox"><div class="pbox-label">ChatGPT 키트</div><pre>나는 ComfyUI에서 SD1.5 실사 모델(Realistic Vision)로 캐릭터 시트용 콘셉트 이미지를 만든다.
+캐릭터 느낌: [예: SF 여전사, 긴 은발, 빛나는 파란 눈, 파란 불빛이 들어간 검은 생체기계 갑옷, 찢어진 검은 망토]
+
+[규칙]
+1. 영어 단어나 짧은 구를 쉼표로. 문장 금지.
+2. 꼭 필요한 것만: 긍정 20개 이내, 부정 10개 이내. 같은 뜻은 하나만.
+3. 긍정 순서: 퀄리티 → 피사체 → 외형 → 복장 → 포즈 → 배경 → 조명
+4. 긍정에 반드시 포함: solo, full body, standing, front view, arms at sides, feet visible, plain white background
+5. 부정에 반드시 포함: cropped, out of frame, multiple people, props covering body, busy background
+
+[출력] 긍정 한 줄 / 부정 한 줄</pre></div>
+      <div class="pbox"><div class="pbox-label">예시 결과 — 긍정</div><pre>masterpiece, best quality, photorealistic, solo, 1girl, full body, standing, front view, arms at sides, feet visible, long white hair, glowing blue eyes, black biomechanical armor, glowing blue lines, black tattered cape, plain white background, soft studio lighting</pre></div>
+      <div class="pbox"><div class="pbox-label">예시 결과 — 부정</div><pre>cropped, out of frame, multiple people, weapon, busy background, text, watermark, low quality, bad anatomy</pre></div>
+      <p>참고 이미지와 달리 <b>배경은 단색, 무기는 빼고, 발까지</b> 나오게 합니다. 무기와 우주 배경은 실습 E 장면에서 프롬프트로 넣습니다.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 캐릭터 시트 만들기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>01-Character-Sheet-General-Purpose.json</b> <span class="meta">· 캐릭터 시트 워크플로 (강사에게 받기)</span></li>
+        <li><b>qwen_image_edit_2509_fp8_e4m3fn</b> <span class="meta">· Diffusion Model. 이미지를 보고 지시대로 고쳐 그리는 편집 모델 (models\diffusion_models)</span></li>
+        <li><b>Qwen-Image-Edit-2509-Lightning-4steps</b> <span class="meta">· LoRA. 4단계만에 빠르게 뽑게 해 줌 (models\loras)</span></li>
+        <li><b>qwen_2.5_vl_7b_fp8_scaled</b> <span class="meta">· Text Encoder. 글과 이미지를 함께 읽는 통역사 (models\text_encoders)</span></li>
+        <li><b>qwen_image_vae</b> <span class="meta">· VAE (models\vae)</span></li>
+        <li><b>캐릭터 콘셉트 이미지</b> <span class="meta">· 전신이 보이는 정면 이미지 한 장</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li>워크플로 json 파일을 ComfyUI 화면에 끌어다 놓기</li>
+        <li>흐름 보기: <b>Load 모델</b>(모델 가져오기) → <b>SDXL-EpicRealism</b>(글로 콘셉트 생성 → Preview로 확인) → <b>Qwen processing</b>(각도별로 다시 생성) → <b>Preview Image</b>(결과 확인) → <b>Empty Image</b>(전체 크기) → <b>Image Composite Masked</b>(각도별 위치) → <b>저장</b></li>
+        <li>콘셉트는 실습 0에서 만들었으므로 <b>SDXL-EpicRealism</b> 노드는 Bypass(Ctrl+B)</li>
+        <li><b>Load Image</b> → 실습 0의 콘셉트 이미지 불러오기</li>
+        <li><b>첫 번째 Qwen processing 노드에만</b> image 연결 → <b>Output</b> 그룹 Bypass 풀기(Ctrl+B)</li>
+        <li>Run → 정면·뒷면·얼굴 등 각도별 이미지 확인</li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 옆면 하나 더 추가하기</div>
+      <ol class="num-steps">
+        <li><b>Qwen processing</b> 노드 복제 → model ← Load LoRA, clip ← Load CLIP, vae ← Load VAE, image ← 전신(full body shot) Qwen processing 결과</li>
+        <li><b>Preview Image</b> → 복제한 노드의 Output image 연결</li>
+        <li>프롬프트: 정면용 프롬프트를 보고 옆면용으로 바꾸기
+          <div class="pbox"><div class="pbox-label">옆면 프롬프트</div><pre>full body portrait of the same character, strict left side view, standing upright in a neutral pose, arms relaxed, legs straight, full body visible, accurate anatomy, accurate outfit details, orthographic character sheet style, plain background, sharp focus</pre></div></li>
+        <li><b>Empty Image</b>: width <b>2910</b> · height <b>4352</b> (시트 전체 캔버스를 오른쪽으로 넓힘)</li>
+        <li><b>Image Composite Masked</b> 복제 → x <b>2190</b>, destination ← 기존 Image Composite Masked(x 1460)의 IMAGE, source ← 새 Qwen processing의 Output image → 다음 Image Composite Masked(y 1290)에 연결</li>
+        <li>Run → 안 되면 문제 되는 노드를 지우고 다시 → Save Image</li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 이미지 나누기 (Photoshop)</div>
+      <ol class="num-steps">
+        <li>저장한 시트를 Photoshop에서 열기 → <b>안내선(Guide)</b>으로 자를 부분 지정</li>
+        <li><b>분할 영역 도구(Slice Tool)</b> → 안내선 기준으로 자르기</li>
+        <li>파일 → 내보내기 → <b>웹용으로 저장(Export for Web)</b> → 필요한 조각 선택 → 형식 지정 → 선택한 분할 영역 → 저장</li>
+        <li>각도별 이미지를 한 폴더에 정리 (LoRA 학습용)</li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 D — 캐릭터 LoRA 학습 (FluxGym)</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>Pinokio</b> <span class="meta">· AI 프로그램을 클릭으로 설치·실행해 주는 런처 (FluxGym은 NVIDIA 그래픽카드 전용, VRAM 12GB 이상)</span></li>
+        <li><b>FluxGym</b> <span class="meta">· Pinokio에서 설치. Flux용 LoRA를 쉽게 학습시키는 프로그램</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li><b>Pinokio 설치</b>: 구글에서 Pinokio 검색 → pinokio.co → <b>Download Pinokio</b> → Windows → <b>Download for Windows</b> → Pinokio.exe 실행 → 설치 후 자동 실행</li>
+        <li><b>첫 설정(Settings)</b>: home은 <code>C:\pinokio</code> 그대로(띄어쓰기·한글 경로, USB·외장하드 X) → <b>Save</b> → 안내 창 <b>Select</b> → <b>Restart</b></li>
+        <li><b>FluxGym 찾기</b>: <b>Explore</b> → 검색창에 <code>fluxgym</code> → <b>@cocktailpeanut</b>의 fluxgym(체크 표시) 선택 → <b>Install</b> → <b>Install latest</b></li>
+        <li><b>기본 프로그램 설치</b>: "System requirements need attention" 화면에서 오른쪽 노란 <b>Install</b> → 오래 걸림, 창 닫지 않기. 다 안 끝나고 남은 항목(Update needed)이 있으면 노란 <b>Install</b>을 한 번 더</li>
+        <li><b>FluxGym 설치</b>: My Apps가 비어 있으면 다시 Explore → fluxgym → Install latest → <b>My Apps</b> → fluxgym → 왼쪽 <b>Install</b>(오래 걸림)</li>
+        <li><b>실행</b>: <b>Start</b> → <b>Click to open in browser</b> → 학습 화면. 다음부터는 My Apps → fluxgym → Start</li>
+        <li>The name of your LoRA: <code>Aria</code> / Trigger word: <code>Aria</code> (캐릭터 이름)</li>
+        <li>VRAM: 내 그래픽카드 메모리에 맞게(12G · 16G · 20G) / Resize: <b>512</b></li>
+        <li>캐릭터 이미지들 올리기 → <b>Add AI captions with Florence-2</b> → 이미지마다 설명 글 자동 생성</li>
+        <li><b>Start training</b> (오래 걸림, 처음엔 Flux 모델 다운로드부터)</li>
+        <li>결과: <code>C:\pinokio\api\fluxgym.git\outputs</code></li>
+      </ol>
+      <div class="table-scroll"><table>
+        <thead><tr><th>화면의 영어</th><th>뜻 · 할 일</th></tr></thead>
+        <tbody>
+          <tr><td>Explore</td><td>앱 찾기</td></tr>
+          <tr><td>Install latest (Recommended)</td><td>최신 버전 설치 — 이것만 누르기</td></tr>
+          <tr><td>Branch · Install snapshot · Follow · Check-in</td><td>누르지 않음</td></tr>
+          <tr><td>System requirements need attention</td><td>필요한 기본 프로그램이 없음 → 노란 Install</td></tr>
+          <tr><td>Update needed / Installed</td><td>설치 필요 / 설치 완료</td></tr>
+          <tr><td>Try a fresh install</td><td>계속 안 될 때 처음부터 다시 설치</td></tr>
+          <tr><td>Avoid exFAT · Avoid spaces in the path</td><td>USB·외장하드 형식 피하기 · 폴더 경로에 띄어쓰기 넣지 않기</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 E — 같은 캐릭터로 장면 만들기 (Flux)</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul>
+        <li><b>241007_MICKMUMPITZ_FLUXLORA.json</b> <span class="meta">· 장면 워크플로 (강사에게 받기)</span></li>
+        <li><b>flux1-dev-fp8</b> · <b>t5xxl_fp8_e4m3fn</b> · <b>clip_l</b> · <b>ae</b> <span class="meta">· Flux 본체 · 통역사 2개 · VAE</span></li>
+        <li><b>Extensions</b>: WAS Node Suite (Revised) · UltimateSDUpscale · ComfyUI Essentials · ComfyUI-Image-Filters <span class="meta">· 업스케일·노이즈·필름 질감 노드</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li>워크플로 json 끌어다 놓기 → <b>Load LoRA</b>를 실습 D에서 만든 LoRA로 교체</li>
+        <li>ChatGPT로 장면 프롬프트 만들기 → 맨 앞에 트리거 단어(<code>Aria</code>) 넣기
+          <div class="pbox"><div class="pbox-label">ChatGPT에 보낼 문장 예시</div><pre>Aria라는 여성 캐릭터가 미래 SF 우주선에서 외계 생명체들과 전투를 하고 있고 이미 한 외계 생명체는 죽어 있어. 그 모습을 실제 카메라로 자연스럽게 찍은 클로즈업 사진의 프롬프트를 만들어줘</pre></div></li>
+        <li>CLIP Text Encode에 넣고 Run → 캐릭터 얼굴·옷이 유지되는지 확인</li>
+      </ol>
+      <div class="pbox"><div class="pbox-label">예시 결과 프롬프트</div><pre>Aria, silver-white long hair, pale skin, glowing blue eyes, black biomechanical armored bodysuit, futuristic female warrior, fighting alien lifeforms inside a spaceship, cinematic close-up action photo, one dead alien in the background, realistic camera shot, dynamic motion, natural lighting</pre></div>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 F — 영상으로 (Runway) · 편집 (Premiere Pro)</div>
+      <ol class="num-steps">
+        <li>ChatGPT에 Runway 공식 프롬프트 작성 방식을 먼저 물어보기</li>
+        <li>그 방식대로 영상 프롬프트 받기 (예: 여전사는 포즈 그대로 얼굴만 두리번, 카메라는 서서히 줌아웃, 뒤의 로봇들이 천천히 다가옴)</li>
+        <li>원하는 결과가 나올 때까지 프롬프트를 수정하며 반복</li>
+        <li>Premiere Pro: 프로젝트 생성 → Comp · Source(Video, Audio) · Main 폴더 정리 → 1920×1080 · 24fps 시퀀스 → 장면 순서대로 배치 → 음악·볼륨 정리</li>
+      </ol>
+    </div>
+
+    <div class="callout"><div class="callout-label">캐릭터가 잘 유지되려면</div><p>LoRA 학습 이미지는 같은 캐릭터의 <b>여러 각도·표정</b>이 고르게 있어야 합니다. 한 각도만 많으면 그 각도로만 나옵니다. 장면 프롬프트에는 항상 트리거 단어(<code>Aria</code>)를 맨 앞에 넣고, 머리색·눈·옷처럼 캐릭터를 구분하는 특징을 함께 적으면 더 잘 유지됩니다.</p></div>
+
+    <div class="adjust"><b>조절 구간</b> — LoRA 학습은 오래 걸리므로 학습을 걸어 두고 실습 E의 프롬프트 만들기를 먼저 진행 / 학습이 안 되는 PC는 강사가 만든 LoRA로 실습 E 진행</div>
+    <div class="out"><b>오늘 결과물</b> — 옆면이 추가된 캐릭터 시트, 각도별로 나눈 이미지 폴더, 캐릭터 LoRA, 같은 캐릭터가 등장하는 장면 이미지</div>

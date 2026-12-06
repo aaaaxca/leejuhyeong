@@ -7,16 +7,6 @@
 <p class="n-l" style="padding-left:0px">-③ randomize로 고른 그림이 fixed로 바꾸면 달라짐 → ■실습 A</p>
 <p class="n-l" style="padding-left:0px">-④ sampler · scheduler 설명 부족 → ■실습 A</p>
 <p class="n-l" style="padding-left:0px">-⑤ Canny(상반신) + OpenPose(전신) 같이 쓰니 하반신이 망가짐 → ■주의</p>
-<h4 class="n-sec">■이번 프로젝트 단축키</h4>
-<div class="n-cols"><div>
-<p class="n-l" style="padding-left:0px">-빈 곳 <b>더블클릭</b> : 노드 검색 / <kbd>Ctrl</kbd>+<kbd>Enter</kbd> : Run</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> : 연결선까지 복제 (Load Image · Resize 복제)</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group / <kbd>Ctrl</kbd>+<kbd>B</kbd> : Bypass (다른 그룹 잠시 끄기)</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
-<p class="n-l" style="padding-left:0px">-노드 우클릭 → Colors<span class="say">컬러스</span> : 긍정 초록 · 부정 빨강</p>
-<p class="n-l" style="padding-left:0px">-출력 점 드래그 → 빈 곳에 놓기 : 연결 가능한 노드 목록이 바로 뜸</p>
-<p class="n-l" style="padding-left:0px">-이미지 파일을 캔버스에 드래그 : 그때의 워크플로 · seed 불러오기</p>
-</div></div>
 <h4 class="n-sec">■이론 — ControlNet · IPAdapter</h4>
 <div class="n-cols"><div>
 <p class="n-sub">>ControlNet<span class="say">컨트롤넷</span></p>
@@ -25,7 +15,7 @@
 <p class="n-l" style="padding-left:0px">-학습된 큰 모델은 잠가 두고(locked), 복사본(trainable copy)에 조건 이미지(선·포즈·깊이)를 학습시켜 더하는 구조</p>
 <p class="n-l" style="padding-left:0px">-가져오는 것 : <b>형태</b> — 외곽선, 포즈, 깊이, 구도</p>
 <p class="n-memo">"이 모양대로 그려" = 트레이싱지를 대고 그리기</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>IPAdapter<span class="say">아이피 어댑터</span></p>
 <p class="n-l" style="padding-left:0px">-2023, Tencent AI Lab</p>
 <p class="n-l" style="padding-left:0px">-논문 "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models"</p>
@@ -40,16 +30,16 @@
 <h4 class="n-sec">■실습 A — 기본 워크플로 · sampler · seed</h4>
 <div class="n-cols"><div>
 <p class="n-sub">>작업(Basic)</p>
-<p class="n-it">ㆍNew Workflow → Load Checkpoint : realisticVisionV60B1</p>
-<p class="n-it">ㆍCLIP Text Encode 2개 (Colors 긍정 초록 · 부정 빨강)</p>
+<p class="n-it">ㆍNew Workflow → 빈 곳 <b>더블클릭</b> → Load Checkpoint : realisticVisionV60B1</p>
+<p class="n-it">ㆍCLIP Text Encode 2개 (<kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd>, 노드 우클릭 → Colors 긍정 초록 · 부정 빨강)</p>
 <p class="n-l" style="padding-left:0px">-긍정 : masterpiece, best quality, a pretty woman, cloth</p>
 <p class="n-l" style="padding-left:0px">-부정 : text, watermark, low quality</p>
 <p class="n-it">ㆍEmpty Latent Image : W 728 · H 1024</p>
 <p class="n-it">ㆍKSampler</p>
 <p class="n-l" style="padding-left:0px">-control : randomize / steps : 30 / cfg : 7</p>
 <p class="n-l" style="padding-left:0px">-sampler : dpmpp_sde / scheduler : karras</p>
-<p class="n-it">ㆍVAE Decode → Save Image</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-it">ㆍVAE Decode → Save Image → <kbd>Ctrl</kbd>+<kbd>Enter</kbd></p>
+</div><div>
 <p class="n-sub">>randomize → fixed에서 그림이 바뀌는 이유</p>
 <p class="n-l" style="padding-left:0px">-control after generate = 생성이 <b>끝난 뒤</b> seed를 바꿈</p>
 <p class="n-l" style="padding-left:0px">-마음에 드는 그림이 나온 순간 화면의 seed는 이미 다음 번호 → fixed로 바꾸면 다른 그림</p>
@@ -74,9 +64,10 @@
 <p class="n-it">ㆍCG Use Everywhere (선택)</p>
 <p class="n-l" style="padding-left:0px">-Anything Everywhere<span class="say">애니싱 에브리웨어</span> : VAE 등을 자동 연결 → 선이 안 엉킴</p>
 <p class="n-memo">Impact Pack은 이번엔 X (Project 03 Inpaint)</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>작업</p>
-<p class="n-it">ㆍLoad Image → 사진</p>
+<p class="n-it">ㆍLoad Image → 사진 (파일을 노드 위로 드래그해도 됨)</p>
+<p class="n-l" style="padding-left:0px">-출력 점을 드래그해 빈 곳에 놓으면 연결 가능한 노드 목록이 바로 뜸</p>
 <p class="n-it">ㆍImage Resize : 원본 ÷ 5 (8의 배수) / method : fill / crop / multiple_of : 2</p>
 <p class="n-it">ㆍCanny Edge<span class="say">캐니 엣지</span> ← Resize → Preview Image로 선 확인</p>
 <p class="n-l" style="padding-left:0px">-low · high threshold<span class="say">스레숄드</span> 올리면 약한 선이 빠짐</p>
@@ -95,12 +86,12 @@
 <p class="n-sub">>OpenPose<span class="say">오픈포즈</span> — 관절 점(머리·어깨·팔꿈치·무릎)</p>
 <p class="n-it">ㆍcontrol_v11p_sd15_openpose : 뼈대를 읽고 그 포즈대로</p>
 <p class="n-it">ㆍOpenPose Pose (Aux 포함) : 사진 → 뼈대. 첫 실행 자동 다운</p>
-<p class="n-l" style="padding-left:0px">-Load Image · Resize 복제(원본 ÷ 4)</p>
+<p class="n-l" style="padding-left:0px">-Load Image · Resize 선택 → <kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (연결선까지 복제), 원본 ÷ 4</p>
 <p class="n-l" style="padding-left:0px">-OpenPose Pose ← Resize → Preview Image</p>
 <p class="n-l" style="padding-left:7px">-detect_hand · body · face : enable</p>
 <p class="n-l" style="padding-left:0px">-Load ControlNet Model : openpose → Apply ControlNet → Group : OpenPose</p>
 <p class="n-memo">포즈 사진 : posemaniacs.com, 전신이 잘린 사진은 다리가 이상해짐</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>Depth<span class="say">뎁스</span> — 가까운 곳 밝게, 먼 곳 어둡게</p>
 <p class="n-it">ㆍcontrol_v11f1p_sd15_depth<span class="say">에프원</span> : 깊이 지도대로 앞뒤 배치</p>
 <p class="n-it">ㆍDepth Anything<span class="say">뎁스 애니싱</span> (Aux 포함) : 첫 실행 오래 걸림</p>
@@ -118,7 +109,7 @@
 <p class="n-l" style="padding-left:0px">-결과 : 상반신 정상, 하반신은 골반 두 개 · 다리 하나 · 다리 자리에 손</p>
 <p class="n-l" style="padding-left:0px">-다시 돌려도, 부정 추가해도 반복</p>
 <p class="n-l" style="padding-left:0px">-해결 : Canny와 비슷한 해상도·비율 + 비슷한 카메라 구도 OpenPose → 크게 줄어듦</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>원인</p>
 <p class="n-l" style="padding-left:0px">-ControlNet 여러 개 = 같은 캔버스에 동시에 명령 → 같은 자리에 Canny "몸통·팔 선" + OpenPose "골반·다리" → 겹쳐 그림</p>
 <p class="n-l" style="padding-left:0px">-프롬프트에 full body / upper body 없음 → 어느 편도 안 듦</p>
@@ -142,7 +133,7 @@
 <p class="n-it">ㆍComfyUI_IPAdapter_plus<span class="say">아이피 어댑터 플러스</span> : Extension, IPAdapter 노드 모음</p>
 <p class="n-it">ㆍip-adapter_sd15<span class="say">에스디 일오</span> : Hugging Face → IP Adapters → models\ipadapter. 이미지 특징을 그림에 넣는 본체</p>
 <p class="n-it">ㆍCLIP Vision H<span class="say">클립 비전 에이치</span> : Hugging Face → CLIP Vision → models\clip_vision. 참고 이미지를 숫자로 읽는 "이미지 통역사"</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>작업</p>
 <p class="n-it">ㆍLoad Image : 분위기·얼굴 따라 할 사진 → Image Resize (fill / crop)</p>
 <p class="n-it">ㆍIPAdapter Model Loader<span class="say">모델 로더</span> : ip-adapter_sd15</p>

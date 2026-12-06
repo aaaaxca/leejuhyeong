@@ -1,22 +1,6 @@
 <div class="day-head"><span class="day-num">Project 01</span><h3>ComfyUI 시작하기 — 설치·기본 노드·Checkpoint·프롬프트·LoRA</h3></div>
 <p class="goal">강사용 진행 노트 — 단축키 · 발음 · 수치값까지</p>
 <div class="table-scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>목표</td><td>Stability Matrix로 ComfyUI 설치 → 기본 노드로 생성 → Checkpoint·프롬프트·이미지·LoRA를 바꿔 가며 비교</td></tr><tr><td>미리 준비</td><td>실습실 PC Stability Matrix <b>같은 버전</b>, DreamShaper · Realistic Vision V6.0 · LoRA 미리 다운, CivitAI NSFW 숨김</td></tr><tr><td>결과물</td><td>Basic 워크플로 저장, DreamShaper·Realistic 비교, LoRA 전후 비교</td></tr></tbody></table></div>
-<h4 class="n-sec">■ComfyUI 공통 단축키</h4>
-<div class="n-cols"><div>
-<p class="n-l" style="padding-left:0px">-빈 곳 <b>더블클릭</b> : 노드 검색·생성</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Enter</kbd> : Run (실행)</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd> : 노드 복제</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> : 연결선까지 복제</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>B</kbd> : Bypass<span class="say">바이패스</span> 건너뛰기</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>M</kbd> : Mute<span class="say">뮤트</span> 끄기</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group<span class="say">그룹</span> 묶기</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Z</kbd> : 되돌리기 / <kbd>Ctrl</kbd>+<kbd>S</kbd> : 저장</p>
-<p class="n-l" style="padding-left:0px">-<kbd>R</kbd> : 모델 목록 새로고침</p>
-<p class="n-l" style="padding-left:0px">-<kbd>.</kbd> : 노드 전체가 보이게 화면 맞추기</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Space</kbd>+드래그 : 화면 이동 / 휠 : 확대·축소</p>
-<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+드래그 : 박스 선택 / <kbd>Shift</kbd>+클릭 : 선택 추가</p>
-</div></div>
 <h4 class="n-sec">■이론</h4>
 <p class="n-l" style="padding-left:0px">-Stable Diffusion<span class="say">스테이블 디퓨전</span> : 텍스트 → 이미지 생성 AI 모델</p>
 <p class="n-l" style="padding-left:0px">-Stability Matrix : Stable Diffusion 관련 프로그램 설치·관리 런처</p>
@@ -33,7 +17,7 @@
 <p class="n-l" style="padding-left:0px">-설치 : 계속 Next<span class="say">넥스트</span></p>
 <p class="n-l" style="padding-left:0px">-View Release Notes<span class="say">뷰 릴리즈 노츠</span> 체크 해제 → Finish<span class="say">피니시</span></p>
 <p class="n-l" style="padding-left:7px">(Release Notes = 이번 버전 변경 안내 문서, 설치와 무관)</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>Stability Matrix<span class="say">스테빌리티 매트릭스</span> 검색 후 → Lykos AI<span class="say">라이코스 에이아이</span></p>
 <p class="n-l" style="padding-left:0px">-Downloads → Windows → Download</p>
 <p class="n-l" style="padding-left:0px">-설치할 위치에 압축 풀기 (D 드라이브도 가능, 모델이 수십 GB로 늘어남)</p>
@@ -61,7 +45,11 @@
 <p class="n-l" style="padding-left:14px">(Project 02에서 설명 — seed 고정 문제 예방, 미리 바꿔 두기)</p>
 <p class="n-it">ㆍWorkflow<span class="say">워크플로</span></p>
 <p class="n-l" style="padding-left:0px">-Unsaved Workflow tab 닫으면 기본 노드 항목이 나타난다</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<p class="n-it">ㆍ화면 다루기 (노드가 처음 보일 때)</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Space</kbd>+드래그 또는 빈 곳 드래그 : 화면 이동 / 휠 : 확대·축소</p>
+<p class="n-l" style="padding-left:0px">-<kbd>.</kbd> : 노드 전체가 보이게 화면 맞추기</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Z</kbd> : 되돌리기</p>
+</div><div>
 <p class="n-sub">>기본 노드 흐름 (업데이트 후 Z-Image Turbo<span class="say">지 이미지 터보</span> 기준)</p>
 <p class="n-l" style="padding-left:0px">-Load Diffusion Model<span class="say">로드 디퓨전 모델</span> : 그림 그리는 본체 = 화가</p>
 <p class="n-l" style="padding-left:0px">-ModelSamplingAuraFlow<span class="say">모델 샘플링 오라플로우</span> : 붓질 방식 맞춤, 건드리지 않음</p>
@@ -82,7 +70,7 @@
 <p class="n-l" style="padding-left:0px">-qwen_3_4b<span class="say">큐원 쓰리 포비</span> : Text Encoder 7.49GB (통역사)</p>
 <p class="n-l" style="padding-left:0px">-z_image_turbo_bf16 : Diffusion Model 11.46GB (화가)</p>
 <p class="n-l" style="padding-left:0px">-ae<span class="say">에이이</span> : VAE 335MB (인화기)</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-star">★약 19GB → 수업 중 다운 X, SD1.5 Checkpoint로 진행</p>
 <p class="n-memo">"옛날 DreamShaper(SD1.5)는 셋이 합쳐져도 2GB. Z-Image는 통역사가 언어 모델 하나를 통째로 써서 한글·긴 문장을 잘 알아듣지만 무겁다"</p>
 <p class="n-l" style="padding-left:0px">-Load Checkpoint 하나 = 모델·CLIP·VAE 합친 파일 / 세 노드로 나뉜 것 = 최신 모델</p>
@@ -104,7 +92,7 @@
 <p class="n-l" style="padding-left:7px">-VAE → VAE Decode(vae)</p>
 <p class="n-l" style="padding-left:0px">-더블클릭 → Empty Latent Image<span class="say">엠티 레이턴트 이미지</span> → KSampler(latent_image)</p>
 <p class="n-l" style="padding-left:0px">-Z-Image 노드 5개 선택 → <kbd>Delete</kbd></p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>비교</p>
 <p class="n-it">ㆍDreamShaper → Run</p>
 <p class="n-it">ㆍRealistic → Run</p>
@@ -127,7 +115,7 @@
 <p class="n-sub">>ChatGPT : 프롬프트 얻기</p>
 <p class="n-l" style="padding-left:0px">-추천하는 옷 · 카메라 앵글 질문 → 단어 적용</p>
 <p class="n-l" style="padding-left:0px">-fixed : 같은 인물(분위기만) / randomize : 다른 인물</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>순서 : 퀄리티 → 피사체 → 장소 → 복장 → 카메라 → 조명 → 색감</p>
 <p class="n-l" style="padding-left:0px">-masterpiece<span class="say">마스터피스</span>, best quality, photorealistic<span class="say">포토리얼리스틱</span></p>
 <p class="n-l" style="padding-left:0px">-handsome young man in forest</p>
@@ -146,7 +134,7 @@
 <p class="n-l" style="padding-left:0px">-512 · 768 (8의 배수)</p>
 <p class="n-l" style="padding-left:0px">-method<span class="say">메소드</span> : pad<span class="say">패드</span> 여백 채움 / fill / crop<span class="say">필 크롭</span> 비율 유지하며 자름 / stretch<span class="say">스트레치</span> 늘림 / keep proportion<span class="say">킵 프로포션</span> 비율 유지</p>
 <p class="n-l" style="padding-left:0px">-multiple_of<span class="say">멀티플 오브</span> : 2</p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-it">ㆍVAE Encode<span class="say">브이에이이 인코드</span></p>
 <p class="n-l" style="padding-left:0px">-Resize(IMAGE) → pixels<span class="say">픽셀스</span></p>
 <p class="n-l" style="padding-left:0px">-Load Checkpoint(VAE) → vae</p>
@@ -154,7 +142,7 @@
 <p class="n-it">ㆍKSampler denoise</p>
 <p class="n-l" style="padding-left:0px">-0.6 : 원본 구도 거의 유지 / 0.9 : 프롬프트 쪽으로 크게 바뀜</p>
 <p class="n-sub">>Workspace 저장</p>
-<p class="n-l" style="padding-left:0px">-왼쪽 위 메뉴 → File → Save(덮어쓰기) / Save As((세이브 애즈), 다른 이름) : Basic</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>S</kbd> 또는 왼쪽 위 메뉴 → File → Save(덮어쓰기) / Save As((세이브 애즈), 다른 이름) : Basic</p>
 </div></div>
 <h4 class="n-sec">■실습 F — LoRA 적용하기</h4>
 <div class="n-cols"><div>
@@ -165,9 +153,9 @@
 <p class="n-l" style="padding-left:0px">-얼굴 : Real Face (ff_v3)</p>
 <p class="n-l" style="padding-left:0px">-손 : SD1.5용으로 (Hand Detail FLUX & XL은 SD1.5에서 안 맞음)</p>
 <p class="n-l" style="padding-left:0px">-Data\Models\Lora 로 이동 → <kbd>R</kbd></p>
-<div class="table-scroll"><table><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+</div><div>
 <p class="n-sub">>노드</p>
-<p class="n-l" style="padding-left:0px">-Checkpoint 노드들 <kbd>Ctrl</kbd>+드래그 → <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> → 아래로</p>
+<p class="n-l" style="padding-left:0px">-Checkpoint 노드들 <kbd>Ctrl</kbd>+드래그(박스 선택, <kbd>Shift</kbd>+클릭으로 추가) → <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> → 아래로</p>
 <p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>G</kbd> : Group Checkpoint / Lora (우클릭 Edit Group : Color · Size)</p>
 <p class="n-it">ㆍLoad LoRA<span class="say">로드 로라</span></p>
 <p class="n-l" style="padding-left:0px">-Checkpoint(MODEL, CLIP) → LoRA(model, clip)</p>
