@@ -48,25 +48,26 @@
 <p class="n-sub">>New Workflow</p>
 <p class="n-l" style="padding-left:0px">-01-Character-Sheet-General-Purpose.json<span class="say">제이슨 : 워크플로 저장 파일 형식</span> Open (캔버스로 드래그)</p>
 <p class="n-l" style="padding-left:0px">-Sharvin Suntoobacus<span class="say">샤빈 순투바쿠스</span> · YouTube CodeCraftersCorner<span class="say">코드크래프터스 코너</span>가 공개한 워크플로 (노션 첫 번째 유튜브 링크 영상)</p>
-<p class="n-sub">>Model Down (미리 설치됨) — 파일 아래 링크를 누르면 바로 다운로드</p>
-<p class="n-memo">워크플로 안 Model links 노트의 링크도 같은 공식 저장소(Comfy-Org)라 거기서 받아도 됨. 단, 노트의 폴더 그림에 적힌 LoRA 이름(Qwen-Image-Lightning-4steps-V1.0)은 옛 이름 — 링크 목록의 <b>Qwen-Image-Edit-2509-Lightning</b> 파일을 받기</p>
-<div class="table-scroll"><table><thead><tr><th>종류</th><th>파일</th><th>발음</th><th>폴더</th></tr></thead><tbody><tr><td>Diffusion Model</td><td>qwen_image_edit_2509_fp8_e4m3fn (약 20GB)<br><span class="n-cell">(2509 = 2025년 9월 버전 / fp8 = 8비트로 줄인 가벼운 버전 / e4m3fn = 8비트 저장 방식 이름)</span><br><span class="n-click">Diffusion model : <a href="https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_fp8_e4m3fn.safetensors" target="_blank" rel="noopener">qwen_image_edit_2509_fp8_e4m3fn.safetensors</a> 클릭</span></td><td>큐원 이미지 에디트 투오공구 에프피에잇</td><td>diffusion_models</td></tr><tr><td>LoRA</td><td>Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16<br><span class="n-cell">(Lightning 4steps = 4단계만에 뽑게 해 주는 가속 LoRA / bf16 = 16비트 저장 방식)</span><br><span class="n-click">LoRA : <a href="https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors" target="_blank" rel="noopener">Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors</a> 클릭</span></td><td>라이트닝 포스텝스</td><td>loras</td></tr><tr><td>Text Encoder</td><td>qwen_2.5_vl_7b_fp8_scaled<br><span class="n-cell">(vl = Vision-Language, 글 + 이미지를 함께 읽음 / 7b = 70억 개 값 / fp8 = 8비트로 줄인 가벼운 버전 / scaled = 줄일 때 값 범위를 맞춰 품질 손실을 줄인 것)</span><br><span class="n-click">Text encoder : <a href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors" target="_blank" rel="noopener">qwen_2.5_vl_7b_fp8_scaled.safetensors</a> 클릭</span></td><td>큐원 투점오 브이엘 세븐비</td><td>text_encoders</td></tr><tr><td>VAE</td><td>qwen_image_vae<br><span class="n-cell">(AI 내부 그림을 사람이 보는 이미지로 바꾸는 인화기)</span><br><span class="n-click">VAE : <a href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors" target="_blank" rel="noopener">qwen_image_vae.safetensors</a> 클릭</span></td><td>큐원 이미지 브이에이이</td><td>vae</td></tr></tbody></table></div>
-<p class="n-sub">>제외</p>
-<p class="n-l" style="padding-left:0px">-epicrealismXL<span class="say">에픽리얼리즘 엑스엘</span> · EpicF4nta5yXL</p>
-<p class="n-l" style="padding-left:7px">(SDXL-EpicRealism 노드에서 프롬프트로 콘셉트 이미지를 새로 만들 때만 사용 → 콘셉트 이미지를 가져오면 필요 없음. 워크플로 노트에도 "원하는 모델로 바꾸거나, LoRA는 노드를 꺼도 된다"고 적혀 있음)</p>
-<p class="n-star">★SDXL 그룹이 켜져 있으면 모델이 없어 Run 때 오류 → 콘셉트 이미지를 가져올 때는 SDXL 그룹 Bypass(<kbd>Ctrl</kbd>+<kbd>B</kbd>) 상태 확인</p>
 <p class="n-sub">>워크플로 과정</p>
 <p class="n-l" style="padding-left:0px">-① Load 모델 노드들(Diffusion Model · CLIP · VAE · LoRA)로 모델 가져오기 (처음 Run은 모델 로딩 때문에 오래 걸림)</p>
 <p class="n-l" style="padding-left:0px">-② SDXL-EpicRealism<span class="say">에스디엑스엘 에픽리얼리즘</span> : 글로 프롬프트를 적어 콘셉트 이미지 생성 → Preview Image로 확인</p>
+<p class="n-l" style="padding-left:14px">-제외 모델 : epicrealismXL<span class="say">에픽리얼리즘 엑스엘</span> · EpicF4nta5yXL — 프롬프트로 콘셉트를 새로 만들 때만 사용 → 콘셉트 이미지를 가져오면 필요 없음 (워크플로 노트에도 "원하는 모델로 바꾸거나, LoRA는 노드를 꺼도 된다")</p>
+<p class="n-l" style="padding-left:14px">-켜져 있으면 모델이 없어 Run 때 오류 → Bypass(<kbd>Ctrl</kbd>+<kbd>B</kbd>) 상태 확인</p>
 <p class="n-l" style="padding-left:0px">-③ Qwen processing<span class="say">큐원 프로세싱</span> : 콘셉트 한 장을 보고 각도별로 다시 생성</p>
+<p class="n-l" style="padding-left:14px">-노드를 더블클릭하면 안으로 들어감 (나올 때는 화면 위 경로에서 바깥 이름 클릭)</p>
+<p class="n-l" style="padding-left:14px">-안쪽 값(steps 4 · cfg 1 · shift 3)은 미리 맞춰져 있음 → 열지 않고 바깥 칸만 사용 (View Prompt · image width · image height · seed)</p>
+<p class="n-l" style="padding-left:14px">-노드 여러 개를 하나로 묶은 Subgraph<span class="say">서브그래프</span> : 묶을 노드 선택 → 우클릭 → Convert to Subgraph<span class="say">컨버트 투 서브그래프</span></p>
+<p class="n-l" style="padding-left:14px">-바깥 칸 만들기 : 안에서 값 앞의 점을 왼쪽 입구 목록 빈 점으로 끌기 / 이름은 우클릭 → Rename<span class="say">리네임</span></p>
+<p class="n-l" style="padding-left:14px">-9개가 안쪽을 공유 → 칸마다 다른 값(프롬프트 · 크기)만 바깥으로</p>
 <p class="n-l" style="padding-left:0px">-④ Preview Image<span class="say">프리뷰 이미지</span> : 각도별 결과(Output) 확인</p>
 <p class="n-l" style="padding-left:0px">-⑤ Empty Image<span class="say">엠티 이미지</span> : 전체 시트 크기 지정</p>
 <p class="n-l" style="padding-left:0px">-⑥ Image Composite Masked<span class="say">이미지 컴포지트 마스크드</span> : 각도별 이미지가 전체 크기 안 어디에 들어갈지 지정</p>
 <p class="n-l" style="padding-left:0px">-⑦ Save Image : 최종 결과 저장 (이 워크플로는 마지막이 Preview Image → 우클릭 Save Image)</p>
-<p class="n-sub">>Qwen processing 안쪽 (노드를 더블클릭하면 열림, 건드리지 않음)</p>
-<div class="table-scroll"><table><thead><tr><th>노드</th><th>발음</th><th>값</th><th>뜻</th></tr></thead><tbody><tr><td>TextEncodeQwenImageEditPlus</td><td>텍스트 인코드 큐원 이미지 에디트 플러스</td><td>각도 프롬프트</td><td>이미지 + 지시문을 함께 읽음</td></tr><tr><td>EmptySD3LatentImage</td><td>엠티 에스디쓰리 레이턴트 이미지</td><td>720 × 1280</td><td>각 칸 크기 (세로)</td></tr><tr><td>ModelSamplingAuraFlow</td><td>모델 샘플링 오라플로우</td><td>shift 3</td><td>붓질 방식 맞춤</td></tr><tr><td>KSampler</td><td>케이 샘플러</td><td>steps 4 · cfg 1.0 · euler · simple</td><td>Lightning 4steps LoRA용 값 (노트 표 : 기본 fp8은 20 · 2.5, 원본은 50 · 4.0)</td></tr><tr><td>ImageScaleToTotalPixels</td><td>이미지 스케일 투 토탈 픽셀스</td><td>1 (메가픽셀)</td><td>너무 큰 입력 이미지를 약 1024×1024 크기로 줄여 결과가 깨지지 않게</td></tr></tbody></table></div>
+<p class="n-sub">>Model Down (미리 설치됨) — 파일 아래 링크를 누르면 바로 다운로드</p>
+<p class="n-memo">워크플로 안 Model links 노트의 링크도 같은 공식 저장소(Comfy-Org)라 거기서 받아도 됨. 단, 노트의 폴더 그림에 적힌 LoRA 이름(Qwen-Image-Lightning-4steps-V1.0)은 옛 이름 — 링크 목록의 <b>Qwen-Image-Edit-2509-Lightning</b> 파일을 받기</p>
+<div class="table-scroll"><table><thead><tr><th>종류</th><th>파일</th><th>발음</th><th>폴더</th></tr></thead><tbody><tr><td>Diffusion Model</td><td>qwen_image_edit_2509_fp8_e4m3fn (약 20GB)<br><span class="n-cell">(2509 = 2025년 9월 버전 / fp8 = 8비트로 줄인 가벼운 버전 / e4m3fn = 8비트 저장 방식 이름)</span><br><span class="n-click">Diffusion model : <a href="https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_fp8_e4m3fn.safetensors" target="_blank" rel="noopener">qwen_image_edit_2509_fp8_e4m3fn.safetensors</a> 클릭</span></td><td>큐원 이미지 에디트 투오공구 에프피에잇</td><td>diffusion_models</td></tr><tr><td>LoRA</td><td>Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16<br><span class="n-cell">(Lightning 4steps = 4단계만에 뽑게 해 주는 가속 LoRA / bf16 = 16비트 저장 방식)</span><br><span class="n-click">LoRA : <a href="https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors" target="_blank" rel="noopener">Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors</a> 클릭</span></td><td>라이트닝 포스텝스</td><td>loras</td></tr><tr><td>Text Encoder</td><td>qwen_2.5_vl_7b_fp8_scaled<br><span class="n-cell">(vl = Vision-Language, 글 + 이미지를 함께 읽음 / 7b = 70억 개 값 / fp8 = 8비트로 줄인 가벼운 버전 / scaled = 줄일 때 값 범위를 맞춰 품질 손실을 줄인 것)</span><br><span class="n-click">Text encoder : <a href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors" target="_blank" rel="noopener">qwen_2.5_vl_7b_fp8_scaled.safetensors</a> 클릭</span></td><td>큐원 투점오 브이엘 세븐비</td><td>text_encoders</td></tr><tr><td>VAE</td><td>qwen_image_vae<br><span class="n-cell">(AI 내부 그림을 사람이 보는 이미지로 바꾸는 인화기)</span><br><span class="n-click">VAE : <a href="https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors" target="_blank" rel="noopener">qwen_image_vae.safetensors</a> 클릭</span></td><td>큐원 이미지 브이에이이</td><td>vae</td></tr></tbody></table></div>
 <p class="n-sub">>캐릭터 콘셉트 이미지 가져오기 — 우리는 실습 0에서 미리 만들었으므로 SDXL은 쓰지 않음</p>
-<p class="n-it">ㆍSDXL-EpicRealism 노드 Bypass (<kbd>Ctrl</kbd>+<kbd>B</kbd>)</p>
+<p class="n-it">ㆍSDXL-EpicRealism 노드 Bypass (<kbd>Ctrl</kbd>+<kbd>B</kbd>) 또는 삭제 (<kbd>Delete</kbd>) — 둘 중 하나</p>
 <p class="n-it">ㆍLoad Image node 생성</p>
 <p class="n-l" style="padding-left:0px">-실습 0에서 만든 Character Concept 가져오기</p>
 <p class="n-l" style="padding-left:0px">-<b>Qwen processing<span class="say">큐원 프로세싱</span> 1번째 Node만 image 연결</b></p>
@@ -78,25 +79,27 @@
 <p class="n-l" style="padding-left:0px">-model → Load LoRA(MODEL) 연결</p>
 <p class="n-l" style="padding-left:0px">-clip → Load CLIP(CLIP) 연결</p>
 <p class="n-l" style="padding-left:0px">-vae → Load VAE(VAE) 연결</p>
-<p class="n-l" style="padding-left:0px">-image → Qwen processing(full body shot) 연결</p>
+<p class="n-l" style="padding-left:0px">-image → Full Body Shot 그룹의 마지막 Qwen processing (오른쪽 · 뒷모습 back view) 연결</p>
 <p class="n-it">ㆍPreview Image node 생성</p>
 <p class="n-l" style="padding-left:0px">-image → 복제한 Qwen processing(Output image) 연결</p>
 <p class="n-it">ㆍ프롬프트</p>
 <p class="n-l" style="padding-left:0px">-정면용 프롬프트를 보고 전신 옆면용 프롬프트 추천 받기 (ChatGPT)</p>
+<div class="pbox"><div class="pbox-label">ChatGPT</div><pre>아래는 ComfyUI Qwen-Image-Edit로 캐릭터 시트를 만들 때 쓰는 "전신 정면" 프롬프트야.
+이 프롬프트와 같은 형식·길이·문체를 그대로 유지하고, 방향만 "전신 옆면(왼쪽 측면, side profile view)"으로 바꾼 영어 프롬프트 한 줄을 만들어줘.</pre></div>
 <p class="n-l" style="padding-left:0px">-full body portrait of the same character, strict left side view<span class="say">스트릭트 레프트 사이드 뷰 : 정확한 왼쪽 옆모습</span>, standing upright in a neutral pose, arms relaxed, legs straight, full body visible, accurate anatomy, accurate outfit details, orthographic<span class="say">오소그래픽 : 원근 없는 정면 투영</span> character sheet style, plain background, sharp focus</p>
 </div><div>
 <p class="n-it">ㆍEmpty Image<span class="say">엠티 이미지</span> — 시트 전체 캔버스</p>
-<p class="n-l" style="padding-left:0px">-width : <b>2910</b> (옆면 한 칸만큼 오른쪽으로 넓힘)</p>
+<p class="n-l" style="padding-left:0px">-width : 2160 → <b>2910</b> 변경 (옆면 한 칸만큼 오른쪽으로 넓힘)</p>
+<p class="n-l" style="padding-left:14px">-왜 2910 : 새 옆면 칸 시작 x <b>2190</b> + 전신 칸 너비 <b>720</b> = 2910 (칸 사이 간격 10 · 전신 칸 간격 730 그대로)</p>
 <p class="n-l" style="padding-left:0px">-height : <b>4352</b> 유지</p>
 <p class="n-it">ㆍImage Composite Masked<span class="say">이미지 컴포지트 마스크드</span> 복제 (<kbd>Ctrl</kbd>+<kbd>C</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd>) — 시트에 붙이기</p>
 <p class="n-l" style="padding-left:0px">-x : <b>2190</b> (기존 칸 x 1460에서 730 오른쪽)</p>
 <p class="n-l" style="padding-left:0px">-destination<span class="say">데스티네이션 : 붙일 바탕</span> → Image Composite Masked(x : 1460)(IMAGE) 연결</p>
-<p class="n-l" style="padding-left:0px">-source<span class="say">소스 : 붙일 그림</span> → 새 Qwen processing(Output Image) 연결</p>
-<p class="n-l" style="padding-left:0px">-출력 → Image Composite Masked(y : 1290) 연결</p>
+<p class="n-l" style="padding-left:0px">-source<span class="say">소스 : 붙일 그림</span> → 복제한 Qwen processing(옆면용 · Output Image) 연결</p>
+<p class="n-l" style="padding-left:0px">-Image Composite Masked(x : 2190) IMAGE → Image Composite Masked(y : 1290) destination<span class="say">데스티네이션</span> 연결</p>
 <p class="n-l" style="padding-left:0px">-Run ★안 될 경우 → 문제되는 node 삭제 후 다시</p>
 <p class="n-l" style="padding-left:0px">-Save Image → 저장</p>
 </div></div>
-<div class="table-scroll"><table><thead><tr><th>Image Composite Masked</th><th>발음</th><th>뜻</th><th>값</th></tr></thead><tbody><tr><td>x</td><td>엑스</td><td>붙일 가로 위치(왼쪽에서 픽셀)</td><td>2190</td></tr><tr><td>y</td><td>와이</td><td>붙일 세로 위치(위에서 픽셀)</td><td>기존 칸과 같게</td></tr><tr><td>resize_source</td><td>리사이즈 소스</td><td>source 크기를 칸에 맞출지</td><td>false (워크플로 기본)</td></tr><tr><td>mask</td><td>마스크</td><td>붙일 모양. 없으면 사각형 전체</td><td>비워 둠</td></tr></tbody></table></div>
 <h4 class="n-sec">■실습 C — 이미지 나누기 (Photoshop)</h4>
 <div class="n-cols"><div>
 <p class="n-it">ㆍGuide<span class="say">가이드</span> : 자를 부분 지정</p>
@@ -114,35 +117,47 @@
 <h4 class="n-sec">■실습 D — 생성된 이미지로 LoRA 만들기 (Pinokio · FluxGym)</h4>
 <div class="n-cols"><div>
 <p class="n-sub">>① Pinokio<span class="say">피노키오</span> 설치</p>
-<p class="n-l" style="padding-left:0px">-구글 검색 <b>Pinokio</b> → pinokio.co → <b>Download Pinokio</b> (또는 desktop.pinokio.co)</p>
-<p class="n-l" style="padding-left:0px">-Windows 선택 → <b>Download for Windows</b> → Pinokio.exe (약 150MB) 실행</p>
-<p class="n-l" style="padding-left:0px">-설치 창 "설치하고 있습니다" → "Starting Pinokio…" 후 자동 실행</p>
+<p class="n-l" style="padding-left:0px">-구글 검색 <b>Pinokio</b></p>
+<p class="n-l" style="padding-left:7px">-pinokio.co (또는 desktop.pinokio.co)</p>
+<p class="n-l" style="padding-left:14px">-<b>Download Pinokio</b> (Windows)</p>
+<p class="n-l" style="padding-left:21px">-<b>Download for Windows</b> → Pinokio.exe (약 150MB) 실행</p>
+<p class="n-l" style="padding-left:28px">-"설치하고 있습니다" → "Starting Pinokio…" 후 자동 실행</p>
 <p class="n-sub">>② 첫 설정 (Settings<span class="say">세팅스</span> — 처음 한 번만)</p>
 <p class="n-l" style="padding-left:0px">-home<span class="say">홈 : 프로그램·모델이 저장될 폴더</span> : <b>C:\pinokio</b> 그대로</p>
 <p class="n-l" style="padding-left:7px">(경로에 띄어쓰기·한글 X, exFAT<span class="say">엑스팻</span> 드라이브 X — USB·외장하드에 많은 형식)</p>
 <p class="n-l" style="padding-left:0px">-theme<span class="say">테마</span> : light / dark 아무거나 · mode<span class="say">모드</span> : desktop 그대로</p>
-<p class="n-l" style="padding-left:0px">-<b>Save</b> → Reminder<span class="say">리마인더 : exFAT 아니면 계속</span> 창 <b>Select</b> → Restart Required<span class="say">재시작 필요</span> 창 <b>Restart</b></p>
-<p class="n-sub">>③ FluxGym 찾기</p>
-<p class="n-l" style="padding-left:0px">-Welcome 화면 → <b>Explore<span class="say">익스플로어 : 앱 찾기</span></b> → 검색창 <b>fluxgym</b></p>
-<p class="n-l" style="padding-left:0px">-<b>@cocktailpeanut<span class="say">칵테일피넛</span></b> 의 fluxgym 선택 (Featured · 체크 표시, NVIDIA Only)</p>
-<p class="n-l" style="padding-left:7px">(No verified owner<span class="say">소유자 미확인</span> 로 뜨는 복사본은 선택 X)</p>
-<p class="n-l" style="padding-left:0px">-파란 <b>Install</b> → Install options<span class="say">설치 옵션</span> 창 → <b>Install latest<span class="say">최신 버전 설치</span></b></p>
-<p class="n-l" style="padding-left:7px">(Branch · Install snapshot · Follow · Check-in은 누르지 않음)</p>
-<p class="n-sub">>④ 기본 프로그램 설치 (System requirements need attention<span class="say">시스템 요구 사항 확인 필요</span>)</p>
-<p class="n-l" style="padding-left:0px">-conda · git · node · python 등 10개가 <b>Update needed<span class="say">설치 필요</span></b> → 오른쪽 노란 <b>Install</b></p>
-<p class="n-l" style="padding-left:0px">-로그 창 "(1/10) Installing conda" … 오래 걸림, 창 닫지 않기</p>
-<p class="n-l" style="padding-left:0px">-끝나고 "9 of 10"처럼 남으면 → 노란 <b>Install</b> 한 번 더 (남은 것만 설치)</p>
-<p class="n-l" style="padding-left:0px">-그래도 안 되면 → <b>Try a fresh install<span class="say">처음부터 다시 설치</span></b></p>
+<p class="n-l" style="padding-left:0px">-<b>Save<span class="say">세이브</span></b></p>
+<p class="n-l" style="padding-left:7px">-Reminder<span class="say">리마인더 : exFAT 아니면 계속</span> 창 <b>Select<span class="say">셀렉트</span></b></p>
+<p class="n-l" style="padding-left:14px">-Restart Required<span class="say">리스타트 리콰이어드 : 재시작 필요</span> 창 <b>Restart<span class="say">리스타트</span></b></p>
+<p class="n-sub">>③ FluxGym<span class="say">플럭스짐</span> 찾기</p>
+<p class="n-l" style="padding-left:0px">-Welcome<span class="say">웰컴</span> 화면 → <b>Explore<span class="say">익스플로어 : 앱 찾기</span></b></p>
+<p class="n-l" style="padding-left:7px">-검색창 <b>fluxgym</b></p>
+<p class="n-l" style="padding-left:14px">-<b>@cocktailpeanut<span class="say">칵테일피넛</span></b> 의 fluxgym 선택 (Featured<span class="say">피처드</span> · 체크 표시, NVIDIA Only)</p>
+<p class="n-l" style="padding-left:21px">(No verified owner<span class="say">노 베리파이드 오너 : 소유자 미확인</span> 로 뜨는 복사본은 선택 X)</p>
+<p class="n-l" style="padding-left:21px">-파란 <b>Install<span class="say">인스톨</span></b></p>
+<p class="n-l" style="padding-left:28px">-Install options<span class="say">인스톨 옵션스</span> 창 → <b>Install latest<span class="say">인스톨 레이티스트 : 최신 버전 설치</span></b></p>
+<p class="n-l" style="padding-left:35px">(Branch · Install snapshot · Follow · Check-in은 누르지 않음)</p>
+<p class="n-sub">>④ 기본 프로그램 설치 (System requirements need attention<span class="say">시스템 리콰이어먼츠 니드 어텐션 : 시스템 요구 사항 확인 필요</span>)</p>
+<p class="n-l" style="padding-left:0px">-conda<span class="say">콘다</span> · git · node · python 등 10개가 <b>Update needed<span class="say">업데이트 니디드 : 설치 필요</span></b></p>
+<p class="n-l" style="padding-left:7px">-오른쪽 노란 <b>Install</b></p>
+<p class="n-l" style="padding-left:14px">-로그 창 "(1/10) Installing conda" … 오래 걸림, 창 닫지 않기</p>
+<p class="n-l" style="padding-left:21px">-"9 of 10"처럼 남으면 → 노란 <b>Install</b> 한 번 더 (남은 것만 설치)</p>
+<p class="n-l" style="padding-left:28px">-그래도 안 되면 → <b>Try a fresh install<span class="say">트라이 어 프레시 인스톨 : 처음부터 다시 설치</span></b></p>
 <p class="n-sub">>⑤ FluxGym 본체 설치 · 실행</p>
-<p class="n-l" style="padding-left:0px">-④가 끝나고 My Apps가 비어 있으면 → 다시 Explore → fluxgym → Install latest (이번엔 앱이 내려받아짐)</p>
-<p class="n-l" style="padding-left:0px">-<b>My Apps</b> → fluxgym → 왼쪽 <b>Install</b> (학습 프로그램 설치, 오래 걸림 · vs · cuda가 여기서 필요할 수 있음)</p>
-<p class="n-l" style="padding-left:0px">-<b>Start<span class="say">스타트</span></b> → <b>Click to open in browser</b> 또는 Open Web UI → 학습 화면</p>
+<p class="n-l" style="padding-left:0px">-④가 끝나고 My Apps<span class="say">마이 앱스</span>가 비어 있으면 → 다시 Explore → fluxgym → Install latest (이번엔 앱이 내려받아짐)</p>
+<p class="n-l" style="padding-left:0px">-<b>My Apps</b> → fluxgym</p>
+<p class="n-l" style="padding-left:7px">-왼쪽 <b>Install</b> (학습 프로그램 설치, 오래 걸림 · vs · cuda<span class="say">쿠다</span>가 여기서 필요할 수 있음)</p>
+<p class="n-l" style="padding-left:14px">-<b>Start<span class="say">스타트</span></b></p>
+<p class="n-l" style="padding-left:21px">-<b>Click to open in browser<span class="say">클릭 투 오픈 인 브라우저</span></b> 또는 Open Web UI<span class="say">오픈 웹 유아이</span> → 학습 화면</p>
 <p class="n-l" style="padding-left:0px">-다음부터는 My Apps → fluxgym → Start만</p>
 </div><div>
-<div class="table-scroll"><table><thead><tr><th>설정</th><th>발음</th><th>값</th><th>뜻</th></tr></thead><tbody><tr><td>The name of your LoRA</td><td>더 네임 오브 유어 로라</td><td>Aria(아리아)</td><td>저장될 LoRA 이름</td></tr><tr><td>Trigger word/sentence</td><td>트리거 워드</td><td>Aria</td><td>프롬프트에 넣으면 이 캐릭터를 불러오는 단어</td></tr><tr><td>VRAM</td><td>브이램</td><td>20G</td><td>본인 GPU 메모리에 맞게 12G · 16G · 20G. 낮출수록 느려짐</td></tr><tr><td>Resize dataset images</td><td>리사이즈</td><td>512</td><td>이미지를 512 기준으로 줄여 학습. 1024는 더 선명하지만 훨씬 느림</td></tr><tr><td>Repeat trains per image</td><td>리피트</td><td>기본값</td><td>이미지 한 장을 몇 번 반복 학습할지</td></tr><tr><td>Max Train Epochs</td><td>맥스 트레인 에폭스</td><td>기본값</td><td>전체 이미지를 몇 바퀴 학습할지</td></tr></tbody></table></div>
-<p class="n-l" style="padding-left:0px">-Add AI captions with Florence-2<span class="say">플로렌스 투 : 마이크로소프트의 이미지 설명 모델</span> 클릭 → 이미지마다 설명 글 생성 → 트리거 단어가 앞에 붙었는지 확인</p>
-<p class="n-l" style="padding-left:0px">-Train → <b>Start training</b> (굉장히 오래 걸림, 처음엔 flux-dev 모델 다운)</p>
-<p class="n-l" style="padding-left:0px">-저장 : C:\pinokio\api\fluxgym.git\outputs\Aria\Aria.safetensors</p>
+<div class="table-scroll"><table><thead><tr><th>설정</th><th>값</th><th>뜻</th></tr></thead><tbody><tr><td>The name of your LoRA<span class="say">더 네임 오브 유어 로라</span></td><td>Aria<span class="say">아리아</span></td><td>저장될 LoRA 이름</td></tr><tr><td>Trigger word/sentence<span class="say">트리거 워드</span></td><td>Aria<span class="say">아리아</span></td><td>프롬프트에 넣으면 이 캐릭터를 불러오는 단어</td></tr><tr><td>VRAM<span class="say">브이램</span></td><td>20G</td><td>본인 GPU 메모리에 맞게 12G · 16G · 20G. 낮출수록 느려짐</td></tr><tr><td>Resize dataset images<span class="say">리사이즈 데이터셋 이미지스</span></td><td>512</td><td>이미지를 512 기준으로 줄여 학습. 1024는 더 선명하지만 훨씬 느림</td></tr><tr><td>Repeat trains per image<span class="say">리피트 트레인스 퍼 이미지</span></td><td>기본값</td><td>이미지 한 장을 몇 번 반복 학습할지</td></tr><tr><td>Max Train Epochs<span class="say">맥스 트레인 에폭스</span></td><td>기본값</td><td>전체 이미지를 몇 바퀴 학습할지</td></tr></tbody></table></div>
+<p class="n-l" style="padding-left:0px">-Add AI captions with Florence-2<span class="say">캡션스 위드 플로렌스 : 마이크로소프트의 이미지 설명 모델</span> 클릭</p>
+<p class="n-l" style="padding-left:7px">-이미지마다 설명 글 생성</p>
+<p class="n-l" style="padding-left:14px">-트리거 단어가 앞에 붙었는지 확인</p>
+<p class="n-l" style="padding-left:0px">-Train<span class="say">트레인</span></p>
+<p class="n-l" style="padding-left:7px">-<b>Start training<span class="say">스타트 트레이닝</span></b> (굉장히 오래 걸림, 처음엔 flux-dev 모델 다운)</p>
+<p class="n-l" style="padding-left:14px">-저장 : C:\pinokio\api\fluxgym.git\outputs\Aria\Aria.safetensors<span class="say">세이프텐서스</span></p>
 </div></div>
 <p class="n-memo">"학습을 걸어 두고 실습 E 프롬프트를 먼저 준비" — 학습이 안 되는 PC는 강사 LoRA 배포</p>
 <h4 class="n-sec">■실습 E — Scene (같은 캐릭터로 장면)</h4>
@@ -151,7 +166,7 @@
 <p class="n-l" style="padding-left:0px">-241007_MICKMUMPITZ_FLUXLORA.json Open</p>
 <p class="n-l" style="padding-left:0px">-Mickmumpitz<span class="say">믹멈피츠, 구독 약 15만 ComfyUI 유튜버</span>가 공개한 워크플로</p>
 <p class="n-sub">>Model Down (미리 설치됨) — 파일 아래 링크를 누르면 바로 다운로드</p>
-<div class="table-scroll"><table><thead><tr><th>종류</th><th>파일</th><th>발음</th></tr></thead><tbody><tr><td>Diffusion Model</td><td>flux1-dev-fp8<br><span class="n-click">다운로드 : <a href="https://huggingface.co/Kijai/flux-fp8/resolve/main/flux1-dev-fp8.safetensors" target="_blank" rel="noopener">flux1-dev-fp8.safetensors</a> 클릭</span></td><td>플럭스 원 데브 에프피에잇</td></tr><tr><td>LoRA</td><td>FluxGym에서 만든 LoRA</td><td>—</td></tr><tr><td>Text Encoder</td><td>t5xxl_fp8_e4m3fn<br><span class="n-click">다운로드 : <a href="https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors" target="_blank" rel="noopener">t5xxl_fp8_e4m3fn.safetensors</a> 클릭</span></td><td>티파이브 엑스엑스엘</td></tr><tr><td>Text Encoder</td><td>clip_l<br><span class="n-click">다운로드 : <a href="https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors" target="_blank" rel="noopener">clip_l.safetensors</a> 클릭</span></td><td>클립 엘</td></tr><tr><td>VAE</td><td>ae<br><span class="n-cell">(노션의 lovis93/testllm 링크는 개인 테스트 저장소 → Comfy-Org 공식 사본으로 교체. 같은 FLUX.1 VAE 파일)</span><br><span class="n-click">다운로드 : <a href="https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors" target="_blank" rel="noopener">ae.safetensors</a> 클릭</span></td><td>에이이</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>종류</th><th>파일</th><th>발음</th></tr></thead><tbody><tr><td>Diffusion Model</td><td>flux1-dev-fp8<br><span class="n-cell">(화가. FLUX.1 = 독일 Black Forest Labs가 2024년 공개 / dev = 무료 연구·개발용 버전(그 밖에 유료 pro, 빠른 schnell) / fp8 = 원본 약 23GB를 약 12GB로 줄인 가벼운 버전 / dev 모델은 비상업용 라이선스)</span><br><span class="n-click">다운로드 : <a href="https://huggingface.co/Kijai/flux-fp8/resolve/main/flux1-dev-fp8.safetensors" target="_blank" rel="noopener">flux1-dev-fp8.safetensors</a> 클릭</span><br><span class="n-click">검색 : 구글 "flux1-dev-fp8 huggingface" → huggingface.co 결과 (Kijai/flux-fp8) → Files and versions<span class="say">파일스 앤 버전스</span> → 파일 옆 ↓</span></td><td>플럭스 원 데브 에프피에잇</td></tr><tr><td>LoRA</td><td>FluxGym에서 만든 LoRA<br><span class="n-cell">(Aria<span class="say">아리아</span>를 기억하는 작은 추가 모델. 프롬프트 맨 앞에 트리거 단어 Aria를 넣어야 불러와짐)</span></td><td>—</td></tr><tr><td>Text Encoder</td><td>t5xxl_fp8_e4m3fn<br><span class="n-cell">(통역사 ① 긴 문장 담당. T5 = 구글의 언어 모델 / xxl = 가장 큰 크기 / 이 모델 덕분에 Flux는 문장 프롬프트를 잘 알아들음)</span><br><span class="n-click">다운로드 : <a href="https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors" target="_blank" rel="noopener">t5xxl_fp8_e4m3fn.safetensors</a> 클릭</span><br><span class="n-click">검색 : 구글 "flux_text_encoders huggingface" → huggingface.co 결과 (comfyanonymous) → Files and versions<span class="say">파일스 앤 버전스</span> → 파일 옆 ↓</span></td><td>티파이브 엑스엑스엘</td></tr><tr><td>Text Encoder</td><td>clip_l<br><span class="n-cell">(통역사 ② 짧은 단어·분위기 담당. CLIP = OpenAI의 글-이미지 연결 모델 / l = Large / SD1.5가 쓰던 통역사도 이것 → 그래서 SD1.5는 단어 나열이 잘 먹힘)</span><br><span class="n-click">다운로드 : <a href="https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors" target="_blank" rel="noopener">clip_l.safetensors</a> 클릭</span><br><span class="n-click">검색 : 구글 "flux_text_encoders huggingface" → huggingface.co 결과 (comfyanonymous) → Files and versions<span class="say">파일스 앤 버전스</span> → 파일 옆 ↓</span></td><td>클립 엘</td></tr><tr><td>VAE</td><td>ae<br><span class="n-cell">(인화기. ae = AutoEncoder, VAE와 같은 역할 / Project 01 Z-Image Turbo의 ae와 같은 파일 → 이미 있으면 다시 받지 않아도 됨)</span><br><span class="n-cell">(노션의 lovis93/testllm 링크는 개인 테스트 저장소 → Comfy-Org 공식 사본으로 교체. 같은 FLUX.1 VAE 파일)</span><br><span class="n-click">다운로드 : <a href="https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors" target="_blank" rel="noopener">ae.safetensors</a> 클릭</span><br><span class="n-click">검색 : 구글 "z_image_turbo huggingface" → huggingface.co 결과 (Comfy-Org · split_files → vae 폴더) → Files and versions<span class="say">파일스 앤 버전스</span> → 파일 옆 ↓</span></td><td>에이이</td></tr></tbody></table></div>
 <p class="n-l" style="padding-left:0px">-Flux는 통역사가 2개 : clip_l(짧은 단어) + t5xxl(긴 문장)</p>
 </div><div>
 <p class="n-sub">>Extensions Down</p>
@@ -159,38 +174,115 @@
 <p class="n-l" style="padding-left:0px">-UltimateSDUpscale<span class="say">얼티밋 에스디 업스케일</span> : 타일로 나눠 크게</p>
 <p class="n-l" style="padding-left:0px">-ComfyUI Essentials : InjectLatentNoise+<span class="say">인젝트 레이턴트 노이즈</span> 질감 노이즈</p>
 <p class="n-l" style="padding-left:0px">-betterFilmGrain<span class="say">베터 필름 그레인</span> : 필름 입자</p>
-<p class="n-l" style="padding-left:7px">(홈페이지 Code → zip 다운 → C:\Data\Packages\ComfyUI\custom_nodes\ComfyUI-Image-Filters 에 넣기 → 재시작)</p>
+<p class="n-it">ㆍ설치 ① WAS · UltimateSDUpscale · Essentials — 자동 설치</p>
+<p class="n-l" style="padding-left:0px">-워크플로 열기 → "issues found" 창 <b>View details<span class="say">뷰 디테일스</span></b> (오른쪽 Workflow Overview → Issues)</p>
+<p class="n-l" style="padding-left:7px">-Missing Node Packs<span class="say">미싱 노드 팩스</span> → <b>Install All<span class="say">인스톨 올</span></b></p>
+<p class="n-l" style="padding-left:14px">-<b>Apply Changes<span class="say">어플라이 체인지스</span></b> 눌러 재시작</p>
+<p class="n-star">★그대로 안 될 때 (업데이트 문제) → 노드 관리자에서 <b>was</b> 검색 → <b>WAS Node Suite v3<span class="say">와스 노드 스위트 브이쓰리</span></b> <b>Install</b> → 재시작</p>
+<p class="n-it">ㆍ설치 ② betterFilmGrain — 직접 설치 (Unknown pack<span class="say">언노운 팩</span>으로 떠서 Install All로 안 됨)</p>
+<p class="n-l" style="padding-left:0px">-홈페이지 <b>Code</b> → Download ZIP</p>
+<p class="n-l" style="padding-left:7px">-압축 풀기</p>
+<p class="n-l" style="padding-left:14px">-폴더 이름을 <b>ComfyUI-Image-Filters</b> 로 변경 (zip은 -main 이 붙어 있음)</p>
+<p class="n-l" style="padding-left:21px">-C:\Data\Packages\ComfyUI\custom_nodes\ 안에 넣기 → ComfyUI 재시작</p>
+<p class="n-star">★안 될 때 대체 : 빨간 BetterFilmGrain 노드 <kbd>Delete</kbd> → 더블클릭 → <b>Image Film Grain</b><span class="say">이미지 필름 그레인, WAS Node Suite에 포함 · 추가 설치 X</span> 생성</p>
+<p class="n-l" style="padding-left:14px">-image ← 지운 노드로 들어오던 선 / IMAGE → 지운 노드가 보내던 곳(Save · Preview)</p>
+<p class="n-l" style="padding-left:14px">-strength<span class="say">스트렝스 : 입자 진하기</span> <b>0.03</b> (0 없음 · 0.03 고운 필름 입자 · 0.06 거친 입자 · 0.15 아주 강함)</p>
+<p class="n-l" style="padding-left:14px">-grain_size<span class="say">그레인 사이즈 : 입자 한 알의 크기, 픽셀</span> <b>1.5</b> (1 곱고 선명 · 1.5 부드러운 필름 · 3 거침, 업스케일로 큰 이미지면 2~3)</p>
+<p class="n-l" style="padding-left:14px">-color<span class="say">컬러 : 입자 색</span> <b>0.25</b> (0 흑백 필름처럼 · 0.25 컬러 필름처럼 살짝 · 1 디지털 노이즈처럼 보임) — 원래 노드의 색 입자(saturation 0.6)와 비슷하게</p>
+<p class="n-l" style="padding-left:14px">-seed<span class="say">시드</span> · control after generate : fixed (입자 무늬 고정)</p>
+<p class="n-l" style="padding-left:14px">-입자가 세면 strength 0.02로 / 이 노드도 없으면 <kbd>Ctrl</kbd>+<kbd>B</kbd>로 건너뛰기 (입자만 빠짐)</p>
 </div></div>
 <div class="n-cols"><div>
 <p class="n-sub">>ComfyUI</p>
 <p class="n-it">ㆍLoad LoRA</p>
-<p class="n-l" style="padding-left:0px">-FluxGym에서 만든 LoRA model로 교체</p>
+<p class="n-l" style="padding-left:0px">-Bypass로 꺼져 있던 Load LoRA 먼저 풀기 (<kbd>Ctrl</kbd>+<kbd>B</kbd>)</p>
+<p class="n-l" style="padding-left:7px">-FluxGym에서 만든 LoRA model로 교체</p>
 <p class="n-l" style="padding-left:0px">-strength_model 0.8~1.0부터 시작 (얼굴이 안 닮으면 올리고, 부자연스러우면 내림)</p>
 <p class="n-it">ㆍCLIP Text Encode</p>
-<p class="n-l" style="padding-left:0px">-기존 프롬프트 분석 → 트리거 단어가 맨 앞에 있는지</p>
-<p class="n-l" style="padding-left:0px">-ChatGPT : "Aria라는 여성 캐릭터가 미래 SF 우주선에서 외계 생명체들과 전투를 하고 있고 이미 한 외계 생명체는 죽어 있어. 그 모습을 실제 카메라로 자연스럽게 찍은 클로즈업 사진의 프롬프트를 만들어줘"</p>
+<p class="n-l" style="padding-left:0px">-기존 프롬프트 분석 (ChatGPT)</p>
+<p class="n-l" style="padding-left:7px">-CLIP Text Encode에 들어 있던 영어 프롬프트 복사</p>
+<p class="n-l" style="padding-left:14px">-ChatGPT에 붙여 넣고 "이 Flux 프롬프트를 인물 · 장소 · 조명 · 카메라로 나눠 한국어로 설명해줘"</p>
+<p class="n-l" style="padding-left:21px">-어떤 순서와 문장으로 쓰였는지 확인 → 새 장면도 같은 형식으로</p>
+<p class="n-l" style="padding-left:28px">-트리거 단어(Aria)가 맨 앞에 있는지 확인</p>
+<p class="n-l" style="padding-left:0px">-ChatGPT : "부서진 우주선 안, 선체에 크게 갈라진 틈 너머로 별이 보인다. 무중력 상태라 Aria의 머리카락과 망토가 떠 있고, 작은 파편들이 공중에 떠다닌다. Aria는 틈 앞에 떠 있고, 뒤에서 들어오는 빛이 몸의 윤곽을 비춘다."</p>
 <p class="n-l" style="padding-left:0px">-다른 예 : "미래 SF 우주선에서 전투 준비를 하고 있는 여전사를 영화처럼 찍은 클로즈업 사진"</p>
-<p class="n-l" style="padding-left:0px">-다른 예 : "부서진 우주선 안, 선체에 크게 갈라진 틈 너머로 별이 보인다. 무중력 상태라 Aria의 머리카락과 망토가 떠 있고, 작은 파편들이 공중에 떠다닌다. Aria는 틈 앞에 떠 있고, 뒤에서 들어오는 빛이 몸의 윤곽을 비춘다."</p>
 </div><div>
 <p class="n-sub">>예시 결과</p>
-<p class="n-l" style="padding-left:0px">-Aria, silver-white long hair, pale skin, glowing blue eyes, black biomechanical armored bodysuit, futuristic female warrior, fighting alien lifeforms inside a spaceship, cinematic close-up action photo, one dead alien in the background, realistic camera shot, dynamic motion, natural lighting</p>
+<p class="n-l" style="padding-left:0px">-Aria, a futuristic female warrior with silver-white long hair, pale skin and glowing blue eyes, wearing a black biomechanical armored bodysuit and a tattered black cape, floating weightlessly inside a broken spaceship. Behind her, a huge crack in the hull reveals a field of stars. Her hair and cape drift in zero gravity, and small metal fragments float in the air around her. Light from behind outlines her silhouette. Cinematic wide shot, realistic photo, shallow depth of field.</p>
 <p class="n-star">★트리거 단어 + 캐릭터 특징(머리·눈·옷)을 같이 적으면 더 잘 유지됨</p>
 <p class="n-star">★candid<span class="say">캔디드 : 자연스러운 순간 포착</span>, shallow depth of field 같은 사진 용어가 실사감에 효과적</p>
+<p class="n-star">★마음에 안 들 때 (하나씩만 바꾸기)</p>
+<p class="n-l" style="padding-left:0px">-seed<span class="say">시드</span> : 프롬프트 그대로 seed를 randomize로 → Run 2~4번 → 마음에 드는 장면이 나오면 fixed로 고정</p>
+<p class="n-l" style="padding-left:0px">-장면 구성이 다를 때 (틈 · 별이 안 보이거나 구도가 다름) : 원하는 부분을 문장 앞쪽으로 옮기거나 더 구체적으로</p>
+<p class="n-l" style="padding-left:7px">-또는 ChatGPT에 결과 이미지 첨부 + "이 프롬프트에서 ○○가 안 나왔어, 잘 나오게 고쳐줘"</p>
 </div></div>
 <h4 class="n-sec">■실습 F — Runway ML<span class="say">런웨이 엠엘</span> · Premiere Pro<span class="say">프리미어 프로</span></h4>
 <div class="n-cols"><div>
 <p class="n-sub">>Runway</p>
+<p class="n-it">ㆍ모델 선택</p>
+<p class="n-l" style="padding-left:0px">-Runway 접속 → 왼쪽 목록 <b>Tool<span class="say">툴</span></b></p>
+<p class="n-l" style="padding-left:7px">-<b>Video<span class="say">비디오</span></b> 선택</p>
+<p class="n-l" style="padding-left:14px">-모델 선택 목록에서 <b>Gen-4.5</b></p>
+<p class="n-l" style="padding-left:0px">-Gen-4.5<span class="say">젠 포 포인트 파이브</span> : Runway 최신 영상 모델, 이미지 → 영상(Image to Video) 지원</p>
+<p class="n-l" style="padding-left:0px">-비용 : 1초에 12크레딧 → 5초 = 60크레딧 · Standard<span class="say">스탠다드</span> 요금제 이상</p>
+<p class="n-it">ㆍ이미지 넣기</p>
+<p class="n-l" style="padding-left:0px">-실습 E에서 만든 씬 이미지를 프롬프트 창에 끌어다 놓기 → 이 이미지가 첫 프레임</p>
+<p class="n-it">ㆍ속성 (Settings<span class="say">세팅스</span>)</p>
+<p class="n-l" style="padding-left:0px">-Aspect Ratio<span class="say">애스펙트 레이쇼</span> : 기본값 그대로 = 넣은 이미지 비율 (바꾸면 이미지가 잘림)</p>
+<p class="n-l" style="padding-left:0px">-Duration<span class="say">듀레이션</span> : 5초 (2~10초 가능, 동작이 여러 개면 길게)</p>
+<p class="n-l" style="padding-left:0px">-FPS : 24 그대로 (Advanced settings<span class="say">어드밴스드 세팅스</span> 안)</p>
+<p class="n-l" style="padding-left:0px">-해상도 : 720p 고정 (바꿀 칸 없음)</p>
+<p class="n-memo">Runway 공식 안내 : 프롬프트에는 모습이 아니라 움직임만 적기 (모습은 이미지가 이미 알려줌)</p>
+<p class="n-it">ㆍ프롬프트 만들기 — ChatGPT에 씬 이미지 첨부 + 아래 키트 복사</p>
+<div class="pbox"><div class="pbox-label">키트</div><pre>첨부한 이미지를 첫 프레임으로 사용해서 Runway에서 5초짜리 영상을 만들 거야.
+아래 장면 메모를 바로 복사해서 쓸 수 있는 영어 영상 프롬프트 한 단락으로 바꾸고, 그 아래에 한국어 뜻을 써줘.
+
+영어 프롬프트에 영상 길이가 5초라는 점을 명시해줘.
+첫 프레임 속 인물의 자세와 시선에서 자연스럽게 동작이 이어지도록 써줘. 이미지에 이미 보이는 외모·의상·배경 설명은 생략해줘.
+인물이 유지하는 자세와 실제로 움직이는 신체 부위를 구분해줘.
+인물, 주변 요소, 카메라의 움직임은 메모에 적힌 속도를 살려 자연스럽게 연결해줘. 마지막 구도는 5초가 되는 시점에 도달하도록 써줘.
+메모에 없는 동작이나 연출은 추가하지 마.
+
+[장면 메모]
+여전사는 공중에 뜬 자세 그대로 천천히 고개를 들어 갈라진 틈 너머 별을 바라봄 / 머리카락과 망토는 물속처럼 느리게 흔들림 / 카메라는 서서히 다가가며 얼굴 클로즈업으로 끝남 / 작은 파편들이 천천히 회전하며 떠다님</pre></div>
+<p class="n-it">ㆍ생성 → 결과 보고 장면 메모만 고쳐 다시</p>
 <p class="n-l" style="padding-left:0px">-ChatGPT : "runway에서 원하는 영상을 얻는 방법을 사실 기반으로, 네 생각 말고 runway ml이 말하는 방식으로 알려줘"</p>
 <p class="n-l" style="padding-left:0px">-그 방식으로 : 여전사는 현재 포즈 그대로 얼굴만 주변을 두리번 / 카메라는 서서히 줌아웃하며 주변 환경 / 뒤 로봇들은 여전사를 향해 천천히 다가옴 → 긍정 프롬프트</p>
 <p class="n-l" style="padding-left:0px">-다른 예 (무중력 장면) : 여전사는 공중에 뜬 자세 그대로 천천히 고개를 들어 갈라진 틈 너머 별을 바라봄 / 머리카락과 망토는 물속처럼 느리게 흔들림 / 카메라는 서서히 다가가며(푸시인) 얼굴로 / 작은 파편들이 천천히 회전하며 떠다님</p>
 <p class="n-l" style="padding-left:0px">-결과 보며 프롬프트 수정 반복</p>
 </div><div>
-<p class="n-sub">>Premiere Pro — Project 생성 (no way out)</p>
-<p class="n-it">ㆍProject panel : 영상 가져오기 → Comp · Source(Video, Audio) · Main 폴더</p>
-<p class="n-it">ㆍSequence<span class="say">시퀀스</span> : 1920×1080 / 24fps / 30초</p>
-<p class="n-it">ㆍSource panel(<kbd>Shift</kbd>+<kbd>2</kbd>) 확인하며 나열 : Scene_6, 1, 2, 3, 4, 5 (클립 우클릭 → Set to Frame Size<span class="say">셋 투 프레임 사이즈</span> : 화면 크기에 맞추기 — 노션의 "Fit to Frame")</p>
-<p class="n-it">ㆍ오디오 음량 확인 → Constant Power<span class="say">컨스턴트 파워 : 소리 크로스페이드</span> 로 연결</p>
-<p class="n-l" style="padding-left:0px">-Audio Track Mixer에서 전체 크기 조절</p>
+<p class="n-sub">>Project생성(no way out)</p>
+<p class="n-it">ㆍProject panel</p>
+<p class="n-l" style="padding-left:0px">-뽑아준 영상 가져오기</p>
+<p class="n-l" style="padding-left:0px">-Comp, Source(Video, audio), Main 폴더 만들어서 정리</p>
+<p class="n-it">ㆍComposition 생성</p>
+<p class="n-l" style="padding-left:0px">-1920 x 1080 / 24 / Duration(0:00:30:00)</p>
+<p class="n-l" style="padding-left:0px">-Scene 1~6더블클릭 하면서 layer확인</p>
+<p class="n-it">ㆍSource panel(<kbd>Shift</kbd>+<kbd>2</kbd>) 확인하면서 아래 순서대로 나열</p>
+<p class="n-l" style="padding-left:0px">-Video : Scene_6, Scene_1, Scene_2, Scene_3, Scene_4, Scene_5</p>
+<p class="n-l" style="padding-left:0px">(Fit to Frame)</p>
+<p class="n-it">ㆍaudio음량 확인 → 수정</p>
+<p class="n-it">ㆍ01~19:18초 : Lars Bork andersen - Lost(라스 보르크 안데르센 - 로스트)</p>
+<p class="n-l" style="padding-left:0px">-(★9초~12초 삭제(watermark제거후 Constant Power))</p>
+<p class="n-l" style="padding-left:0px">-01 ~ 06 : Scene_6</p>
+<p class="n-l" style="padding-left:0px">-07 ~ 12 : Scene_1</p>
+<p class="n-l" style="padding-left:0px">-13 ~ 17:17 : Scene_2</p>
+<p class="n-it">ㆍ01~18:15초 : Serious - The Tower of Light(시리어스 더 타워 오브 라이트)</p>
+<p class="n-l" style="padding-left:0px">-(★0초~6초21프레임 삭제)</p>
+<p class="n-l" style="padding-left:0px">-(12:05프레임 ~ 17초17프레임까지 Volume Key)</p>
+<p class="n-l" style="padding-left:0px">-08:15 ~ 23:16 : Scene_3</p>
+<p class="n-it">ㆍ18:15초~32초 : Lars Bork andersen - Lost(라스 보르크 안데르센 - 로스트)</p>
+<p class="n-l" style="padding-left:0px">-(★1:05:19초~1:19:03초 in, out(Constant Power))</p>
+<p class="n-it">ㆍ19:22초~30:16초 : CINEMATIC HITS</p>
+<p class="n-l" style="padding-left:0px">-(★16:17초~27:10초 in, out(Constant Power))</p>
+<p class="n-l" style="padding-left:0px">-24:06 ~ 30:03 : Scene_5</p>
+<p class="n-l" style="padding-left:0px">-(15프레임씩 짤라 소리에 맞춰 배치)</p>
+<p class="n-it">ㆍ31:10초~34:19초 : werra_dark-piano-tension(웨라 다크 피아노 텐션)</p>
+<p class="n-l" style="padding-left:0px">-(★10:09초~13:17초 in, out(Constant Power))</p>
+<p class="n-l" style="padding-left:0px">-31:16 ~ 34:19 : Scene_4</p>
+<p class="n-it">ㆍ31:16초~34:19초 : tomchikrec(톰치크렉)</p>
+<p class="n-l" style="padding-left:0px">-(★2:31:00초~2:34:04초 in, out(Constant Power)</p>
+<p class="n-l" style="padding-left:0px">-Audio Track 하단 Mix에서 전체 소리 크기 조절</p>
 </div></div>
 <h4 class="n-sec">■자주 나는 문제</h4>
 <p class="n-l" style="padding-left:0px">-Qwen processing에서 멈춤 / Out of memory → VRAM 부족. 다른 프로그램 끄기, 해상도 줄이기, 시트 칸 수 줄이기</p>
@@ -201,7 +293,7 @@
 <p class="n-l" style="padding-left:0px">-PC에 Python · Git · VS Code가 있어도 없어도 상관없음 → Pinokio는 C:\pinokio\bin 안에 자기 전용 conda · git · python을 따로 설치함 (VS Code는 vs(Visual Studio 빌드 도구)와 다른 프로그램)</p>
 <p class="n-l" style="padding-left:0px">-학습 중 오류 / 너무 느림 → VRAM 설정 낮추기(16G → 12G), Resize 512 유지</p>
 <p class="n-l" style="padding-left:0px">-장면에서 캐릭터가 안 닮음 → 트리거 단어 확인, LoRA strength 올리기, 학습 이미지 각도 다양하게 다시 학습</p>
-<p class="n-l" style="padding-left:0px">-betterFilmGrain 노드 없음 → custom_nodes 폴더 위치·폴더 이름 확인 후 재시작</p>
+<p class="n-l" style="padding-left:0px">-betterFilmGrain 노드 없음 / 설치해도 빨간색 → custom_nodes 폴더 위치·이름 확인 후 재시작 → 그래도 안 되면 WAS의 Image Film Grain으로 교체 (실습 E Extensions 참고)</p>
 <h4 class="n-sec">■체크 리스트</h4>
 <p class="n-l" style="padding-left:0px">-□ 수업 전 : 모델 8종 · Extensions · Pinokio · FluxGym 설치, json 2개 배포, 강사 LoRA 준비</p>
 <p class="n-l" style="padding-left:0px">-□ 콘셉트 이미지 → 시트 생성 (1번째 Qwen processing만 연결, Output Bypass 해제)</p>
