@@ -458,7 +458,7 @@ function viewItem(cat, it){
   const stuUrl = it.key ? `c/${it.id}-${it.key}.html` : "";
   const acts = stuUrl ? `<div class="row">${it.teacher?linkBtn(it.teacher,"수업 진행",true):""}${linkBtn(stuUrl,"학생 페이지 열기",!it.teacher)}${copyBtn(stuUrl)}</div>` : "";
   $("#head").innerHTML = crumb([["홈","#/"],[cat.title,"#/"+cat.id],[it.title]])
-    + `<span class="d-eyebrow">${esc(where)}</span>`
+    + `<span class="d-eyebrow">${esc(where)}${it.tkey?' · <b style="color:#d4a72c;font-weight:500">강사용</b>':''}</span>`
     + `<h1 class="d-title">${full}</h1>${it.subtitle?`<p class="lead d-lead">${esc(it.subtitle)}</p>`:""}${it.desc?`<p class="lead d-lead">${esc(it.desc)}</p>`:""}`
     + (acts ? `<div class="head-actions">${acts}</div>` : "");
   let ps = it.projects||[], sample = false;
@@ -466,7 +466,9 @@ function viewItem(cat, it){
   const pcard = (p,i)=>{
     if(p.doc && it.key && it.tkey){
       const u = `c/${it.id}-${it.key}/${p.doc}.html`, t = `c/${it.id}-${it.tkey}/${p.doc}.html`;
-      return `<div class="pcard"><span class="pno">${it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"")}</span><h3>${esc(p.title)}</h3><div class="row" style="margin-top:10px">${linkBtn(p.t?t:"","강사용",true)}${linkBtn(u,"수강생용",false)}</div></div>`;
+      const no = it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"");
+      return p.t ? `<a class="pcard" href="${t}" target="_blank" rel="noopener"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">열기 ↗</span></a>`
+                 : `<div class="pcard ready"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">강사용 준비 중</span></div>`;
     }
     if(p.doc && it.key){
       const u = `c/${it.id}-${it.key}/${p.doc}.html`;
