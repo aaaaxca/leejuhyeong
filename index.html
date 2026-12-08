@@ -467,7 +467,7 @@ function viewItem(cat, it){
     if(p.doc && it.key && it.tkey){
       const u = `c/${it.id}-${it.key}/${p.doc}.html`, t = `c/${it.id}-${it.tkey}/${p.doc}.html`;
       const no = it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"");
-      return p.t ? `<a class="pcard" href="${t}"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">열기 →</span></a>`
+      return p.t ? `<a class="pcard" href="${t}"><span class="pno">${no}</span><h3 style="color:#d4a72c">${esc(p.title)}</h3><span class="ps">열기 →</span></a>`
                  : `<div class="pcard ready"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">강사용 준비 중</span></div>`;
     }
     if(p.doc && it.key){

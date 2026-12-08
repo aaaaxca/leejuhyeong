@@ -404,17 +404,17 @@ async function open_(p){var x=E.split('.').map(u);
  var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:x[0],iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  out.innerHTML=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x[1]},k,x[2]));
  box.style.display='none';try{sessionStorage.setItem('t-pin',p)}catch(e){}copyInit();}
-function go(){err.textContent='여는 중…';open_(pin.value).catch(function(){err.textContent='번호가 맞지 않습니다'})}
-document.getElementById('tgo').onclick=go;pin.onkeydown=function(e){if(e.key==='Enter')go()};
+pin.addEventListener('input',function(){pin.value=pin.value.replace(/\\D/g,'').slice(0,4);
+ if(pin.value.length===4){err.textContent='확인 중…';var v=pin.value;open_(v).catch(function(){err.textContent='번호가 맞지 않습니다';pin.value='';pin.focus()})}});
 var s=null;try{s=sessionStorage.getItem('t-pin')}catch(e){}
 if(s)open_(s).catch(function(){pin.focus()});else pin.focus();
 })();
 </script>"""
 def tlock(body_html):
     return ('<div id="tlock" style="max-width:360px;margin:40px auto;padding:28px;border:1px solid var(--line);border-radius:10px;text-align:center">'
-            '<p style="color:var(--sub);margin:0 0 14px">강사용 페이지입니다. 번호를 입력하세요.</p>'
-            '<input id="tpin" type="password" inputmode="numeric" autocomplete="off" autofocus style="width:140px;padding:8px 10px;font-size:16px;text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px">'
-            ' <button id="tgo" type="button" class="btn">열기</button><p id="terr" style="color:var(--sub);font-size:13px;margin:10px 0 0;min-height:1em"></p></div>'
+            '<p style="color:var(--sub);margin:0 0 14px">강사용 페이지입니다. 번호 4자리를 입력하세요.</p>'
+            '<input id="tpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus style="width:140px;padding:8px 10px;font-size:16px;text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px">'
+            '<p id="terr" style="color:var(--sub);font-size:13px;margin:10px 0 0;min-height:1em"></p></div>'
             f'<div id="tbody"></div><script type="text/plain" id="tenc">{tenc(body_html)}</script>' + TLOCK_JS)
 
 def session_page(it, idx, folder_name, teacher=False):
