@@ -34,3 +34,9 @@ SBS아카데미AIX 안산 이주형 학과장의 수업 허브. GitHub Pages로 
 - Maya 작업이 아니면 그냥 `python3 build.py` — Maya 학생 페이지(`c/maya*`)는 그대로 유지된다.
 - Maya를 고칠 때는 사용자에게 번호를 물어 `MAYA_PASS=번호 python3 build.py` (maya.local.json이 없으면 암호문을 풀어 만들어 줌). Maya 과목 정보 수정은 maya.local.json에서 한다.
 - 번호·평문을 커밋·응답에 남기지 않는다.
+
+## 강사용 페이지 (선생님 전용, 암호화)
+- 강사용 원본은 `content/<id>/tNN.html`(평문, gitignore). 저장소에는 암호문 `tNN.enc`만 올린다.
+- 강사용 페이지(`c/<id>-<tkey>/NN.html`)는 본문이 암호화되어 있고, 열 때 별도 번호(Maya와 같은 번호)를 물어본다.
+- 공개 과목(예: `prompt`)의 강사용 링크(tkey)는 DATA에 넣지 않고, `maya.local.json`의 `{"id":"prompt","overlay":true}` 항목으로 암호화된 EXTRA에 넣는다. 공용 번호로는 학생용만 보인다.
+- 강사용을 고칠 때는 사용자에게 번호를 물어 `MAYA_PASS=번호 python3 build.py` (tNN.html이 없으면 tNN.enc를 풀어 만들어 줌). 번호 없이 빌드하면 강사용 폴더는 그대로 유지된다.

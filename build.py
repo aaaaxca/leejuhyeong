@@ -69,6 +69,9 @@ if mpw:
         maya = json.loads(old_txt)
     if maya is not None:
         for it in maya:
+            if it.get("overlay"):  # 공개 과목에 강사용만 덧붙이는 항목 (예: prompt)
+                if not it.get("tkey"): it["tkey"] = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(8))
+                continue
             if not it.get("key"): it["key"] = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(5))
             if not it.get("tkey"): it["tkey"] = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(8))
             for q in it.get("projects", []):  # 강사용 원본(tNN.html)이 있는 프로젝트 표시
@@ -81,7 +84,46 @@ if mpw:
             enc = ".".join(b64(x) for x in (salt, iv, AESGCM(kdf(salt)).encrypt(iv, txt.encode(), None)))
             src = re.sub(r'const EXTRA = "[^"]*";', f'const EXTRA = "{enc}";', src, count=1)
             open(HUB, "w", encoding="utf-8").write(src)
-        next(c for c in data if c["id"] == "course")["items"].extend(maya)
+        course_items = next(c for c in data if c["id"] == "course")["items"]
+        for ov in [m for m in maya if m.get("overlay")]:
+            tgt = next((x for x in course_items if x["id"] == ov["id"]), None)
+            if tgt and tgt.get("content"):
+                tgt["tkey"] = ov["tkey"]
+                ov["t"] = [q["doc"] for q in tgt.get("projects", []) if q.get("doc") and os.path.exists(os.path.join(ROOT, "content", tgt["content"], "t" + q["doc"] + ".html"))]
+                for q in tgt.get("projects", []): q.pop("t", None); q.update({"t": True} if q.get("doc") in ov["t"] else {})
+        json.dump(maya, open(MAYA_LOCAL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        txt2 = json.dumps(maya, ensure_ascii=False, separators=(",", ":"))
+        if txt2 != txt:
+            salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+            enc = ".".join(b64(x) for x in (salt, iv, AESGCM(kdf(salt)).encrypt(iv, txt2.encode(), None)))
+            src = re.sub(r'const EXTRA = "[^"]*";', f'const EXTRA = "{enc}";', src, count=1)
+            open(HUB, "w", encoding="utf-8").write(src)
+        course_items.extend([m for m in maya if not m.get("overlay")])
+
+# 2-2) 강사용 원본(content/<id>/tNN.html)은 git에 올리지 않고, 암호문(tNN.enc)만 올린다
+#   번호가 있으면: tNN.html → tNN.enc 갱신, tNN.html이 없으면 tNN.enc를 풀어 만든다
+def tenc(text):
+    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    return ".".join(b64(x) for x in (salt, iv, AESGCM(kdf(salt)).encrypt(iv, text.encode(), None)))
+def tdec(blob):
+    s_, i_, c_ = [base64.b64decode(x) for x in blob.strip().split(".")]
+    return AESGCM(kdf(s_)).decrypt(i_, c_, None).decode()
+if mpw:
+    cbase = os.path.join(ROOT, "content")
+    for cd in os.listdir(cbase):
+        d = os.path.join(cbase, cd)
+        if not os.path.isdir(d): continue
+        for f in os.listdir(d):
+            m = re.fullmatch(r"t(\w+)\.enc", f)
+            if m and not os.path.exists(os.path.join(d, f"t{m.group(1)}.html")):
+                open(os.path.join(d, f"t{m.group(1)}.html"), "w", encoding="utf-8").write(tdec(open(os.path.join(d, f)).read()))
+        for f in os.listdir(d):
+            m = re.fullmatch(r"t(\d\w*)\.html", f)
+            if not m: continue
+            plain = open(os.path.join(d, f), encoding="utf-8").read(); ep = os.path.join(d, f"t{m.group(1)}.enc")
+            try: same = os.path.exists(ep) and tdec(open(ep).read()) == plain
+            except Exception: same = False
+            if not same: open(ep, "w").write(tenc(plain))
 
 css = src[src.index("<style>") + 7: src.index("</style>")]
 fonts = "\n".join(re.findall(r'<link rel="stylesheet"[^>]*>', src))
@@ -350,6 +392,30 @@ TEACHER_CSS = """
   .doc .say::before{content:"("} .doc .say::after{content:")"}
   .doc kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel);white-space:nowrap}
 """
+TLOCK_JS = """<script>
+(function(){
+var E=document.getElementById('tenc').textContent.trim(),box=document.getElementById('tlock'),out=document.getElementById('tbody'),pin=document.getElementById('tpin'),err=document.getElementById('terr');
+var u=function(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})};
+function copyInit(){out.querySelectorAll('.pbox:not(.pbox--ex)').forEach(function(b){var btn=document.createElement('button');btn.className='pbox-copy';btn.type='button';btn.textContent='복사';
+ btn.onclick=function(){var c=b.querySelector('pre').cloneNode(true);c.querySelectorAll('.nc').forEach(function(n){n.remove()});var t=c.textContent.replace(/[ \\t]+$/gm,'');
+ var d=function(){btn.textContent='복사됨';setTimeout(function(){btn.textContent='복사'},1500)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(d)}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();d()}};b.appendChild(btn)})}
+async function open_(p){var x=E.split('.').map(u);
+ var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+ var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:x[0],iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ out.innerHTML=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x[1]},k,x[2]));
+ box.style.display='none';try{sessionStorage.setItem('t-pin',p)}catch(e){}copyInit();}
+function go(){err.textContent='여는 중…';open_(pin.value).catch(function(){err.textContent='번호가 맞지 않습니다'})}
+document.getElementById('tgo').onclick=go;pin.onkeydown=function(e){if(e.key==='Enter')go()};
+try{var s=sessionStorage.getItem('t-pin');if(s)open_(s).catch(function(){})}catch(e){}
+})();
+</script>"""
+def tlock(body_html):
+    return ('<div id="tlock" style="max-width:360px;margin:40px auto;padding:28px;border:1px solid var(--line);border-radius:10px;text-align:center">'
+            '<p style="color:var(--sub);margin:0 0 14px">강사용 페이지입니다. 번호를 입력하세요.</p>'
+            '<input id="tpin" type="password" inputmode="numeric" autocomplete="off" style="width:140px;padding:8px 10px;font-size:16px;text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px">'
+            ' <button id="tgo" type="button" class="btn">열기</button><p id="terr" style="color:var(--sub);font-size:13px;margin:10px 0 0;min-height:1em"></p></div>'
+            f'<div id="tbody"></div><script type="text/plain" id="tenc">{tenc(body_html)}</script>' + TLOCK_JS)
+
 def session_page(it, idx, folder_name, teacher=False):
     projs = it["projects"]; p = projs[idx]
     U = lambda n: f'{it["unit"]} {n}' if it.get("unit") else f"{n}차시"
@@ -378,10 +444,10 @@ def session_page(it, idx, folder_name, teacher=False):
     {f'<div class="tags">{tag_html}</div>' if tag_html.strip() else ""}
   </header>
   <main class="doc">
-    {strip_emoji(body)}
+    {tlock(strip_emoji(body)) if teacher else strip_emoji(body)}
     {nav}
     <div class="d-foot">{e(it["title"])} · {U(p["doc"])}</div>
-  </main>""" + (COPY_JS if 'class="pbox"' in body else "") + (f"<style>{TEACHER_CSS}</style>" if teacher else "")
+  </main>""" + (COPY_JS if 'class="pbox"' in body and not teacher else "") + (f"<style>{TEACHER_CSS}</style>" if teacher else "")
     return shell(("[강사용] " if teacher else "") + f'{U(p["doc"])} · {p["title"]}', inner)
 
 import shutil
@@ -415,8 +481,8 @@ for cat in data:
                 keep.add(tb)
         else:
             open(os.path.join(OUT, name), "w", encoding="utf-8").write(page(cat, it))
-if maya is None:  # 번호 없이 실행 → 기존 Maya 페이지 유지
-    keep.update(f for f in os.listdir(OUT) if f.startswith("maya"))
+if not mpw:  # 번호 없이 실행 → 기존 Maya 페이지·강사용(암호화) 폴더 유지
+    keep.update(f for f in os.listdir(OUT) if f.startswith("maya") or re.fullmatch(r"[\w-]+-[a-z0-9]{8}", f))
 for f in os.listdir(OUT):
     fp = os.path.join(OUT, f)
     if f.endswith(".html") and f not in keep: os.remove(fp)

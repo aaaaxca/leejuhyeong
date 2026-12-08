@@ -1,1 +1,3 @@
 maya.local.json
+# 강사용 원본(평문) — 암호문 tNN.enc만 올린다
+content/*/t[0-9]*.html
