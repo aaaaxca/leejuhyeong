@@ -407,7 +407,8 @@ async function open_(p){var x=E.split('.').map(u);
 pin.addEventListener('input',function(){pin.value=pin.value.replace(/\\D/g,'').slice(0,4);
  if(pin.value.length===4){err.textContent='확인 중…';var v=pin.value;open_(v).catch(function(){err.textContent='번호가 맞지 않습니다';pin.value='';pin.focus()})}});
 var s=null;try{s=sessionStorage.getItem('t-pin')}catch(e){}
-if(s)open_(s).catch(function(){pin.focus()});else pin.focus();
+if(s){box.style.display='none';out.innerHTML='<p style="text-align:center;color:var(--sub);font-size:13px;margin:60px 0">여는 중…</p>';
+ open_(s).catch(function(){out.innerHTML='';box.style.display='';pin.focus()})}else pin.focus();
 })();
 </script>"""
 def tlock(body_html):
