@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>11차시 · Kling 심화 — 카메라 무빙·멀티샷·스토리보드 · 이주형 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0e0e0f; --panel:#161617; --ink:#ecebe7; --sub:#9b9a96; --faint:#68676a; --line:#262628;
+    --accent:#e6e3dc; --accent-ink:#0e0e0f;
+    --c-plan:#7d7d80; --c-wip:#c29a5c; --c-live:#7fa487; --c-done:#8e9db5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+  header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:14px;letter-spacing:.01em}
+  .crumb a{color:var(--sub);text-decoration:none} .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:8px 0 0;font-size:14px}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+
+  /* 1단계: 세로 카테고리 */
+  .cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .ic{display:inline-grid;place-items:center;color:var(--sub)}
+  .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .cat .ic{width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:.2s}
+  .cat:hover .ic{color:var(--ink);border-color:var(--sub)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .card .ic{width:22px;height:22px}
+  .lead-ic{width:28px;height:28px;margin-bottom:14px;color:var(--sub)}
+  .cat{display:grid;grid-template-columns:64px 1fr auto 24px;align-items:center;gap:20px;text-decoration:none;color:inherit;
+    padding:32px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+  .cat:hover{background:var(--panel)}
+  .cat .num{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .cat h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .cat p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .cat .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+  .cat .arr{color:var(--faint);transition:transform .2s}
+  .cat:hover .arr{transform:translateX(4px);color:var(--ink)}
+
+  /* 2·3단계 카드 */
+  .grp{margin-bottom:44px}
+  .grp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grp-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .grp-head span{font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;
+    display:flex;flex-direction:column;gap:8px;min-height:168px;color:inherit;text-decoration:none;transition:border-color .2s}
+  a.card:hover{border-color:var(--sub)}
+  .no{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--sub)}
+  .card .more{font-size:12px;color:var(--faint)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+  .tag{color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st.plan{color:var(--c-plan)} .st.wip{color:var(--c-wip)} .st.live{color:var(--c-live)} .st.done{color:var(--c-done)}
+  .row{display:flex;gap:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--sub)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+  .btn.copy{flex:0 0 auto}
+  .empty{color:var(--sub);font-size:14px;padding:40px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+
+
+  /* 번호 잠금 */
+  .pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;backdrop-filter:blur(2px)}
+  .pin-modal.on{display:flex}
+  .gate{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 24px 12px;width:min(260px,100%);text-align:center;position:relative}
+  .gate h4{margin:0 0 2px;font-size:14px;font-weight:600}
+  .gate .x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gate p{color:var(--sub);font-size:12px;margin:0 0 14px}
+  .pins{display:flex;gap:6px;justify-content:center}
+  .pins input{width:140px;height:34px;text-align:center;font:inherit;font-size:14px;letter-spacing:.12em;padding-left:.12em;border:1px solid var(--line);
+    border-radius:6px;background:var(--panel);color:var(--ink);outline:none}
+  .pins input:focus{border-color:var(--sub)}
+  .gate .err{color:#d08a7c;font-size:11px;height:16px;margin-top:8px}
+  .shake{animation:sh .35s}
+  @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .cat .lock{font-size:12px;color:var(--faint)}
+
+  /* 3단계: 과정 상세 */
+  .d-eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .d-title{font-size:36px}
+  .d-title .sub{color:var(--sub);font-weight:500}
+  .d-lead{max-width:560px;font-size:15px;line-height:1.75;margin-top:14px}
+  .d-sec{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0 0 18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;min-height:112px;
+    display:flex;flex-direction:column;gap:6px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s}
+  .pcard .pno{font-size:11px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pcard h3{margin:0;font-size:15px;font-weight:600}
+  .pcard .ps{margin-top:auto;font-size:12px;color:var(--faint)}
+  .pcard.ready{border-style:dashed;background:transparent}
+  .pcard.ready h3{color:var(--sub);font-weight:500}
+  .pcard.sample{opacity:.55}
+  a.pcard:hover{border-color:var(--sub)}
+  .pcard .row{margin-top:auto}
+  .pcard .btn{font-size:12px;padding:6px 8px}
+  .d-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+  @media (max-width:860px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:460px){ .pgrid{grid-template-columns:1fr} .d-title{font-size:27px} }
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 72px} h1{font-size:24px}
+    .cat{grid-template-columns:40px 1fr 16px;gap:12px;padding:24px 4px} .cat .ic{width:40px;height:40px;padding:10px} .cat .cnt{display:none} .cat h2{font-size:18px}
+  }
+
+  .stu header{margin-bottom:40px}
+  a.pcard{cursor:pointer}
+  a.pcard .ps{color:var(--sub)}
+  .notice{color:var(--sub);font-size:14px;padding:32px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--sub)}
+  .meta-row span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);margin:0 8px 2px 0;vertical-align:middle}
+  .phase{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--sub)}
+  .phase span{border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .doc{font-size:15px;line-height:1.8;word-break:keep-all}
+  .doc p{margin:0 0 1em} .doc ul{margin:0 0 1em;padding-left:1.2em} .doc li{margin-bottom:.4em}
+  .doc b,.doc strong{color:var(--ink);font-weight:600}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1em .4em}
+  .hub-section{margin:56px 0 0}
+  .hub-section-head{margin-bottom:16px}
+  .hub-section-head h2{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0}
+  .hub-section-head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .doc table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .doc th,.doc td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .doc th{background:var(--panel);font-weight:600;color:var(--sub);font-size:13px;white-space:nowrap}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc .ok{color:var(--c-live);font-weight:600}
+  .callout{border:1px solid var(--line);border-left:2px solid var(--sub);background:var(--panel);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout-label{font-weight:600;margin-bottom:6px}
+  .callout--tip{border-left-color:var(--c-done)} .callout--tip .callout-label{color:var(--c-done)}
+  .callout--warning{border-left-color:#d08a7c}
+  .goal{font-size:15px;color:var(--sub);max-width:640px;line-height:1.75;margin:14px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tags .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+  .tags .tag.time{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc h4{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:0 0 10px}
+  .practice-card{border:1px solid var(--line);border-left:3px solid var(--c-wip);border-radius:8px;background:var(--panel);padding:18px 20px;margin:16px 0}
+  .practice-title{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--c-wip)}
+  .practice-card>p{margin:0;font-size:14px;color:var(--sub)}
+  .practice-prep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}
+  .practice-prep .prep-label{font-weight:600;margin-bottom:4px;color:var(--sub)}
+  .practice-prep ul{list-style:none;padding:0;margin:0} .practice-prep li{margin:0 0 .2em}
+  .practice-prep .meta{display:inline;color:var(--faint);border:0;padding:0;margin:0;font-size:inherit}
+  .adjust,.out{border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--sub)}
+  .adjust{border:1px dashed var(--line)}
+  .out{background:var(--panel);border:1px solid var(--line)}
+  .doc .timeline{list-style:none;margin:20px 0 8px;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .doc .timeline li{position:relative;margin:0 0 30px}
+  .timeline li:last-child{margin-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-wip);box-shadow:0 0 0 4px var(--bg,#fff)}
+  .tl-year{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--c-wip);letter-spacing:.02em}
+  .tl-title{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin:6px 0 6px}
+  .timeline p{margin:0;color:var(--sub);font-size:14.5px}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin:20px 0 28px}
+  .concept-list{display:flex;flex-direction:column;gap:8px}
+  .concept-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
+  .concept-card:last-child{border-color:color-mix(in srgb,var(--c-wip) 45%,var(--line))}
+  .cc-name{font-weight:600;color:var(--ink);font-size:15px}
+  .concept-card:last-child .cc-name{color:var(--c-wip)}
+  .cc-name small{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+  .concept-card p{margin:3px 0 4px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .cc-ex{font-size:12.5px;color:var(--faint)}
+  @media (max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-grid figure{max-width:360px;margin:0 auto}}
+  .doc ol.steps{margin:12px 0 0;padding-left:1.3em;font-size:14px;color:var(--sub)}
+  .doc ol.steps li{margin-bottom:.55em}
+  .doc ol.steps b{color:var(--ink)}
+  .sec-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:22px 0 8px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sec-nav a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--panel);white-space:nowrap;flex-shrink:0}
+  .sec-nav a:hover{color:var(--ink);border-color:var(--sub)}
+  .sec-nav a span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .doc h2.sec-head{display:flex;align-items:center;gap:12px;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:500;color:var(--ink);margin:64px 0 16px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  .doc .sec-nav + h2.sec-head{border-top:0;padding-top:0;margin-top:44px}
+  .sec-num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);background:color-mix(in srgb,var(--c-wip) 10%,transparent)}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:6px;padding:3px 10px;vertical-align:middle}
+  .dl-btn::before{content:"↓"}
+  .dl-btn:hover{background:color-mix(in srgb,var(--c-wip) 14%,transparent)}
+  .files-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:8px;padding:9px 16px;background:color-mix(in srgb,var(--c-wip) 8%,transparent)}
+  .files-btn:hover{background:color-mix(in srgb,var(--c-wip) 16%,transparent)}
+  .prep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 16px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:14px}
+  .pb-label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-right:2px}
+  .pb-label::before{content:"";width:15px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pb-label::after{content:":";margin-left:-3px}
+  .pb-item{display:inline-flex;align-items:baseline;gap:6px}
+  .pb-num{color:var(--ink);font-weight:600}
+  .pb-item b{color:var(--ink);font-weight:600}
+  .pb-item small{color:var(--faint);font-size:12px}
+  .pb-sep{color:var(--faint)}
+  .doc .hl,.doc b.hl,.doc code.hl{color:var(--c-wip)}
+  .doc code.hl{border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc ol.num-steps{list-style:none;counter-reset:ns;margin:8px 0 12px;padding:0}
+  .doc ol.num-steps>li{counter-increment:ns;position:relative;padding:6px 0 6px 52px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .doc ol.num-steps>li::before{content:counter(ns,decimal-leading-zero);position:absolute;left:0;top:6px;width:30px;padding-right:10px;border-right:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.95;color:var(--faint);text-align:left}
+  .doc ol.num-steps b{color:var(--ink)}
+  .doc ol.sub-steps{list-style:none;counter-reset:ss;margin:8px 0 6px;padding:0}
+  .doc ol.sub-steps li{counter-increment:ss;position:relative;padding:3px 0 3px 26px;font-size:14px}
+  .doc ol.sub-steps li::before{content:counter(ss) ")";position:absolute;left:4px;color:var(--faint);font-size:12.5px}
+  .doc ol.num-steps .meta{display:block;font-size:12.5px;color:var(--faint);margin-top:4px;border:0;padding:0}
+  .step-group{margin:18px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc p.note{font-size:13px;color:var(--faint);margin:2px 0 14px}
+  .duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .duo-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+  .duo-title{font-weight:600;color:var(--c-wip);margin-bottom:6px}
+  .duo-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+  .duo-card p.duo-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:640px){.duo-cards{grid-template-columns:1fr}}
+  .pbox{position:relative;margin:10px 0 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,black)}
+  .pbox-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);padding:8px 14px 0}
+  .pbox pre{margin:0;padding:10px 70px 12px 14px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--ink)}
+  .pbox-copy{position:absolute;top:7px;right:8px;font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
+  .pbox-copy:hover{color:var(--ink);border-color:var(--sub)}
+  .pbox-copy.ok{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .pbox .nc{color:var(--faint);font-size:12.5px;margin-left:6px;user-select:none}
+  .result-box{margin:-4px 0 16px;border-left:2px solid var(--line);padding:4px 0 4px 16px}
+  .result-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+  .result-box p{margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.75}
+  .doc details.toggle{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  .doc details.toggle>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--sub);list-style:none}
+  .doc details.toggle>summary::-webkit-details-marker{display:none}
+  .doc details.toggle>summary::before{content:"+";display:inline-block;width:16px;color:var(--faint)}
+  .doc details.toggle[open]>summary::before{content:"−"}
+  .doc details.toggle .pbox{margin:0 12px 12px}
+  .snav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .snav a{flex:1;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .snav a:hover{border-color:var(--sub)}
+  .snav small{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:2px}
+  .snav .nx{text-align:right}
+  .snav .off{flex:1;border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--faint);font-size:14px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+
+  .tcrumb{display:none} .tcrumb.on{display:flex} .tcrumb.on~.back,.tcrumb.on~.back+br{display:none}
+</style>
+</head>
+<body class="stu">
+<div class="wrap">
+  <header>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../prompt-to7lu.html">AI 프롬프트 엔지니어링</a> <span>/</span> <b>11차시</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <a class="back" href="../prompt-to7lu.html">← AI 프롬프트 엔지니어링 전체</a><br>
+    <span class="d-eyebrow">AI 프롬프트 엔지니어링 · 11차시</span>
+    <h1 class="d-title">Kling 심화</h1>
+    <p class="lead d-lead">카메라 무빙·멀티샷·스토리보드</p>
+    <p class="goal">한 가지 이야기를 정해 카메라를 감독처럼 움직여 보고, 카메라만 바꿔 느낌을 비교합니다. 그다음 영화처럼 컷이 나뉘는 대화 장면을 만들고, 마지막에는 주제를 바꿔 컷을 직접 나눈 짧은 설명 쇼츠 애니메이션을 만듭니다.</p>
+    <div class="tags"><span class="tag">Kling 4.0 (웹)</span><span class="tag">Midjourney</span><span class="tag">ChatGPT</span></div>
+  </header>
+  <main class="doc">
+    <nav class="sec-nav"><a href="#s1"><span>1</span>오늘의 이야기</a><a href="#s2"><span>2</span>카메라 무빙</a><a href="#s3"><span>3</span>멀티샷과 영화 연출</a><a href="#s4"><span>4</span>스토리보드 쇼츠</a><a href="#s5"><span>5</span>정리</a></nav>
+
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>오늘의 이야기 — 장면과 인물 준비</h2>
+    <p>1~3섹션은 <b>한 가지 이야기</b>의 장면들을 찍는다고 생각하고 진행합니다. 오늘의 예시 이야기는 <b>"비 오는 저녁, 카페에서 만난 두 사람"</b>입니다. 다른 이야기를 하고 싶으면 장소와 인물만 바꿔도 됩니다. 영상은 모두 <b>16:9 가로</b>입니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>준비할 이미지</th><th>어디에 쓰나</th><th>비율</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 주인공이 있는 장면</b></td><td>실습 A·B의 First Frame, 실습 C의 @Image1</td><td>16:9 (Keyframes는 이미지 비율을 따름)</td></tr>
+        <tr><td><b>② 상대 인물</b></td><td>실습 C의 @Image2</td><td>상관없음 (Omni Reference는 참고만 함)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">준비 — Midjourney에서 이미지 두 장</div>
+      <ol class="num-steps">
+        <li><b>① 주인공이 있는 장면</b> — 8차시 주인공 이미지를 <b>프롬프트에 첨부</b>하고, 카페 창가에 앉은 장면을 16:9로 만듭니다
+          <div class="pbox"><div class="pbox-label">뜻 — 베이지 트렌치코트를 입은 여성이 비 오는 저녁 아늑한 카페 창가에 앉아 있다, 따뜻한 실내 조명, 영화 같은, 사실적인 사진 · 16:9</div><pre>The woman in a beige trench coat, sitting by the window of a cozy cafe on a rainy evening, warm indoor light, cinematic, photorealistic --ar 16:9</pre></div>
+          <span class="meta">얼굴·머리는 첨부한 사진이 알려 주니 글로 쓰지 않습니다. 글에는 옷(트렌치코트), 장소, 날씨·시간처럼 사진에 없는 것만 씁니다. 4장 중 얼굴이 잘 보이고 창밖에 비가 보이는 한 장을 고릅니다.</span>
+          <details class="toggle"><summary>장면 키트 — 내 장면 프롬프트를 ChatGPT로 받기</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Midjourney에 넣을 장면 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+주인공 사진은 Midjourney에 따로 첨부할 거야.
+
+[인물] <span class="nc">← 예: 여성</span>
+[옷] <span class="nc">← 예: 베이지 트렌치코트</span>
+[장소·동작] <span class="nc">← 예: 아늑한 카페 창가에 앉아 있다</span>
+[날씨·시간] <span class="nc">← 예: 비 오는 저녁</span>
+[빛·느낌] <span class="nc">← 예: 따뜻한 실내 조명, 영화 같은</span>
+
+1. 얼굴·머리는 첨부 사진이 알려 주니 쓰지 마. 인물은 The woman처럼 짧게 시작해줘.
+2. 칸마다 영어 2~4단어로 짧게 써줘. 색이나 모양을 길게 늘여 쓰지 마.
+3. 쉼표로 이어서 한 줄로 쓰고, 끝에 photorealistic --ar 16:9를 붙여줘.
+4. 아래에 칸마다 짧은 한국어 뜻을 한 문장씩 달아줘.</pre></div>
+          </details>
+        </li>
+        <li><b>② 상대 인물 프롬프트</b> — 8차시 <b>주인공 키트</b>로 대화 상대의 프롬프트를 받습니다 (예: 20대 남성, 짧은 갈색 머리, 남색 니트)
+          <details class="toggle"><summary>주인공 키트</summary>
+            <div class="pbox"><div class="pbox-label">주인공 키트 — 회색 글씨는 설명이라 복사되지 않습니다</div><pre>너는 Midjourney 프롬프트 전문가야. 나는 영어를 잘 몰라.
+다른 장면에 계속 등장시킬 '주인공 기준 이미지'를 만들 거야.
+
+[주인공] <span class="nc">← 예: 20대 여성 / 60대 할아버지 / 초등학생 남자아이</span>
+
+1. 머리 모양, 얼굴 특징(안경·주근깨 등), 옷 세 가지만 한 번에 하나씩 질문해줘. 질문마다 선택지 3개를 보여줘.
+2. 다 정해지면 아래 모양 그대로, 한 줄로만 써줘. 배경·조명·분위기·장소는 넣지 마.
+   A portrait of [주인공] with [머리 모양] and [얼굴 특징], wearing [옷], looking at the camera, plain light gray background, photorealistic
+   [ ] 칸은 영어 2~4단어로 짧게 써줘. 색이나 모양을 길게 늘여 쓰지 마.
+3. 아래에 한국어 뜻을 달아줘.
+<span class="nc">← 받은 프롬프트를 Midjourney에 넣을 때 끝에 --raw와 원하는 비율을 직접 붙여 입력하세요. 예: --raw</span></pre></div>
+          </details>
+        </li>
+        <li><b>상대 인물 생성</b> — 02에서 받은 프롬프트 끝에 <code>--raw</code>를 붙여 Midjourney에서 만듭니다
+          <span class="meta">카페 장면으로 만들 필요 없이 회색 배경 인물 사진 그대로 씁니다. 실습 C에서 생김새만 가져가고 장소는 ① 장면을 따릅니다. 비율도 상관없습니다.</span>
+        </li>
+        <li>두 이미지를 저장합니다</li>
+      </ol>
+    </div>
+
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>카메라 무빙 — 카메라가 움직이는 말</h2>
+    <p>같은 장면도 카메라가 어떻게 움직이느냐에 따라 느낌이 달라집니다. 다가가면 감정에 집중하고, 멀어지면 쓸쓸해지고, 돌아가면 웅장해집니다. 9차시의 카메라 키워드가 '어디서 찍었나'였다면, 오늘은 '<b>어떻게 움직이며 찍나</b>'입니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>움직임</th><th>영어</th><th>읽는 법</th><th>느낌</th></tr></thead>
+      <tbody>
+        <tr><td>고정</td><td><code>static camera</code></td><td>스태틱 카메라</td><td>차분함, 인물의 움직임에 집중</td></tr>
+        <tr><td>다가가기</td><td><code>push in</code></td><td>푸시 인</td><td>긴장, 감정에 집중</td></tr>
+        <tr><td>멀어지기</td><td><code>pull back</code></td><td>풀 백</td><td>쓸쓸함, 전체 상황을 보여 줌</td></tr>
+        <tr><td>좌우로 돌리기</td><td><code>pan left / pan right</code></td><td>팬 레프트 / 팬 라이트</td><td>주변을 둘러봄</td></tr>
+        <tr><td>위아래로 돌리기</td><td><code>tilt up / tilt down</code></td><td>틸트 업 / 틸트 다운</td><td>높이를 보여 줌, 올려다봄</td></tr>
+        <tr><td>주위를 돌기</td><td><code>orbit</code></td><td>오빗</td><td>웅장함, 주인공을 강조</td></tr>
+        <tr><td>따라가기</td><td><code>tracking shot</code></td><td>트래킹 샷</td><td>함께 걷는 듯한 생동감</td></tr>
+        <tr><td>위로 솟기</td><td><code>crane up</code></td><td>크레인 업</td><td>마지막 장면, 넓은 풍경</td></tr>
+        <tr><td>손으로 든 듯</td><td><code>handheld</code></td><td>핸드헬드</td><td>다큐멘터리 같은 현장감</td></tr>
+        <tr><td>느리게</td><td><code>slow motion</code></td><td>슬로 모션</td><td>중요한 순간을 길게</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">카메라 말은 <code>the camera slowly pushes in</code>처럼 <b>slowly(천천히)</b>를 함께 쓰면 흔들림이 적고 자연스럽습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 카메라 하나 골라 만들기</div>
+      <p>인물의 움직임은 작게 두고 <b>카메라 움직임</b>이 어떤 느낌을 주는지 봅니다.</p>
+      <ol class="num-steps">
+        <li><b>Keyframes</b>에서 <b>First Frame</b>에 ① 주인공이 있는 장면을 올립니다</li>
+        <li><b>카메라 고르기</b> — 위 표에서 하나를 고릅니다. 처음이라면 <b>push in(다가가기)</b>을 추천합니다</li>
+        <li><b>프롬프트</b> — 아래 문장에서 <b>카메라 부분만</b> 고른 무빙으로 바꿔 넣습니다
+          <div class="pbox"><div class="pbox-label">뜻 — 여성은 창가에 앉아 조용히 창밖의 비를 바라본다. 카메라가 천천히 다가간다. 빗소리, 끊김 없는 한 컷</div><pre>The woman sits by the window and quietly watches the rain outside, the camera slowly pushes in, sound of rain, single continuous shot.</pre></div>
+          <span class="meta">바꾸는 곳: the camera slowly pushes in → 예: the camera slowly pans right / the camera slowly tilts down</span>
+          <details class="toggle"><summary>장면을 바꿨다면 — 영상 프롬프트 받기 (새 대화에서)</summary>
+            <p class="note">준비 ①에서 카페가 아닌 다른 장면(예: 공원 벤치에 앉은 할아버지)을 만들어 First Frame에 올렸다면, 위 예시 문장이 장면과 맞지 않습니다. ChatGPT 새 대화에 그 장면 이미지를 첨부하고 아래 키트를 붙여 넣어 프롬프트를 받습니다.</p>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 영상 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+첨부한 사진은 Kling Keyframes의 첫 프레임(First Frame)으로 쓸 거야.
+
+[장면] <span class="nc">← 예: 비 오는 저녁, 카페 창가에 앉은 여성</span>
+[동작] <span class="nc">← 예: 조용히 창밖의 비를 바라본다</span>
+[카메라] <span class="nc">← 예: push in (위 표에서 하나)</span>
+[길이] <span class="nc">← 예: 5초</span>
+
+1. 인물은 사진을 보고 the woman처럼 짧게 부르고, 생김새는 다시 설명하지 마.
+2. 동작은 작게 하나만, 카메라 움직임도 [카메라] 하나만 slowly와 함께 넣어줘.
+3. 장소에 어울리는 소리를 넣고, 끝에 single continuous shot을 붙여줘.
+4. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+      </ol>
+    </div>
+
+    <p>같은 이미지, 같은 문장에서 <b>카메라 부분만</b> 바꾸면 영상의 느낌이 얼마나 달라지는지 비교합니다. 다른 것은 그대로 두어야 차이가 카메라 때문인지 알 수 있습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 멀어지기(pull back)로 바꾸기</div>
+      <ol class="num-steps">
+        <li>실습 A와 같은 이미지를 <b>First Frame</b>에 그대로 둡니다</li>
+        <li><b>프롬프트</b> — 실습 A 문장에서 카메라 부분만 <b>pull back</b>으로 바꿉니다
+          <div class="pbox"><div class="pbox-label">뜻 — 여성은 창가에 앉아 조용히 창밖의 비를 바라본다. 카메라가 천천히 멀어지며 카페 전체를 보여 준다. 빗소리, 끊김 없는 한 컷</div><pre>The woman sits by the window and quietly watches the rain outside, the camera slowly pulls back to reveal the whole cafe, sound of rain, single continuous shot.</pre></div>
+          <span class="meta">실습 A에서 pull back을 골랐다면, 여기서는 push in으로 바꿉니다.</span>
+        </li>
+        <li>설정 <b>720p · 5s · 1</b>을 확인하고 <b>Generate</b></li>
+        <li><b>비교</b> — 실습 A와 나란히 보고, 어떤 느낌이 다른지 한 줄로 적습니다 (예: push in → 그리움에 집중, pull back → 혼자 있는 쓸쓸함)</li>
+      </ol>
+    </div>
+    <details class="toggle"><summary>더 해 보기 (추가 크레딧) — 다른 카메라 무빙</summary>
+      <ul>
+        <li><code>the camera slowly orbits around her by half a circle</code> — 주인공 주위를 반 바퀴 돌기</li>
+        <li><code>handheld camera, slight shake</code> — 손으로 든 듯 살짝 흔들리는 현장감</li>
+        <li><code>the camera slowly tilts down from the rainy window to her face</code> — 비 오는 창에서 얼굴로 내려오기</li>
+      </ul>
+    </details>
+
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>멀티샷과 영화 연출 — 다음 장면</h2>
+    <p>실습 A·B는 끊김 없는 한 컷 안에서 카메라를 하나만 움직였습니다. 영화나 드라마는 한 장면을 여러 컷(샷)으로 나눠 찍고, 컷마다 카메라가 바뀝니다. Kling 4.0은 <b>기본으로 컷을 나눠</b> 만듭니다. 10차시와 실습 A·B에 <code>single continuous shot</code>을 붙인 것은 이 기능을 끄기 위해서였습니다.</p>
+    <div class="callout callout--tip"><div class="callout-label">촬영 현장처럼 짧게 나눠 찍기</div><p>실제 촬영 현장도 원테이크로 가는 경우가 있지만, 대부분은 장면을 짧은 컷으로 나눠 찍고 편집으로 잇습니다. 길게 찍을수록 배우도 카메라도 실수할 일이 많아지기 때문입니다. AI 영상도 같습니다. 짧은 영상은 잘 나오지만, 길어질수록 얼굴이 조금씩 바뀌거나 대사와 입 모양(립싱크)이 어긋나는 일이 생깁니다. 그래서 긴 이야기일수록 한 번에 길게 만들기보다 <b>컷을 나누는 것</b>이 안전합니다.</p></div>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">3-1 멀티샷 방법</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>방법</th><th>어떻게</th><th>이럴 때</th></tr></thead>
+      <tbody>
+        <tr><td><b>한 컷</b></td><td><code>single continuous shot</code></td><td>끊김 없이 한 장면을 보여 줄 때 (실습 A·B)</td></tr>
+        <tr><td><b>한 컷 + 시간 나누기</b></td><td>한 컷 안에서 <code>0–3s:</code> <code>3–6s:</code>처럼 순서를 정함 (10차시 더 해 보기)</td><td>카메라는 그대로 두고 행동 순서만 정할 때</td></tr>
+        <tr><td><b>자동 멀티샷</b></td><td>장면과 연출 방법만 쓰면 Kling이 알아서 컷을 나누고 앵글을 정함</td><td>대화 장면처럼 흔한 연출 (실습 C)</td></tr>
+        <tr><td><b>직접 멀티샷</b></td><td>Shot 1, Shot 2 …로 컷마다 내용·길이·화면 크기를 내가 정함</td><td>정한 순서대로 정확히 보여 줄 때 (실습 D)</td></tr>
+      </tbody>
+    </table></div>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">3-2 영화 연출 방법</h4>
+    <p>Kling은 영화에서 쓰는 연출 이름을 알아듣습니다. 자동 멀티샷에 연출 이름을 함께 쓰면 그 방식대로 컷을 나눠 줍니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>연출</th><th>영어</th><th>뜻</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td><b>숏-리버스-숏</b></td><td><code>shot-reverse-shot</code></td><td>두 사람이 대화할 때, 말하는 사람의 얼굴을 번갈아 보여 줌</td><td>A가 말할 때 A 얼굴, B가 대답할 때 B 얼굴</td></tr>
+        <tr><td><b>교차 편집</b></td><td><code>cross-cutting</code></td><td>서로 다른 장소의 장면을 번갈아 보여 줌</td><td>전화하는 두 사람, 각자의 방</td></tr>
+        <tr><td><b>보이스오버</b></td><td><code>voiceover</code></td><td>화면에는 말하는 모습이 없고 목소리만 들림</td><td>주인공의 속마음, 설명 영상의 내레이션 (실습 D)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 두 사람의 대화 (자동 멀티샷 + 숏-리버스-숏)</div>
+      <p>실습 A·B의 다음 장면입니다. 상대가 카페에 들어와 주인공과 짧게 대화합니다.</p>
+      <ol class="num-steps">
+        <li><b>Omni Reference</b>로 두고, <b>+</b>로 ① 주인공이 있는 장면을 먼저(@Image1), ② 상대 인물을 두 번째(@Image2)로 올립니다</li>
+        <li><b>프롬프트</b> — 대사는 한국어로, 한 사람에 한 문장씩만
+          <div class="pbox"><div class="pbox-label">뜻 — @Image1: 여성의 생김새와 카페 유지. @Image2: 남성의 생김새 유지. 남성이 우산의 빗물을 털며 카페에 들어와 여성의 맞은편에 앉는다. <span class="hl">숏-리버스-숏.</span> 여성이 웃으며 말한다 "비 정말 많이 오죠?" 남성의 클로즈업, 대답한다 "덕분에 여기서 만났네요." 빗소리와 잔잔한 카페 소리, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the woman's appearance and the cafe. @Image2: keep the man's appearance. The man comes into the cafe shaking rain off his umbrella and sits across from the woman. <span class="hl">Shot-reverse-shot.</span> The woman smiles and says, "It's really pouring, isn't it?" Close-up of the man, he replies, "Well, the rain brought us here." Sound of rain and soft cafe noise, no subtitles, no background music.</pre></div>
+          <span class="meta">색 글씨는 3-2의 영화 연출(숏-리버스-숏)입니다. 끝에 single continuous shot을 붙이지 않았으니 Kling이 알아서 컷을 나눕니다 (3-1 자동 멀티샷).</span>
+          <details class="toggle"><summary>키트 11 · 대화 장면</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling에 넣을 대화 장면 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+첨부한 사진 두 장 중 첫 번째는 @Image1(주인공이 있는 장면), 두 번째는 @Image2(상대 인물)로 Kling에 넣을 거야.
+
+[상황] <span class="nc">← 예: 남성이 비를 털며 카페에 들어와 여성 맞은편에 앉는다</span>
+[연출] <span class="nc">← 예: 숏-리버스-숏</span>
+[대사 1] <span class="nc">← 예: 여성: "비 많이 왔죠?"</span>
+[대사 2] <span class="nc">← 예: 남성: "덕분에 여기서 만났네요."</span>
+[길이] <span class="nc">← 예: 8초</span>
+
+1. 맨 앞에 @Image1: keep the [주인공]'s appearance and the [장소]. @Image2: keep the [상대]'s appearance.를 붙여줘.
+2. 인물은 사진을 보고 the woman, the man처럼 짧게 불러주고, 생김새는 길게 설명하지 마.
+3. 상황 → 연출(shot-reverse-shot 같은 영어 이름) → 대사 순서로 써줘. single continuous shot은 붙이지 마.
+4. 대사는 한국어 그대로 큰따옴표 안에 넣고, 누가 말하는지 앞에 써줘.
+5. 끝에 장소에 어울리는 소리와 no subtitles, no background music을 붙여줘.
+6. 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+        </li>
+        <li>설정 <b>720p · 8s · 16:9 · 1</b>로 바꾸고 크레딧을 확인한 뒤 <b>Generate</b></li>
+        <li>말하는 사람에 맞춰 컷이 바뀌는지, 두 사람의 얼굴이 올린 이미지와 같은지 확인합니다</li>
+        <li><b>같은 구도로 시작했다면</b> — 영상이 실습 A·B와 똑같은 화면에서 시작해 다음 장면처럼 보이지 않을 수 있습니다. 프롬프트의 <code>and the cafe</code> 때문입니다. Kling이 "카페를 유지하라"는 말을 @Image1의 <b>구도까지 그대로</b> 쓰라는 뜻으로 받아들입니다
+          <span class="meta">해결 — <code>the cafe</code>를 <code>the same cafe</code>(같은 장소)로 바꾸고, 첫 컷을 다른 앵글로 정해 줍니다. 다시 만들면 크레딧을 한 번 더 씁니다.</span>
+          <div class="pbox"><div class="pbox-label">뜻 — @Image1: 여성의 생김새와 같은 카페 유지. @Image2: 남성의 생김새 유지. 첫 컷은 새로운 앵글로, 카페 문이 열리고 남성이 우산의 빗물을 털며 들어와 여성의 맞은편에 앉는다. 숏-리버스-숏. 여성이 웃으며 말한다 "비 정말 많이 오죠?" 남성의 클로즈업, 대답한다 "덕분에 여기서 만났네요." 빗소리와 잔잔한 카페 소리, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the woman's appearance and <span class="hl">the same cafe</span>. @Image2: keep the man's appearance. <span class="hl">Opening shot from a new angle:</span> the cafe door opens and the man comes in, shaking rain off his umbrella, then sits across from the woman. Shot-reverse-shot. The woman smiles and says, "It's really pouring, isn't it?" Close-up of the man, he replies, "Well, the rain brought us here." Sound of rain and soft cafe noise, no subtitles, no background music.</pre></div>
+          <details class="toggle"><summary>키트 11에 더할 조건 — 이상하게 나왔을 때</summary>
+            <p class="note">02의 키트 11 맨 아래 규칙 뒤에 아래 조건을 붙여 넣고 다시 보내면, 고친 프롬프트를 받을 수 있습니다.</p>
+            <div class="pbox"><div class="pbox-label">키트 11 아래에 붙여 넣기</div><pre>7. and the [장소]는 and the same [장소]로 써서, 구도가 아니라 같은 장소라는 뜻이 되게 해줘. 첫 컷은 @Image1과 다른 앵글로 시작하게 해줘.
+8. 연출은 대화하는 부분에만 쓰이게, 인물이 자리를 잡은 다음부터 적용된다고 써줘.
+9. [길이] 안에 다 들어가지 않을 것 같으면 동작을 줄이고, 줄였다고 알려줘. 들어오거나 걸어오는 장면이 있으면 10초로 해줘.</pre></div>
+            <div class="table-scroll"><table>
+              <thead><tr><th>조건</th><th>해결하는 문제</th></tr></thead>
+              <tbody>
+                <tr><td>7</td><td>실습 A·B와 같은 화면에서 시작함</td></tr>
+                <tr><td>8</td><td>들어오는 장면까지 번갈아 찍거나, 대화에서 번갈아 보여 주지 않음</td></tr>
+                <tr><td>9</td><td>시간이 모자라 대사가 급하거나 잘림</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+        </li>
+      </ol>
+      <p class="note">대화가 길면 8초 안에 다 말하지 못하고 잘립니다. 한 사람에 한 문장, 두 사람 합쳐 25글자 안팎이 적당합니다. 이번에는 컷을 나눠야 하니 <code>single continuous shot</code>을 붙이지 않습니다.</p>
+    </div>
+    <details class="toggle"><summary>더 해 보기 (추가 크레딧) — 교차 편집</summary>
+      <p>같은 두 인물을 <b>서로 다른 장소</b>에 두고 번갈아 보여 줍니다. 장소가 카페가 아니므로 @Image1에서는 생김새만 가져갑니다 (<code>and the cafe</code>를 빼기).</p>
+      <div class="pbox"><div class="pbox-label">뜻 — @Image1: 여성의 생김새 유지. @Image2: 남성의 생김새 유지. 밤, 아늑한 방에 있는 여성과 비 오는 버스 정류장에 있는 남성을 번갈아 보여 준다. 두 사람이 통화한다. 여성 "집에 잘 들어갔어요?" 남성 "거의요. 버스가 지금 와요." 빗소리, 자막 없음, 배경음악 없음</div><pre>@Image1: keep the woman's appearance. @Image2: keep the man's appearance. <span class="hl">Cross-cutting</span> between the woman in her cozy room at night and the man at a rainy bus stop, they talk on the phone. The woman says, "Did you get home okay?" The man replies, "Almost. The bus is just coming." Sound of rain, no subtitles, no background music.</pre></div>
+      <span class="meta">설정은 실습 C와 같이 720p · 8s · 16:9 · 1</span>
+    </details>
+
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>스토리보드 — 설명 쇼츠 애니메이션</h2>
+    <p>이번에는 주제를 바꿔, SNS에 올릴 <b>짧은 설명 쇼츠</b>를 만듭니다. "○○하는 법"처럼 단계가 있는 내용을 고르면, 단계 하나가 컷 하나가 되어 스토리보드가 저절로 짜집니다. 컷은 Kling에 맡기지 않고 <b>직접 멀티샷</b>으로 내가 정합니다.</p>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">4-1 샷 크기</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>샷 크기</th><th>영어</th><th>보이는 범위</th></tr></thead>
+      <tbody>
+        <tr><td>와이드 샷</td><td><code>wide shot</code></td><td>장소 전체, 인물은 작게</td></tr>
+        <tr><td>미디엄 샷</td><td><code>medium shot</code></td><td>허리 위</td></tr>
+        <tr><td>클로즈업</td><td><code>close-up</code></td><td>얼굴</td></tr>
+        <tr><td>매크로 · 디테일</td><td><code>macro shot</code></td><td>손, 물건처럼 아주 가까이</td></tr>
+      </tbody>
+    </table></div>
+    <h4 style="font-family:&quot;Noto Serif KR&quot;,serif;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink);margin:40px 0 12px">4-2 스토리보드 쓰는 법</h4>
+    <p>스토리보드는 영상을 컷 단위로 미리 적어 둔 계획표입니다. 컷마다 <b>몇 초 · 어떤 크기로 · 무엇을 · 카메라는 어떻게</b>를 정해 <code>Shot 1 (3s): …</code> 모양으로 씁니다. 설명 영상은 화면 밖 목소리, 즉 <b>보이스오버</b>로 설명을 넣습니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 D — 10초 설명 쇼츠 만들기</div>
+      <ol class="num-steps">
+        <li><b>주제 정하기</b> — 세 단계로 설명할 수 있는 것을 고릅니다 (예: 핸드드립 커피 내리는 법, 라면 맛있게 끓이는 법, 분리수거 순서)</li>
+        <li><b>캐릭터 만들기</b> — Midjourney에서 설명을 맡을 애니메이션 캐릭터를 만듭니다. 9차시 그림체 키워드를 씁니다
+          <div class="pbox"><div class="pbox-label">뜻 — 초록 앞치마를 두른 귀여운 곰 바리스타, 전신, 흰 배경, 3D 애니메이션 스타일</div><pre>A cute bear barista wearing a green apron, full body, plain white background, 3D cartoon style</pre></div>
+          <span class="meta">Omni Reference로 쓰니 비율은 상관없습니다. 영상 비율은 Kling 설정에서 9:16으로 정합니다.</span>
+          <details class="toggle"><summary>캐릭터 키트 — 내 캐릭터 프롬프트를 ChatGPT로 받기</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Midjourney에 넣을 캐릭터 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+
+[캐릭터] <span class="nc">← 예: 초록 앞치마를 두른 귀여운 곰 바리스타</span>
+[보이는 범위] <span class="nc">← 예: 전신</span>
+[배경] <span class="nc">← 예: 흰 배경</span>
+[그림체] <span class="nc">← 예: 3D 애니메이션 스타일</span>
+
+1. 칸마다 영어 2~4단어로 짧게 써줘. 색이나 모양을 길게 늘여 쓰지 마.
+2. 쉼표로 이어서 한 줄로 써줘.
+3. 아래에 칸마다 짧은 한국어 뜻을 한 문장씩 달아줘.</pre></div>
+            <p class="note">받은 [그림체] 영어 단어는 다음 단계 키트 12의 [그림체] 칸에 그대로 씁니다.</p>
+          </details>
+        </li>
+        <li><b>스토리보드 프롬프트 받기</b> — ChatGPT에 캐릭터 사진을 첨부하고 키트 12를 붙여 넣습니다
+          <details class="toggle"><summary>키트 12 · 설명 쇼츠 스토리보드</summary>
+            <div class="pbox"><div class="pbox-label">회색 글씨는 설명이라 복사되지 않습니다</div><pre>Kling 4.0에 넣을 설명 쇼츠 스토리보드(컷 나누기) 프롬프트를 영어로 써줘. 나는 영어를 잘 몰라.
+첨부한 사진은 @Image1로 넣을 캐릭터야.
+
+[설명할 것] <span class="nc">← 예: 핸드드립 커피 내리는 법</span>
+[그림체] <span class="nc">← Midjourney에서 쓴 그림체 키워드 그대로. 예: 3D cartoon style</span>
+[장소] <span class="nc">← 예: 아침 햇살이 드는 아늑한 부엌</span>
+[단계] <span class="nc">← 예: 1 원두 갈기  2 물 천천히 붓기  3 완성된 커피 들고 웃기</span>
+[전체 길이] <span class="nc">← 예: 10초</span>
+[배경음악] <span class="nc">← 예: 밝고 경쾌하게 / 잔잔하게 / 없음</span>
+
+1. 맨 앞에 @Image1: keep the [캐릭터]'s appearance and [그림체].를 붙여줘.
+2. 단계 하나를 컷 하나로, Shot 1 (3s): 처럼 번호와 초를 쓰고, 초를 모두 더하면 전체 길이가 되게 해줘.
+3. 컷마다 샷 크기(wide shot, medium shot, close-up, macro shot) 하나와 카메라 움직임 하나를 넣어줘.
+4. 컷마다 Voiceover (Korean): "…" 로 짧은 한국어 설명을 한 문장씩 넣어줘. 한 문장은 10글자 안팎으로.
+5. 맨 끝에 장소에 어울리는 소리와 [배경음악]을 영어로 쓰고, no subtitles를 붙여줘. [배경음악]이 없음이면 no background music으로 써줘.
+6. 컷마다 아래에 한국어 뜻을 달아줘.</pre></div>
+          </details>
+          <details class="toggle"><summary>예시 결과 — 핸드드립 커피 3컷 (10초)</summary>
+            <div class="pbox"><div class="pbox-label">뜻 — @Image1: 곰의 생김새와 3D 만화 스타일 유지. 1컷(3초) 클로즈업, 곰이 핸드 그라인더로 원두를 간다, 카메라 고정, 내레이션 "먼저 원두를 갈아요." 2컷(4초) 매크로 샷, 드리퍼 위로 뜨거운 물이 천천히 부어지고 김이 오른다, 슬로 모션, 내레이션 "물은 천천히 둥글게 부어요." 3컷(3초) 미디엄 샷, 곰이 커피잔을 들고 카메라를 보며 웃는다, 카메라가 천천히 다가감, 내레이션 "향긋한 커피 완성!" 아침 햇살이 드는 아늑한 부엌, 밝고 잔잔한 배경음악, 자막 없음</div><pre>@Image1: keep the bear's appearance and 3D cartoon style.
+Shot 1 (3s): close-up, the bear grinds coffee beans with a hand grinder, static camera. Voiceover (Korean): "먼저 원두를 갈아요."
+Shot 2 (4s): macro shot, hot water is slowly poured over the coffee in a dripper, steam rises, slow motion. Voiceover (Korean): "물은 천천히 둥글게 부어요."
+Shot 3 (3s): medium shot, the bear holds up a cup of coffee and smiles at the camera, the camera slowly pushes in. Voiceover (Korean): "향긋한 커피 완성!"
+A cozy kitchen in the morning sunlight, soft cheerful background music, no subtitles.</pre></div>
+          </details>
+        </li>
+        <li><b>Omni Reference</b>에 캐릭터를 올리고(@Image1) 받은 프롬프트를 넣습니다</li>
+        <li>설정 <b>720p · 10s · 9:16 · 1</b>로 바꾸고 크레딧을 확인한 뒤 <b>Generate</b></li>
+        <li><b>보기</b> — 컷이 내가 정한 순서와 길이대로 나왔는지, 모든 컷에서 같은 캐릭터인지, 내레이션이 컷에 맞게 나오는지 확인합니다</li>
+      </ol>
+      <p class="note">단계가 많으면 한 컷이 너무 짧아져 어색합니다. 10초에는 3컷, 한 컷에 3~4초가 적당합니다.</p>
+    </div>
+    <details class="toggle"><summary>더 해 보기 (추가 크레딧) — 더 길게</summary>
+      <ul>
+        <li><b>15초 · 5컷:</b> 단계를 다섯 개로 늘려 더 자세한 설명 쇼츠 만들기</li>
+        <li><b>다른 그림체:</b> 같은 주제를 <code>claymation style</code>(점토 인형)이나 <code>2D flat illustration</code>(평면 일러스트) 캐릭터로 다시 만들어 비교하기</li>
+      </ul>
+    </details>
+
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>정리</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>확인할 것</th><th>스스로 묻기</th></tr></thead>
+      <tbody>
+        <tr><td><b>카메라 무빙</b></td><td>카메라 움직임 하나를 slowly와 함께 썼나?</td></tr>
+        <tr><td><b>비교</b></td><td>카메라만 바꾸고 나머지 문장은 그대로 두었나?</td></tr>
+        <tr><td><b>자동 멀티샷</b></td><td>@Image1, @Image2 역할과 연출 이름을 쓰고, 대사는 짧게 썼나?</td></tr>
+        <tr><td><b>스토리보드</b></td><td>컷마다 초 · 샷 크기 · 카메라 · 보이스오버를 넣고, 초의 합이 전체 길이와 맞나?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">다음 차시 예고</div><p>12차시는 최종 프로젝트입니다. ChatGPT로 기획하고, Midjourney로 주인공과 장면을 만들고, 오늘 배운 스토리보드로 <b>내 이야기 한 편</b>을 완성합니다. 어떤 영상을 만들고 싶은지 미리 생각해 오세요.</p></div>
+
+    <nav class="snav"><a href="10.html"><small>← 10차시</small>Kling 시작 — 이미지로 영상 만들기</a><span class="nx off"><small>12차시 · 준비 중</small>최종 프로젝트 — 기획 → 이미지 → 영상</span></nav>
+    <div class="d-foot">AI 프롬프트 엔지니어링 · 11차시</div>
+  </main><script>
+document.querySelectorAll('.pbox:not(.pbox--ex)').forEach(function(b){
+  var btn=document.createElement('button');btn.className='pbox-copy';btn.type='button';btn.textContent='복사';
+  btn.onclick=function(){var c=b.querySelector('pre').cloneNode(true);c.querySelectorAll('.nc').forEach(function(n){n.remove()});var txt=c.textContent.replace(/[ \t]+$/gm,'');
+    var done=function(){btn.textContent='복사됨';btn.classList.add('ok');setTimeout(function(){btn.textContent='복사';btn.classList.remove('ok')},1500)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done)}else{var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}};
+  b.appendChild(btn);
+});
+</script>
+</div>
+</body>
+</html>
