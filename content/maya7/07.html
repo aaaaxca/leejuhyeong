@@ -1,0 +1,86 @@
+<div class="day-head"><span class="day-num">Project 07</span><h3>AI Modeling — 이미지로 3D 모델 · 텍스처 · 리깅</h3></div>
+    <p class="goal">캐릭터 이미지 한 장으로 AI가 3D 모델과 텍스처를 만들고, 뼈대(리깅)를 넣어 움직이게 한 뒤 Maya에서 확인합니다.</p>
+    <div class="tags"><span class="tag src">Tripo · Mixamo · Hunyuan 3D · Maya</span></div>
+
+    <h4>이론</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>단계</th><th>하는 일</th><th>도구</th></tr></thead>
+      <tbody>
+        <tr><td>① 모델</td><td>이미지 한 장 → 3D 형태(메쉬)</td><td>Tripo</td></tr>
+        <tr><td>② 텍스처</td><td>형태는 그대로, 표면 색을 AI가 칠함</td><td>Tripo</td></tr>
+        <tr><td>③ 리깅</td><td>뼈대와 움직임 넣기</td><td>Tripo · Mixamo</td></tr>
+        <tr><td>④ 비교 · 정리</td><td>다른 AI와 비교, Maya에서 면 정리</td><td>Hunyuan 3D · Maya</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout--tip"><div class="callout-label">크레딧을 아끼세요</div><p>Tripo 무료 크레딧은 한 달 200입니다. 모델 생성 · 텍스처 · 리깅까지 하면 2~3번이 한계이므로, 이미지를 잘 골라 한 번에 성공하는 것이 중요합니다. 무료로 만든 모델은 공개되고 10개까지만 보관됩니다.</p></div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 A — AI 3D 사이트 알아보기</div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>사이트</th><th>무료</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>Meshy</td><td>100크레딧/월</td><td>생성은 무료, 다운로드는 유료</td></tr>
+          <tr><td>Hunyuan 3D</td><td>이메일 인증</td><td>텐센트 모델, 면 수 · 형식 지정 다운로드</td></tr>
+          <tr><td>Tripo</td><td>200크레딧/월</td><td>생성 · 텍스처 · 리깅 · 다운로드까지 한 곳에서 (이번 실습 메인)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 B — Tripo로 3D 모델 만들기</div>
+      <p class="practice-prep">준비 : 캐릭터 이미지 1장 — Pinterest에서 <b>3d character</b> · <b>3d stylized character</b> · <b>art toy</b> 검색 (Project 06 캐릭터 시트, ComfyUI · ChatGPT로 만든 이미지도 가능)</p>
+      <p>고르는 기준 : <b>전신 · 정면 · 한 명 · 단색 배경 · 팔다리가 몸과 떨어진 자세</b>. 큰 망토 · 날개 · 장신구 · 풍성한 머리카락처럼 복잡한 캐릭터는 무료 모델에서 뭉개지니 단순한 캐릭터를 고르세요. (유료 모델을 쓰면 복잡한 캐릭터도 어느 정도 나옵니다.)</p>
+      <ol class="num-steps">
+        <li>studio.tripo3d.ai 가입 (200크레딧)</li>
+        <li>모델 → HD 모델 → <b>프로급 3D 이미지 생성</b> → 이미지 업로드</li>
+        <li>설정은 무료로 가능한 것만, T-Pose 옵션이 있으면 켜기 → 생성</li>
+        <li>Viewport에서 확인 : 좌클릭 드래그 회전 · Shift(또는 우클릭) 드래그 이동 · 휠 확대/축소</li>
+        <li>오른쪽 에셋 목록에서 만든 모델 다시 보기</li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 텍스처 입히기</div>
+      <ol class="num-steps">
+        <li>왼쪽 <b>텍스처</b> → 기준 이미지(모델 만들 때 쓴 이미지) 확인 → 텍스처 스타일 없음 · <b>조명 제거 켜기</b> · 해상도 <b>2K</b> → 텍스처 생성 (10크레딧)</li>
+        <li>왼쪽 <b>PBR</b> → ①의 텍스처로 PBR 생성 → 거칠기 · 금속성 맵이 추가되어 Maya에서 재질처럼 보임</li>
+        <li>내보내기 : 형식 <b>FBX</b>(Maya · Mixamo용) → 텍스처 해상도 2K → 크기 단위 <b>cm</b> → 내보내기</li>
+      </ol>
+      <p><b>조명 제거</b>를 켜야 원본 사진의 그림자가 텍스처에 그려지지 않아 Maya에서 조명을 바꿔도 자연스럽습니다. 해상도는 2K로 충분하고, 4K는 클로즈업용(파일이 무거움), 8K는 무료 체험 1회뿐입니다.</p>
+      <p>내보내기 횟수는 정해져 있습니다(화면의 "○회 남음"). 형식을 잘 골라 한 번에 받으세요. OBJ는 형태 수정(ZBrush)용, GLB는 웹 · 뷰어용, STL · 3MF는 3D 프린팅용입니다.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 D — Tripo 리깅</div>
+      <ol class="num-steps">
+        <li>모델 선택 → 리깅 → 스켈레톤 프리셋 <b>Mixamo</b></li>
+        <li>프리셋 애니메이션 적용해 보기</li>
+        <li>"폴리곤 한도 초과"가 뜨면 면이 많은 모델 → FBX로 받아 실습 E(Mixamo)로 진행</li>
+        <li>다운로드 형식 : FBX</li>
+      </ol>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 E — Mixamo로 리깅 · 애니메이션</div>
+      <ol class="num-steps">
+        <li>mixamo.com 접속 → Adobe ID로 로그인 (무료)</li>
+        <li>Upload Character → Tripo에서 받은 FBX 올리기</li>
+        <li>마커 찍기 : 턱 · 손목 · 팔꿈치 · 무릎 · 사타구니 → 자동 리깅</li>
+        <li>애니메이션 고르기 (idle · walk · run) → Download (FBX)</li>
+        <li>Maya : File → Import → 재생해서 확인</li>
+      </ol>
+      <p>두 발로 서는 사람형만 됩니다. 큰 망토 · 날개 · 꼬리가 있거나 팔다리가 붙어 있으면 실패하기 쉽습니다.</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-title">실습 F — Hunyuan 3D 비교 · Maya 정리</div>
+      <ol class="num-steps">
+        <li>3d.hunyuan.tencent.com 이메일 인증 → Single Image</li>
+        <li>모델 3D V3.1 · 면 수 1.5m · Geometry + Texture → 생성 → 형식 지정해 다운로드</li>
+        <li>Tripo 결과와 나란히 놓고 형태 · 텍스처 비교</li>
+        <li>Maya : Import → Make Live → Modeling Toolkit → Quad Draw로 면 다시 정리</li>
+      </ol>
+    </div>
+
+    <div class="adjust"><b>조절 구간</b> — 크레딧이 모자라면 리깅은 Mixamo(무료)로만 진행 / 대기열이 길면 실습 A 비교와 실습 F Hunyuan을 먼저 진행</div>
+    <div class="out"><b>오늘 결과물</b> — 텍스처가 입혀진 3D 캐릭터 모델, 애니메이션이 들어간 FBX, Maya에서 재생되는 캐릭터</div>

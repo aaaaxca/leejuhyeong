@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[강사용] Project 07 · AI Modeling — 이미지로 3D 모델 · 텍스처 · 리깅 · 이주형 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0e0e0f; --panel:#161617; --ink:#ecebe7; --sub:#9b9a96; --faint:#68676a; --line:#262628;
+    --accent:#e6e3dc; --accent-ink:#0e0e0f;
+    --c-plan:#7d7d80; --c-wip:#c29a5c; --c-live:#7fa487; --c-done:#8e9db5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+  header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:14px;letter-spacing:.01em}
+  .crumb a{color:var(--sub);text-decoration:none} .crumb a:hover{color:var(--ink)}
+  .crumb b{color:var(--ink);font-weight:500}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:8px 0 0;font-size:14px}
+  .head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:480px}
+
+  /* 1단계: 세로 카테고리 */
+  .cats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .ic{display:inline-grid;place-items:center;color:var(--sub)}
+  .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .cat .ic{width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;transition:.2s}
+  .cat:hover .ic{color:var(--ink);border-color:var(--sub)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .card .ic{width:22px;height:22px}
+  .lead-ic{width:28px;height:28px;margin-bottom:14px;color:var(--sub)}
+  .cat{display:grid;grid-template-columns:64px 1fr auto 24px;align-items:center;gap:20px;text-decoration:none;color:inherit;
+    padding:32px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+  .cat:hover{background:var(--panel)}
+  .cat .num{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .cat h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .cat p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .cat .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+  .cat .arr{color:var(--faint);transition:transform .2s}
+  .cat:hover .arr{transform:translateX(4px);color:var(--ink)}
+
+  /* 2·3단계 카드 */
+  .grp{margin-bottom:44px}
+  .grp-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grp-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .grp-head span{font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;
+    display:flex;flex-direction:column;gap:8px;min-height:168px;color:inherit;text-decoration:none;transition:border-color .2s}
+  a.card:hover{border-color:var(--sub)}
+  .no{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .card h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--sub)}
+  .card .more{font-size:12px;color:var(--faint)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+  .tag{color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st.plan{color:var(--c-plan)} .st.wip{color:var(--c-wip)} .st.live{color:var(--c-live)} .st.done{color:var(--c-done)}
+  .row{display:flex;gap:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--sub)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+  .btn.copy{flex:0 0 auto}
+  .empty{color:var(--sub);font-size:14px;padding:40px;border:1px dashed var(--line);border-radius:6px;text-align:center}
+
+
+  /* 번호 잠금 */
+  .pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;backdrop-filter:blur(2px)}
+  .pin-modal.on{display:flex}
+  .gate{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 24px 12px;width:min(260px,100%);text-align:center;position:relative}
+  .gate h4{margin:0 0 2px;font-size:14px;font-weight:600}
+  .gate .x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--faint);font-size:16px;cursor:pointer}
+  .gate p{color:var(--sub);font-size:12px;margin:0 0 14px}
+  .pins{display:flex;gap:6px;justify-content:center}
+  .pins input{width:140px;height:34px;text-align:center;font:inherit;font-size:14px;letter-spacing:.12em;padding-left:.12em;border:1px solid var(--line);
+    border-radius:6px;background:var(--panel);color:var(--ink);outline:none}
+  .pins input:focus{border-color:var(--sub)}
+  .gate .err{color:#d08a7c;font-size:11px;height:16px;margin-top:8px}
+  .shake{animation:sh .35s}
+  @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .cat .lock{font-size:12px;color:var(--faint)}
+
+  /* 3단계: 과정 상세 */
+  .d-eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--sub);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .d-title{font-size:36px}
+  .d-title .sub{color:var(--sub);font-weight:500}
+  .d-lead{max-width:560px;font-size:15px;line-height:1.75;margin-top:14px}
+  .d-sec{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0 0 18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;min-height:112px;
+    display:flex;flex-direction:column;gap:6px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s}
+  .pcard .pno{font-size:11px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pcard h3{margin:0;font-size:15px;font-weight:600}
+  .pcard .ps{margin-top:auto;font-size:12px;color:var(--faint)}
+  .pcard.ready{border-style:dashed;background:transparent}
+  .pcard.ready h3{color:var(--sub);font-weight:500}
+  .pcard.sample{opacity:.55}
+  a.pcard:hover{border-color:var(--sub)}
+  .pcard .row{margin-top:auto}
+  .pcard .btn{font-size:12px;padding:6px 8px}
+  .d-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+  @media (max-width:860px){ .pgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:460px){ .pgrid{grid-template-columns:1fr} .d-title{font-size:27px} }
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+    padding:10px 16px;border-radius:4px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 72px} h1{font-size:24px}
+    .cat{grid-template-columns:40px 1fr 16px;gap:12px;padding:24px 4px} .cat .ic{width:40px;height:40px;padding:10px} .cat .cnt{display:none} .cat h2{font-size:18px}
+  }
+
+  .stu header{margin-bottom:40px}
+  a.pcard{cursor:pointer}
+  a.pcard .ps{color:var(--sub)}
+  .notice{color:var(--sub);font-size:14px;padding:32px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--sub)}
+  .meta-row span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);margin:0 8px 2px 0;vertical-align:middle}
+  .phase{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;color:var(--sub)}
+  .phase span{border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .doc{font-size:15px;line-height:1.8;word-break:keep-all}
+  .doc p{margin:0 0 1em} .doc ul{margin:0 0 1em;padding-left:1.2em} .doc li{margin-bottom:.4em}
+  .doc b,.doc strong{color:var(--ink);font-weight:600}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1em .4em}
+  .hub-section{margin:56px 0 0}
+  .hub-section-head{margin-bottom:16px}
+  .hub-section-head h2{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:500;margin:0}
+  .hub-section-head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .doc table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .doc th,.doc td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .doc th{background:var(--panel);font-weight:600;color:var(--sub);font-size:13px;white-space:nowrap}
+  .doc tbody tr:last-child td{border-bottom:none}
+  .doc .ok{color:var(--c-live);font-weight:600}
+  .callout{border:1px solid var(--line);border-left:2px solid var(--sub);background:var(--panel);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout-label{font-weight:600;margin-bottom:6px}
+  .callout--tip{border-left-color:var(--c-done)} .callout--tip .callout-label{color:var(--c-done)}
+  .callout--warning{border-left-color:#d08a7c}
+  .goal{font-size:15px;color:var(--sub);max-width:640px;line-height:1.75;margin:14px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tags .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+  .tags .tag.time{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc h4{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:0 0 10px}
+  .practice-card{border:1px solid var(--line);border-left:3px solid var(--c-wip);border-radius:8px;background:var(--panel);padding:18px 20px;margin:16px 0}
+  .practice-title{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--c-wip)}
+  .practice-card>p{margin:0;font-size:14px;color:var(--sub)}
+  .practice-prep{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px}
+  .practice-prep .prep-label{font-weight:600;margin-bottom:4px;color:var(--sub)}
+  .practice-prep ul{list-style:none;padding:0;margin:0} .practice-prep li{margin:0 0 .2em}
+  .practice-prep .meta{display:inline;color:var(--faint);border:0;padding:0;margin:0;font-size:inherit}
+  .adjust,.out{border-radius:6px;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--sub)}
+  .adjust{border:1px dashed var(--line)}
+  .out{background:var(--panel);border:1px solid var(--line)}
+  .doc .timeline{list-style:none;margin:20px 0 8px;padding:0 0 0 26px;position:relative}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .doc .timeline li{position:relative;margin:0 0 30px}
+  .timeline li:last-child{margin-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--c-wip);box-shadow:0 0 0 4px var(--bg,#fff)}
+  .tl-year{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--c-wip);letter-spacing:.02em}
+  .tl-title{display:block;font-weight:600;color:var(--ink);font-size:15.5px;margin:6px 0 6px}
+  .timeline p{margin:0;color:var(--sub);font-size:14.5px}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin:20px 0 28px}
+  .concept-list{display:flex;flex-direction:column;gap:8px}
+  .concept-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
+  .concept-card:last-child{border-color:color-mix(in srgb,var(--c-wip) 45%,var(--line))}
+  .cc-name{font-weight:600;color:var(--ink);font-size:15px}
+  .concept-card:last-child .cc-name{color:var(--c-wip)}
+  .cc-name small{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+  .concept-card p{margin:3px 0 4px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .cc-ex{font-size:12.5px;color:var(--faint)}
+  @media (max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-grid figure{max-width:360px;margin:0 auto}}
+  .doc ol.steps{margin:12px 0 0;padding-left:1.3em;font-size:14px;color:var(--sub)}
+  .doc ol.steps li{margin-bottom:.55em}
+  .doc ol.steps b{color:var(--ink)}
+  .sec-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:22px 0 8px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sec-nav a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--panel);white-space:nowrap;flex-shrink:0}
+  .sec-nav a:hover{color:var(--ink);border-color:var(--sub)}
+  .sec-nav a span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .doc h2.sec-head{display:flex;align-items:center;gap:12px;font-family:"Noto Serif KR",serif;font-size:21px;font-weight:500;color:var(--ink);margin:64px 0 16px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+  .doc .sec-nav + h2.sec-head{border-top:0;padding-top:0;margin-top:44px}
+  .sec-num{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:600;color:var(--c-wip);border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);background:color-mix(in srgb,var(--c-wip) 10%,transparent)}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:6px;padding:3px 10px;vertical-align:middle}
+  .dl-btn::before{content:"↓"}
+  .dl-btn:hover{background:color-mix(in srgb,var(--c-wip) 14%,transparent)}
+  .files-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--c-wip);text-decoration:none;border:1px solid color-mix(in srgb,var(--c-wip) 55%,transparent);border-radius:8px;padding:9px 16px;background:color-mix(in srgb,var(--c-wip) 8%,transparent)}
+  .files-btn:hover{background:color-mix(in srgb,var(--c-wip) 16%,transparent)}
+  .prep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 16px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);font-size:14px}
+  .pb-label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--sub);margin-right:2px}
+  .pb-label::before{content:"";width:15px;height:15px;background:var(--sub);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pb-label::after{content:":";margin-left:-3px}
+  .pb-item{display:inline-flex;align-items:baseline;gap:6px}
+  .pb-num{color:var(--ink);font-weight:600}
+  .pb-item b{color:var(--ink);font-weight:600}
+  .pb-item small{color:var(--faint);font-size:12px}
+  .pb-sep{color:var(--faint)}
+  .doc .hl,.doc b.hl,.doc code.hl{color:var(--c-wip)}
+  .doc code.hl{border-color:color-mix(in srgb,var(--c-wip) 40%,transparent)}
+  .doc ol.num-steps{list-style:none;counter-reset:ns;margin:8px 0 12px;padding:0}
+  .doc ol.num-steps>li{counter-increment:ns;position:relative;padding:6px 0 6px 52px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .doc ol.num-steps>li::before{content:counter(ns,decimal-leading-zero);position:absolute;left:0;top:6px;width:30px;padding-right:10px;border-right:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.95;color:var(--faint);text-align:left}
+  .doc ol.num-steps b{color:var(--ink)}
+  .doc ol.sub-steps{list-style:none;counter-reset:ss;margin:8px 0 6px;padding:0}
+  .doc ol.sub-steps li{counter-increment:ss;position:relative;padding:3px 0 3px 26px;font-size:14px}
+  .doc ol.sub-steps li::before{content:counter(ss) ")";position:absolute;left:4px;color:var(--faint);font-size:12.5px}
+  .doc ol.num-steps .meta{display:block;font-size:12.5px;color:var(--faint);margin-top:4px;border:0;padding:0}
+  .step-group{margin:18px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc p.note{font-size:13px;color:var(--faint);margin:2px 0 14px}
+  .duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .duo-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px}
+  .duo-title{font-weight:600;color:var(--c-wip);margin-bottom:6px}
+  .duo-card p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+  .duo-card p.duo-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:640px){.duo-cards{grid-template-columns:1fr}}
+  .pbox{position:relative;margin:10px 0 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,black)}
+  .pbox-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);padding:8px 14px 0}
+  .pbox pre{margin:0;padding:10px 70px 12px 14px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--ink)}
+  .pbox-copy{position:absolute;top:7px;right:8px;font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
+  .pbox-copy:hover{color:var(--ink);border-color:var(--sub)}
+  .pbox-copy.ok{color:var(--c-wip);border-color:color-mix(in srgb,var(--c-wip) 50%,transparent)}
+  .pbox .nc{color:var(--faint);font-size:12.5px;margin-left:6px;user-select:none}
+  .result-box{margin:-4px 0 16px;border-left:2px solid var(--line);padding:4px 0 4px 16px}
+  .result-label{font-size:11.5px;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+  .result-box p{margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.75}
+  .doc details.toggle{margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+  .doc details.toggle>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--sub);list-style:none}
+  .doc details.toggle>summary::-webkit-details-marker{display:none}
+  .doc details.toggle>summary::before{content:"+";display:inline-block;width:16px;color:var(--faint)}
+  .doc details.toggle[open]>summary::before{content:"−"}
+  .doc details.toggle .pbox{margin:0 12px 12px}
+  .snav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .snav a{flex:1;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .snav a:hover{border-color:var(--sub)}
+  .snav small{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:2px}
+  .snav .nx{text-align:right}
+  .snav .off{flex:1;border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--faint);font-size:14px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+
+  .tcrumb{display:none} .tcrumb.on{display:flex} .tcrumb.on~.back,.tcrumb.on~.back+br{display:none}
+</style>
+</head>
+<body class="stu">
+<div class="wrap">
+  <header>
+    <nav class="crumb tcrumb" id="tbar"><a href="../../index.html#/">홈</a> <span>/</span> <a href="../../index.html#/course">수업 과정</a> <span>/</span> <a href="../../index.html#/course/maya7">Maya 7</a> <span>/</span> <b>Project 07</b></nav><script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>
+    <a class="back" href="../../index.html#/course/maya7">← Maya 7 전체</a><br>
+    <span class="d-eyebrow">Maya 7 · Project 07<span class="t-badge">강사용</span></span>
+    <h1 class="d-title">AI Modeling</h1>
+    <p class="lead d-lead">이미지로 3D 모델 · 텍스처 · 리깅</p>
+    <p class="goal">강사용 진행 노트 — 단축키 · 발음 · 수치값까지</p>
+    
+  </header>
+  <main class="doc">
+    <div class="table-scroll"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>목표</td><td>캐릭터 이미지 1장 → AI로 3D 모델 · 텍스처 → 리깅(Tripo<span class="say">트리포</span> · Mixamo<span class="say">믹사모</span>) → Maya에서 확인</td></tr><tr><td>미리 준비</td><td>Project 06 캐릭터 시트의 <b>전신 정면</b> 이미지 (단색 배경 · 발까지 · 한 명), Tripo · Adobe(Mixamo) 계정</td></tr><tr><td>크레딧</td><td>Tripo 무료 200크레딧/월 → 생성 · 텍스처 · 리깅까지 하면 2~3번이 한계 → 생성은 신중하게</td></tr><tr><td>결과물</td><td>텍스처가 입혀진 3D 모델(FBX), 리깅 + 애니메이션이 들어간 FBX, Maya에서 재생</td></tr></tbody></table></div>
+<h4 class="n-sec">■실습 A — AI 3D 사이트 알아보기</h4>
+<p class="n-sub">>세 사이트 비교</p>
+<div class="table-scroll"><table><thead><tr><th>사이트</th><th>무료</th><th>특징</th></tr></thead><tbody><tr><td><a href="https://www.meshy.ai/" target="_blank" rel="noopener">Meshy.ai</a><span class="say">메시</span></td><td>100크레딧/월</td><td>생성은 무료, <b>다운로드는 유료</b></td></tr><tr><td><a href="https://3d.hunyuan.tencent.com/" target="_blank" rel="noopener">Hunyuan 3D</a><span class="say">훈위안 쓰리디</span></td><td>이메일 인증</td><td>텐센트(Tencent<span class="say">텐센트</span>) 모델, 면 수 · 형식 지정 다운로드 → 마지막 실습 F</td></tr><tr><td><a href="https://studio.tripo3d.ai/" target="_blank" rel="noopener">Tripo</a><span class="say">트리포</span></td><td>200크레딧/월</td><td>생성 · 텍스처 · 리깅 · 다운로드까지 한 곳에서 → <b>이번 실습 메인</b></td></tr></tbody></table></div>
+<p class="n-memo">세 곳 모두 "이미지 → 3D" 방식은 같음 → 무료 범위와 다운로드 가능 여부가 차이</p>
+<h4 class="n-sec">■실습 B — Tripo<span class="say">트리포</span>로 3D 모델 만들기</h4>
+<p class="n-sub">>이미지 준비 (모델 만들기 전)</p>
+<p class="n-it">ㆍ캐릭터 이미지 검색</p>
+<p class="n-l" style="padding-left:0px">-Pinterest<span class="say">핀터레스트</span> : 3d character 검색</p>
+<p class="n-l" style="padding-left:7px">-더 찾을 때 : 3d stylized character<span class="say">스타일라이즈드 : 단순화 · 과장한 그림체</span> · ip character design<span class="say">아이피 : 브랜드 캐릭터</span> · art toy<span class="say">아트 토이 : 피규어 같은</span> · 3d cartoon character full body</p>
+<p class="n-l" style="padding-left:7px">-고르는 기준 : <b>전신 · 정면 · 한 명 · 단색 배경 · 팔다리가 몸과 떨어진 자세</b></p>
+<p class="n-star">너무 복잡한 캐릭터는 무료 모델에서 뭉개짐 → 단순한 캐릭터로</p>
+<p class="n-l" style="padding-left:0px">-복잡한 예 : 큰 망토 · 날개 · 장신구 많음 · 풍성한 머리카락 · 겹겹이 입은 옷 · 무기를 든 손</p>
+<p class="n-memo">유료(HD · Ultra 모델)를 쓰면 복잡한 캐릭터도 어느 정도 나옴</p>
+<p class="n-memo">Pinterest 이미지는 다른 사람 작품 → 수업 연습용으로만</p>
+<p class="n-it">ㆍ캐릭터 이미지 생성</p>
+<p class="n-l" style="padding-left:0px">-Project 06 캐릭터 시트의 전신 정면</p>
+<p class="n-l" style="padding-left:0px">-ComfyUI로 생성 (Project 06 실습 0 키트)</p>
+<p class="n-l" style="padding-left:0px">-ChatGPT 등 이미지 생성 AI로 생성</p>
+<div class="n-cols"><div>
+<p class="n-sub">>회원가입</p>
+<p class="n-it">ㆍstudio.tripo3d.ai 접속 → 구글 계정으로 가입</p>
+<p class="n-l" style="padding-left:7px">-가입하면 <b>200크레딧</b> (매달 충전)</p>
+<p class="n-star">무료 플랜 조건</p>
+<p class="n-l" style="padding-left:0px">-동시 작업 1개 · 일반 대기열</p>
+<p class="n-l" style="padding-left:0px">-모델 보관 10개까지 → 넘으면 지우고 진행</p>
+<p class="n-l" style="padding-left:0px">-무료 결과물은 공개(CC BY 4.0<span class="say">씨씨 바이 포 포인트 오</span>) → 수업 결과물이 남에게 보일 수 있음</p>
+<p class="n-sub">>3D 작업 공간</p>
+<p class="n-it">ㆍ왼쪽 <b>모델</b> → <b>HD 모델</b> → <b>프로급 3D 이미지 생성</b></p>
+<p class="n-l" style="padding-left:0px">-무료 버전에서는 이것만 진행</p>
+<p class="n-it">ㆍ이미지 업로드 : 이미지 준비에서 고른 캐릭터 이미지</p>
+<p class="n-it">ㆍ일반 설정 : 무료 버전에서 가능한 것만</p>
+<p class="n-l" style="padding-left:0px">-자물쇠 · 유료 표시 있는 옵션은 X</p>
+<p class="n-l" style="padding-left:0px">-T-Pose<span class="say">티 포즈</span> 옵션이 있으면 켜기 → 실습 D · E 리깅이 쉬워짐</p>
+<p class="n-it">ㆍ<b>생성</b></p>
+<p class="n-memo">멀티 샷(Multi-view<span class="say">멀티 뷰</span> : 여러 각도 이미지 입력)은 유료</p>
+</div><div>
+<p class="n-sub">>AI 모델 고르기</p>
+<p class="n-l" style="padding-left:0px">-모델 목록에서 버전마다 <b>크레딧과 퀄리티가 다름</b> → 화면에 표시된 크레딧 확인 후 선택</p>
+<p class="n-l" style="padding-left:0px">-크레딧 많이 드는 모델 = 디테일 ↑ · 면 수 ↑ → 리깅 단계에서 폴리곤 한도에 걸릴 수 있음</p>
+<p class="n-star">공식 크레딧 표 : 생성 25 · Ultra +15 · 텍스처 +10 · HD 텍스처 +10 · Smart Lowpoly<span class="say">스마트 로우폴리</span> +20</p>
+<p class="n-sub">>Viewport<span class="say">뷰포트</span>에서 확인</p>
+<div class="table-scroll"><table><thead><tr><th>동작</th><th>마우스</th></tr></thead><tbody><tr><td>회전</td><td>좌클릭 + 드래그</td></tr><tr><td>이동</td><td><kbd>Shift</kbd> + 좌클릭 드래그 또는 우클릭 드래그</td></tr><tr><td>확대 · 축소</td><td>휠 스크롤</td></tr></tbody></table></div>
+<p class="n-sub">>오른쪽 에셋에서 확인</p>
+<p class="n-l" style="padding-left:0px">-만든 모델이 오른쪽 에셋 목록에 쌓임 → 클릭해서 다시 보기</p>
+</div></div>
+<h4 class="n-sec">■실습 C — 텍스처 입히기</h4>
+<p class="n-sub">>작동 방식</p>
+<p class="n-l" style="padding-left:0px">-이미 만든 형태(메쉬)는 그대로 두고 <b>표면 색만</b> AI가 칠함</p>
+<p class="n-l" style="padding-left:0px">-넣은 이미지를 기준으로 색을 칠해 UV<span class="say">유브이</span> 텍스처 이미지로 저장</p>
+<p class="n-sub">>① 텍스처 (왼쪽 메뉴 <b>텍스처</b> → 3D 모델 텍스처 생성기)</p>
+<p class="n-it">ㆍ기준 이미지 : 모델 만들 때 쓴 같은 이미지</p>
+<p class="n-it">ㆍ나만의 텍스처 스타일 : <b>없음</b> 그대로</p>
+<p class="n-it">ㆍ조명 제거 : <b>켜기</b> (아래 조명 제거 설명)</p>
+<p class="n-it">ㆍ텍스처 해상도 : <b>2K</b></p>
+<p class="n-l" style="padding-left:0px">-2K(2048) : 수업 기본, 화면 · 영상용으로 충분, 파일 가벼움</p>
+<p class="n-l" style="padding-left:0px">-4K(4096) : 2K보다 픽셀 4배, 얼굴 클로즈업 · 큰 화면 렌더용, 파일 무거움</p>
+<p class="n-l" style="padding-left:0px">-8K(8192) : 최고 화질, 무료는 체험 1회만 → 수업에서는 사용 X</p>
+<p class="n-it">ㆍ<b>텍스처 생성</b> (10크레딧) → 색(Base Color<span class="say">베이스 컬러</span>) 맵</p>
+<p class="n-sub">>② PBR<span class="say">피비알</span> (왼쪽 메뉴 <b>PBR</b>, 업스케일 아래)</p>
+<p class="n-it">ㆍ①에서 만든 텍스처로 PBR 생성</p>
+<p class="n-l" style="padding-left:0px">-거칠기(Roughness<span class="say">러프니스</span>) · 금속성(Metallic<span class="say">메탈릭</span>) 맵이 추가 → Maya에서 빛을 받을 때 재질처럼 반응 (가죽은 무광, 갑옷은 반짝)</p>
+<p class="n-sub">>조명 제거</p>
+<p class="n-l" style="padding-left:0px">-원본 이미지에 찍혀 있는 빛 · 그림자를 지우고 <b>색만</b> 텍스처로 만듦</p>
+<p class="n-l" style="padding-left:0px">-끄면 : 그림자가 텍스처에 그려져 버림 → Maya에서 조명을 바꿔도 그림자가 그대로 남아 어색함</p>
+<p class="n-l" style="padding-left:0px">-켜면 : 평평한 색 → Maya 조명 · 렌더에서 자연스럽게</p>
+<p class="n-star">형태부터 보고 마음에 들 때 텍스처 → 크레딧 아끼기</p>
+<p class="n-sub">>내보내기 (모델 선택 → 아래 <b>내보내기</b>)</p>
+<p class="n-it">ㆍ형식 : <b>FBX</b><span class="say">에프비엑스</span></p>
+<p class="n-l" style="padding-left:0px">-Maya · Mixamo · Unity용, 뼈대 · 애니메이션까지 담김 → 이번 수업 기본</p>
+<p class="n-l" style="padding-left:0px">-다른 형식</p>
+<p class="n-l" style="padding-left:7px">-OBJ<span class="say">오비제이</span> : 형태 수정(ZBrush)용, 뼈대 X</p>
+<p class="n-l" style="padding-left:7px">-GLB<span class="say">지엘비</span> : 웹 · 뷰어용, 텍스처까지 한 파일</p>
+<p class="n-l" style="padding-left:7px">-USD<span class="say">유에스디</span> : 픽사 형식, Houdini · Omniverse</p>
+<p class="n-l" style="padding-left:7px">-STL · 3MF<span class="say">쓰리엠에프</span> : 3D 프린팅용 (STL은 색 없음)</p>
+<p class="n-it">ㆍ텍스처 해상도 : <b>2K</b></p>
+<p class="n-l" style="padding-left:0px">-텍스처 만들 때 고른 해상도와 같게</p>
+<p class="n-it">ㆍ크기 : 단위 <b>cm</b></p>
+<p class="n-l" style="padding-left:0px">-Maya 기본 단위가 cm</p>
+<p class="n-l" style="padding-left:0px">-W<span class="say">가로</span> · D<span class="say">깊이</span> · H<span class="say">높이</span> 비워 두면 원래 크기, 사람 크기로 맞추려면 H에 키(예 : 170)</p>
+<p class="n-it">ㆍ<b>내보내기</b> 클릭 → 다운로드</p>
+<p class="n-star">"15회 남음" = 남은 내보내기 횟수 → 형식 잘 골라 한 번에</p>
+<p class="n-memo">왼쪽 <b>보내기</b> = Blender · Maya 같은 프로그램으로 바로 보내는 연결(플러그인 설치 필요) → 수업에서는 내보내기만 사용</p>
+<h4 class="n-sec">■실습 D — Tripo<span class="say">트리포</span> 리깅</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>리깅 들어가기</p>
+<p class="n-it">ㆍ모델 선택 → 왼쪽 <b>리깅</b></p>
+<p class="n-it">ㆍ스켈레톤 프리셋 : <b>Mixamo<span class="say">믹사모</span></b></p>
+<p class="n-l" style="padding-left:0px">-그 밖에 ActorCore · UE5 Mannequin · VRM · Unity Humanoid</p>
+<p class="n-it">ㆍ리깅 생성 (약 25크레딧)</p>
+<p class="n-it">ㆍ프리셋 애니메이션 적용해 보기</p>
+</div><div>
+<p class="n-sub">>안 될 때</p>
+<p class="n-l" style="padding-left:0px">-"폴리곤 한도 초과" : 면이 너무 많은 모델 (HD 모델)</p>
+<p class="n-l" style="padding-left:7px">-Smart Low Poly로 줄이기 (유료)</p>
+<p class="n-l" style="padding-left:7px">-또는 FBX로 받아 Maya에서 Mesh → <b>Reduce<span class="say">리듀스</span></b> 로 줄인 뒤 실습 E(Mixamo)로</p>
+<p class="n-l" style="padding-left:0px">-내보내기 : <b>FBX</b> 선택 (스켈레톤 · 애니메이션 포함, 실습 C 내보내기 참고)</p>
+</div></div>
+<h4 class="n-sec">■실습 E — Mixamo로 리깅 · 애니메이션</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Mixamo란</p>
+<p class="n-l" style="padding-left:0px">-Adobe<span class="say">어도비</span>의 무료 자동 리깅 사이트 : <a href="https://www.mixamo.com/" target="_blank" rel="noopener">mixamo.com</a></p>
+<p class="n-l" style="padding-left:0px">-Adobe ID만 있으면 무료 (Creative Cloud 구독 X)</p>
+<p class="n-l" style="padding-left:0px">-<b>두 발로 서는 사람형만</b> 가능</p>
+<p class="n-star">실패하기 쉬운 경우</p>
+<p class="n-l" style="padding-left:0px">-날개 · 꼬리 · 큰 머리카락 · 큰 망토 → 망토 · 긴 치마가 다리를 덮으면 다리 리깅이 꼬임</p>
+<p class="n-l" style="padding-left:0px">-자세가 기본 · 중립(T · A 포즈)이 아님</p>
+<p class="n-l" style="padding-left:0px">-부위 사이에 틈이 있음 (머리만 떠 있으면 X)</p>
+<p class="n-l" style="padding-left:0px">-카메라 · 보조 오브젝트가 파일에 들어 있음, 원점(0,0,0)에서 벗어남</p>
+</div><div>
+<p class="n-sub">>진행</p>
+<p class="n-it">ㆍ<b>Upload Character<span class="say">업로드 캐릭터</span></b> → Tripo에서 받은 FBX 끌어다 놓기</p>
+<p class="n-l" style="padding-left:7px">-정면이 보이는지 확인 → Next</p>
+<p class="n-l" style="padding-left:14px">-마커 찍기 : 턱 · 손목 · 팔꿈치 · 무릎 · 사타구니</p>
+<p class="n-l" style="padding-left:21px">-Next → 자동 리깅 (1~2분)</p>
+<p class="n-l" style="padding-left:28px">-왼쪽 애니메이션 검색 (예 : idle<span class="say">아이들</span> · walk · run)</p>
+<p class="n-l" style="padding-left:35px">-<b>Download<span class="say">다운로드</span></b> → Format : FBX</p>
+<p class="n-it">ㆍMaya</p>
+<p class="n-l" style="padding-left:0px">-File → Import → FBX</p>
+<p class="n-l" style="padding-left:7px">-Timeline 재생으로 동작 확인</p>
+</div></div>
+<h4 class="n-sec">■실습 F — Hunyuan 3D 비교 · Maya 정리</h4>
+<div class="n-cols"><div>
+<p class="n-sub">>Hunyuan 3D (웹)</p>
+<p class="n-it">ㆍ이메일 인증으로 가입</p>
+<p class="n-it">ㆍSingle Image<span class="say">싱글 이미지</span> 선택</p>
+<p class="n-l" style="padding-left:0px">-Select model : 3D V3.1</p>
+<p class="n-l" style="padding-left:0px">-Model face count<span class="say">모델 페이스 카운트 : 면 수</span> : 1.5m</p>
+<p class="n-l" style="padding-left:0px">-Model type : Geometry<span class="say">지오메트리</span> + Texture</p>
+<p class="n-it">ㆍ<b>생성</b></p>
+<p class="n-it">ㆍDown : 확장자 지정 → Down</p>
+<p class="n-memo">Tripo 결과와 나란히 놓고 형태 · 텍스처 비교</p>
+</div><div>
+<p class="n-sub">>ZBrush<span class="say">지브러시</span></p>
+<p class="n-l" style="padding-left:0px">-OBJ Import → 수정할 부분 수정 → OBJ Export</p>
+<p class="n-sub">>Maya — 면 다시 정리 (Quad Draw<span class="say">쿼드 드로우</span>)</p>
+<p class="n-l" style="padding-left:0px">-File → Import → 오브젝트 선택</p>
+<p class="n-l" style="padding-left:7px">-상단 Make Live<span class="say">메이크 라이브</span></p>
+<p class="n-l" style="padding-left:14px">-Modeling Toolkit → <b>Quad Draw</b></p>
+<p class="n-star">Quad Draw 단축키</p>
+<p class="n-l" style="padding-left:0px">-클릭 : 점 생성</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Shift</kbd> + 4개 점 사이 : 면 생성</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Tab</kbd> + 좌클릭 드래그 : 한 면만 Extrude</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Tab</kbd> + 가운데 클릭 드래그 : 같은 흐름의 면들 Extrude</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd> + 클릭 : 선 추가</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Ctrl</kbd>+<kbd>Shift</kbd> + 점 · 선 · 면 클릭 : 삭제</p>
+<p class="n-l" style="padding-left:0px">-<kbd>Shift</kbd> + 드래그 : Smooth</p>
+</div></div>
+
+    <nav class="snav"><a href="06.html"><small>← Project 06</small>Character Sheet — 캐릭터 시트 · LoRA 학습 · 장면</a><span style=flex:1></span></nav>
+    <div class="d-foot">Maya 7 · Project 07</div>
+  </main><style>
+  .t-badge{display:inline-block;font-size:11px;letter-spacing:.1em;color:#d4a72c;border:1px solid #d4a72c66;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .doc h4.n-sec{color:#d4a72c;font-size:19px;font-weight:700;margin:42px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .doc .n-sub{color:#5b9bd5;font-weight:700;margin:16px 0 4px}
+  .doc .n-it{color:#6aa87a;font-weight:700;margin:10px 0 2px}
+  .doc .n-l{margin:2px 0;line-height:1.75}
+  .doc .n-star{color:var(--ink);background:var(--panel);border-left:2px solid #d4a72c;padding:6px 10px;margin:10px 0}
+  .doc .n-memo{color:var(--sub);font-size:13.5px;border-left:2px solid var(--line);padding:2px 10px;margin:8px 0}
+  .doc .n-cell{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
+  .doc .n-click{display:inline-block;margin-top:4px;font-size:12.5px;color:#6aa87a}
+  .doc .n-click a{color:#8fb8e8}
+  .doc .n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:6px 0 14px}
+  @media(max-width:760px){.doc .n-cols{grid-template-columns:1fr}}
+  .doc .say{font-size:.82em;color:#c58fd6;font-weight:400;margin-left:2px;white-space:nowrap}
+  .doc .say::before{content:"("} .doc .say::after{content:")"}
+  .doc kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel);white-space:nowrap}
+</style>
+</div>
+</body>
+</html>
