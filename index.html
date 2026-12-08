@@ -373,7 +373,7 @@ async function openExtra(pin){
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:s, iterations:300000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
     const txt = new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:i}, key, c));
-    addExtra(txt); try{ sessionStorage.setItem("x-ok", txt) }catch(e){}
+    addExtra(txt); try{ sessionStorage.setItem("x-ok", txt); sessionStorage.setItem("t-pin", pin) }catch(e){}
     return true;
   }catch(e){ return false; }
 }
@@ -467,7 +467,7 @@ function viewItem(cat, it){
     if(p.doc && it.key && it.tkey){
       const u = `c/${it.id}-${it.key}/${p.doc}.html`, t = `c/${it.id}-${it.tkey}/${p.doc}.html`;
       const no = it.unit?it.unit+" "+pad(i+1):pad(i+1)+(it.content?"차시":"");
-      return p.t ? `<a class="pcard" href="${t}" target="_blank" rel="noopener"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">열기 ↗</span></a>`
+      return p.t ? `<a class="pcard" href="${t}"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">열기 →</span></a>`
                  : `<div class="pcard ready"><span class="pno">${no}</span><h3>${esc(p.title)}</h3><span class="ps">강사용 준비 중</span></div>`;
     }
     if(p.doc && it.key){
