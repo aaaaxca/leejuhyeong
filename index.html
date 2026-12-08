@@ -432,7 +432,10 @@ function viewCat(cat){
         : `<div class="card">${head}<span class="more">PPT 준비중</span>${meta(it)}</div>`;
     }
     if(it.key && it.tkey){
-      return `<a class="card" href="#/${cat.id}/${it.id}">${head}<span class="more">강사용 · 수강생용 ${(it.projects||[]).filter(p=>p.doc).length}개 →</span></a>`;
+      const u = `c/${it.id}-${it.key}.html`, n = (it.projects||[]).filter(p=>p.doc).length;
+      return `<div class="card">${head}<span class="more">${it.unit?"프로젝트":"차시"} ${n}개</span>${meta(it)}
+        <div class="row" style="margin-top:10px"><a class="btn" href="#/${cat.id}/${it.id}">강사용</a><a class="btn" href="${u}" target="_blank" rel="noopener">수강생용</a></div>
+        <button class="btn copy" style="margin-top:6px" data-copy="${esc(abs(u))}">학생용 링크 복사</button></div>`;
     }
     if(it.key){
       const u = `c/${it.id}-${it.key}.html`;
