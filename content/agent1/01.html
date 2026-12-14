@@ -1,7 +1,7 @@
 <div class="day-head"><span class="day-num">01차시</span><h3>AI Agent 이해</h3></div>
     <p class="goal">챗봇과 에이전트가 무엇이 다른지, 에이전트가 어떻게 일을 끝내는지, 어디까지 믿고 맡길 수 있는지 정리하고 Claude 가입·결제까지 마칩니다.</p>
     <div class="tags"><span class="tag time">이론 60 · 실습 40 · 조절 20</span><span class="tag">Claude (PC)</span><span class="tag src">이메일 또는 Google 계정</span></div>
-    <nav class="sec-nav"><a href="#s1"><span>1</span>일하는 AI</a><a href="#s2"><span>2</span>챗봇 vs 에이전트</a><a href="#s3"><span>3</span>실습 · 동작 맛보기</a><a href="#s4"><span>4</span>일을 끝내는 순서</a><a href="#s5"><span>5</span>잘하는 일 · 약한 일</a><a href="#s6"><span>6</span>에이전트 종류</a><a href="#s7"><span>7</span>Claude 가입</a><a href="#s8"><span>8</span>실습 · 회의록</a><a href="#s9"><span>9</span>자율성 단계</a><a href="#s10"><span>10</span>AX</a><a href="#s11"><span>11</span>결제</a><a href="#s12"><span>12</span>자주 묻는 질문</a><a href="#s13"><span>13</span>안 될 때</a></nav>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>일하는 AI</a><a href="#s2"><span>2</span>챗봇 vs 에이전트</a><a href="#s3"><span>3</span>일을 끝내는 순서</a><a href="#s4"><span>4</span>잘하는 일 · 약한 일</a><a href="#s5"><span>5</span>에이전트 종류</a><a href="#s6"><span>6</span>Claude 가입</a><a href="#s7"><span>7</span>회의록 정리</a><a href="#s8"><span>8</span>자율성 단계</a><a href="#s9"><span>9</span>AX</a><a href="#s10"><span>10</span>결제</a><a href="#s11"><span>11</span>자주 묻는 질문</a><a href="#s12"><span>12</span>안 될 때</a></nav>
 
     <div class="callout"><div class="callout-label">오늘의 가상 상황</div><p>당신은 작은 회사의 마케팅 담당자입니다. 팀장이 말합니다. "요즘 다들 AI로 일한다던데, 우리도 'AI 동료' 하나 들이자. 자네가 먼저 써 보고 팀에 알려줘." AI 동료가 대체 뭐지? 챗봇이랑 뭐가 다르고, 돈은 어떻게 내지? 회사 자료를 올려도 되나? 오늘 이 질문들을 끝냅니다.</p></div>
 
@@ -14,32 +14,43 @@
     </ul>
     <div class="callout"><div class="callout-label">한 줄 요약</div><p>묻고 답하던 AI가 → 도구를 쥐었고 → 이제 일을 맡아 끝냅니다. 프롬프트 과정에서 배운 "AI에게 정확히 말하는 법"이 여기서 그대로 쓰입니다. 달라지는 점은 하나, <b>AI가 말만 하는 게 아니라 손을 쓴다</b>는 것. 우리는 그 출발선에 서 있습니다. 늦지 않았습니다.</p></div>
 
-    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>챗봇과 에이전트</h2>
-    <p><b>챗봇</b>은 텍스트로 묻고 텍스트로 답을 받습니다. <b>에이전트</b>는 파일을 주고 "읽고, 처리하고, 결과물을 만들어 줘"라고 시키면 도구를 써서 여러 단계를 알아서 처리합니다. 같은 요청 "이번 달 매출 정리해 줘"에 대해:</p>
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>챗봇과 에이전트 — 말로 알려 주나, 직접 하나</h2>
+    <p><b>챗봇</b>은 방법을 글로 알려 줍니다. 인터넷에 검색해도 나오는 수준의 답이고, 실행은 사람이 합니다. <b>에이전트</b>는 필요한 방법을 찾아 도구로 직접 하고, 사람은 결과를 확인합니다. 같은 요청 두 가지로 비교해 봅니다.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th></th><th>기존 챗봇</th><th>AI 에이전트</th></tr></thead>
+      <thead><tr><th></th><th>챗봇</th><th>에이전트</th></tr></thead>
       <tbody>
-        <tr><td>반응</td><td>"엑셀에서 SUM 함수를 쓰세요"</td><td>파일을 직접 읽고 계산·표·차트까지</td></tr>
-        <tr><td>도구 사용</td><td>못 함 (말로만)</td><td>함 (파일 열기, 계산, 작성)</td></tr>
-        <tr><td>결과</td><td><b>방법</b>을 받음</td><td><b>결과물</b>을 받음</td></tr>
+        <tr><td>하는 일</td><td>방법을 글로 알려 줌</td><td>필요한 방법을 찾아 도구로 직접 함</td></tr>
+        <tr><td>"이번 달 매출 정리해 줘"</td><td>"엑셀에서 SUM 함수를 쓰세요"</td><td>파일을 직접 읽고 계산 · 표까지 만들어 줌</td></tr>
+        <tr><td>"30분 뒤 컴퓨터 꺼지게 해 줘"</td><td>"Win + R을 누르고 <code>shutdown -s -t 1800</code>을 입력하세요" → 사람이 실행</td><td>Claude 데스크톱 앱의 Code 탭이 명령어를 찾고, <b>실행 전에 허락을 물은 뒤</b> 직접 실행</td></tr>
+        <tr><td>받는 것</td><td><b>방법</b></td><td><b>결과물</b></td></tr>
         <tr><td>내 역할</td><td>내가 다 한다</td><td>확인하고 다듬는다</td></tr>
         <tr><td>비유</td><td>길을 물으면 "저기서 우회전하세요"라고 알려 주는 행인</td><td>"목적지요? 타세요, 모셔다 드릴게요" 하는 운전기사</td></tr>
       </tbody>
     </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 같은 일을 챗봇에게, 내 손으로, 에이전트에게</div>
+      <p>시작 전에 열어 둔 문서는 저장합니다. 마지막에 꼭 예약을 취소합니다.</p>
+      <ol class="num-steps">
+        <li><b>챗봇에게 묻기</b> — 평소 쓰는 AI 챗봇(ChatGPT 등)이나 검색창에 "30분 뒤에 컴퓨터 꺼지게 하는 방법"을 물어봅니다. <span class="meta">명령어와 순서를 글로 알려 줄 뿐, 내 컴퓨터는 그대로입니다</span></li>
+        <li><b>내 손으로 실행</b> — 알려 준 대로 Win + R → <code>shutdown -s -t 1800</code> → 확인. "30분 후 로그아웃됩니다" 같은 알림이 뜨면 예약된 것입니다.</li>
+        <li><b>바로 취소</b> — 다시 Win + R → <code>shutdown -a</code> → 확인. <span class="meta">취소 알림이 안 떠도 정상일 수 있음 · 알림 설정이나 PC 정책에 따라 팝업만 안 뜸</span></li>
+        <li><b>에이전트에게 (선택)</b> — Pro 이상 결제와 Claude 데스크톱 앱이 있는 사람만. 앱의 Code 탭 → Local · 권한 수동으로 열고 아래를 보냅니다. 실행 전에 허락을 물으면 무슨 명령인지 읽고 허락합니다.
+          <div class="pbox"><div class="pbox-label">Code 탭</div><pre>30분 뒤에 컴퓨터가 꺼지도록 예약해 줘. 실행하기 전에 어떤 명령을 쓰는지 한 줄로 설명해 줘.
+예약이 걸린 게 확인되면, 바로 그 예약을 취소해 줘.</pre></div></li>
+      </ol>
+      <p><b>확인할 것</b> — 1~3번은 내가 찾고, 옮겨 적고, 실행했습니다. 4번은 내가 말만 하고 허락만 눌렀습니다. 누가 손을 움직였는지가 챗봇과 에이전트의 차이입니다. 결제 · 앱 설치 전이라 4번을 못 한 사람은 03 · 08차시에 직접 해 봅니다.</p>
+      <div class="practice-prep"><div class="prep-label">참고</div><ul>
+        <li><b>Windows 기준</b> <span class="meta">· 시간은 초 단위: 30분 1800 · 1시간 3600 · 2시간 7200. Mac은 명령어가 다릅니다</span></li>
+        <li><b>웹 채팅창(claude.ai)은 실행 못 함</b> <span class="meta">· 웹에서는 방법만 알려 줍니다. 내 컴퓨터에서 실행하려면 데스크톱 앱의 Code 탭이 필요합니다</span></li>
+        <li><b>Code 탭이 처음이면</b> <span class="meta">· Windows는 처음 열 때 Git for Windows 설치를 안내할 수 있습니다. 오늘은 넘어가도 되고 08차시에 함께 합니다</span></li>
+      </ul></div>
+    </div>
     <div class="callout"><div class="callout-label">한 문장 정리</div><p>챗봇은 <b>답을 주고</b>, 에이전트는 <b>일을 끝낸다</b>.</p></div>
 
-    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>에이전트 동작 방식 맛보기</h2>
-    <div class="practice-card">
-      <div class="practice-title">실습 A — 사람이 하는 방식 vs 에이전트가 하는 방식</div>
-      <p><b>① 사람이 직접</b>: "컴퓨터 예약 종료 방법"을 검색해 명령어를 찾고, 명령 프롬프트(cmd)를 열어 복사·붙여넣기 합니다.<br>
-      <code>shutdown -s -t 3600</code> (1시간 뒤 꺼짐) → <code>shutdown -a</code> (취소)<br>
-      <b>② 에이전트에게</b>: 내 컴퓨터에서 명령어를 직접 실행할 수 있는 에이전트(Claude 데스크톱 앱의 <b>Code</b> 탭)에 "30분 뒤에 컴퓨터 종료 예약해 줘"라고 말하면, 에이전트가 명령어를 찾고 <b>실행 전에 허락을 물은 뒤</b> 직접 실행합니다. 이 도구는 08차시에 배우니 오늘은 이런 방식으로 일한다는 것만 알고 넘어갑니다.<br>
-      같은 일을 누가 손을 움직였는지 비교해 봅니다.</p>
-      <div class="practice-prep"><div class="prep-label">참고</div><ul><li><b>취소 알림이 안 보여도 정상</b> <span class="meta">· 알림 설정이나 PC 정책에 따라 팝업만 안 뜰 수 있음</span></li><li><b>웹 채팅창(claude.ai)은 실행 못 함</b> <span class="meta">· 명령어를 알려 줄 뿐, 실행은 사람이 직접 해야 합니다. 내 컴퓨터에서 실행하려면 데스크톱 앱의 Code 탭이 필요합니다</span></li></ul></div>
-    </div>
-
-    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>에이전트는 어떻게 "일을 끝내나"</h2>
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>에이전트는 어떻게 "일을 끝내나"</h2>
     <p>마법이 아닙니다. 사람이 일하듯 같은 순서를 반복합니다.</p>
+    <style>.loop-fig{margin:18px 0 22px}.loop-fig .loop-narrow{display:none;max-width:360px}@media(max-width:600px){.loop-fig .loop-wide{display:none}.loop-fig .loop-narrow{display:block}}</style>
+    <div class="loop-fig"><svg class="loop-wide" width="100%" viewBox="0 0 680 190" role="img" aria-label="목표 이해, 계획, 행동, 관찰 순서로 진행하고 틀리면 계획으로 돌아가 스스로 반복"><defs><marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="185" y="20" width="460" height="104" rx="10" fill="none" stroke="var(--faint)" stroke-width="0.8" stroke-dasharray="4 4"/><text x="633" y="36" font-family="inherit" text-anchor="end" font-size="12" fill="var(--faint)">스스로 반복하는 구간</text><rect x="40" y="50" width="130" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="105.0" y="69" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">① 목표 이해</text><text x="105.0" y="89" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">원하는 것 파악</text><rect x="195" y="50" width="130" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="260.0" y="69" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">② 계획</text><text x="260.0" y="89" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">순서를 짠다</text><rect x="350" y="50" width="130" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="1.6"/><text x="415.0" y="69" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">③ 행동</text><text x="415.0" y="89" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">도구를 실제로 쓴다</text><rect x="505" y="50" width="130" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="570.0" y="69" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">④ 관찰</text><text x="570.0" y="89" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">결과가 맞는지 본다</text><line x1="172" y1="78" x2="193" y2="78" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#la)"/><line x1="327" y1="78" x2="348" y2="78" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#la)"/><line x1="482" y1="78" x2="503" y2="78" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#la)"/><path d="M570 108 L570 150 L260 150 L260 110" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#la)"/><text x="415" y="168" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">틀리면 다시 — 목표를 이룰 때까지</text></svg><svg class="loop-narrow" width="100%" viewBox="0 0 340 360" role="img" aria-label="목표 이해, 계획, 행동, 관찰 순서로 진행하고 틀리면 계획으로 돌아가 스스로 반복"><defs><marker id="lb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="30" y="20" width="200" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="130.0" y="39" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">① 목표 이해</text><text x="130.0" y="59" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">원하는 것 파악</text><rect x="30" y="104" width="200" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="130.0" y="123" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">② 계획</text><text x="130.0" y="143" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">순서를 짠다</text><rect x="30" y="188" width="200" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="1.6"/><text x="130.0" y="207" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">③ 행동</text><text x="130.0" y="227" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">도구를 실제로 쓴다</text><rect x="30" y="272" width="200" height="56" rx="6" fill="var(--panel)" stroke="var(--faint)" stroke-width="0.8"/><text x="130.0" y="291" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)">④ 관찰</text><text x="130.0" y="311" font-family="inherit" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--sub)">결과가 맞는지 본다</text><line x1="130" y1="78" x2="130" y2="100" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#lb)"/><line x1="130" y1="162" x2="130" y2="184" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#lb)"/><line x1="130" y1="246" x2="130" y2="268" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#lb)"/><path d="M232 300 L270 300 L270 132 L234 132" stroke="var(--sub)" stroke-width="1" fill="none" marker-end="url(#lb)"/><text x="282" y="200" font-family="inherit" font-size="12.5" fill="var(--sub)">틀리면</text><text x="282" y="218" font-family="inherit" font-size="12.5" fill="var(--sub)">다시</text></svg></div>
     <div class="table-scroll"><table>
       <thead><tr><th>단계</th><th>하는 일</th><th>매출 정리 예</th><th>종료 예약 예</th></tr></thead>
       <tbody>
@@ -52,7 +63,7 @@
     <p>목표를 이룰 때까지 ②~④를 <b>스스로 반복</b>하는 것이 핵심입니다. 신입 사원이 "어, 이거 아닌가? 다시 해 볼게요" 하는 것과 같습니다.</p>
     <div class="callout"><div class="callout-label">가장 중요한 단계는 ③ 행동</div><p>도구를 쓸 수 있어야 진짜 에이전트입니다. 폴더를 통째로 맡기는 <b>Cowork</b>, 파일·코드를 직접 다루는 <b>Claude Code</b>가 그런 도구입니다. 구글 드라이브·노션 같은 서비스를 잇는 <b>커넥터</b>, 그 연결의 표준 규격인 <b>MCP</b>도 뒤에서 배웁니다. 지금은 "그런 콘센트가 있다"만 기억하세요.</p></div>
 
-    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>잘하는 일, 약한 일</h2>
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>잘하는 일, 약한 일</h2>
     <p>기대를 현실적으로 맞춰야 실망하지 않습니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>잘하는 일</th><th>약한 일 (사람이 챙길 것)</th></tr></thead>
@@ -66,7 +77,7 @@
     <div class="callout"><div class="callout-label">검색하면 최신 정보도 알지 않나요?</div><p>검색 기능을 쓰면 방금 찾은 페이지 내용은 압니다. 하지만 검색 없이 원래 아는 지식에는 한계가 있고, 찾은 내용도 틀리게 요약할 수 있습니다. 그래서 찾아온 정보도 검증이 필요합니다.</p></div>
     <div class="callout callout--tip"><div class="callout-label">황금률</div><p>AI를 <b>"똑똑하지만 가끔 틀리는 유능한 인턴"</b>으로 대하세요. 일은 맡기되, 결과는 사람이 검수합니다.</p></div>
 
-    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>AI 에이전트의 종류</h2>
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>AI 에이전트의 종류</h2>
     <p>여러 회사가 에이전트를 만듭니다. 모두 훌륭하지만 성격이 다릅니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>기준</th><th>Claude (Anthropic)</th><th>Codex (OpenAI)</th><th>Antigravity (Google)</th></tr></thead>
@@ -78,7 +89,7 @@
     </table></div>
     <p>모델 이름은 자주 바뀌니 외우는 데 힘쓰지 마세요. 중요한 질문은 하나, <b>"이 도구가 내 일에 맞나"</b>입니다.</p>
 
-    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>왜 Claude인가, 그리고 가입</h2>
+    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>왜 Claude인가, 그리고 가입</h2>
     <p>Claude를 만든 <b>Anthropic</b>은 2021년 OpenAI 출신 연구자들이 세운 회사입니다. "AI를 더 크게"보다 <b>"AI가 강력해질수록 안전하게 만드는 법을 먼저 연구하자"</b>는 문제의식에서 출발했습니다. 이름은 '인류(anthropos)'에서 왔고, Claude는 스스로 정직·무해 원칙을 따르도록 훈련하는 <b>헌법적 AI(Constitutional AI)</b> 방식으로 만들어집니다.</p>
     <ul>
       <li>이 과정은 코드가 아니라 문서·데이터·보고·조사 같은 <b>일반 업무</b>를 다룹니다</li>
@@ -92,7 +103,7 @@
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>이메일 또는 Google 계정</b> <span class="meta">· 인증 메일이 안 오면 스팸함 확인</span></li></ul></div>
     </div>
 
-    <h2 class="sec-head" id="s8"><span class="sec-num">8</span>회의록 정리해 보기</h2>
+    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>회의록 정리해 보기</h2>
     <p>챗봇과 에이전트의 차이, 에이전트의 반복 과정을 손으로 느껴 봅니다.</p>
     <div class="practice-card">
       <div class="practice-title">실습 C — 방법을 받을까, 결과물을 받을까</div>
@@ -103,10 +114,10 @@
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>실습 회의록 3개</b> <span class="meta">· 마케팅 정기회의 / 신제품 킥오프 / 주간 업무공유 — 강사가 당일 배부</span></li></ul></div>
     </div>
     <div class="callout"><div class="callout-label">팁</div><p>AI에게 간략하게 시켜도 잘 처리합니다. 다만 회사마다 회의록에 들어가야 할 항목이 다르니, 그 부분은 꼭 분명히 알려 주세요.</p></div>
-    <div class="callout"><div class="callout-label">미리 보기</div><p>양식을 한 번 만들어 두면, 뒤 차시에서는 Claude가 템플릿 불러오기 → 문서 생성 → PDF 변환 → 확인 → 저장까지 여러 단계를 스스로 이어서 끝냅니다. 4절의 반복 과정이 길게 늘어난 모습입니다.</p></div>
+    <div class="callout"><div class="callout-label">미리 보기</div><p>양식을 한 번 만들어 두면, 뒤 차시에서는 Claude가 템플릿 불러오기 → 문서 생성 → PDF 변환 → 확인 → 저장까지 여러 단계를 스스로 이어서 끝냅니다. 3절의 반복 과정이 길게 늘어난 모습입니다.</p></div>
     <div class="adjust"><b>조절 구간</b> — 가입·업로드가 막힌 수강생 돕기 / 빠른 수강생은 나머지 회의록 2개도 같은 방식으로 정리하거나, "다음 회의 전까지 내가 할 일과 놓치면 안 되는 마감만 표로"처럼 더 구체적으로 시켜 결과 비교</div>
 
-    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>에이전트의 자율성 단계</h2>
+    <h2 class="sec-head" id="s8"><span class="sec-num">8</span>에이전트의 자율성 단계</h2>
     <p>자율주행차에 레벨이 있듯, 에이전트도 얼마나 스스로 움직이는지에 따라 단계가 다릅니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>단계</th><th>특징</th><th>이 과정에서</th></tr></thead>
@@ -120,7 +131,7 @@
     </table></div>
     <p>단계가 높아질수록 편하지만 <b>검수가 더 중요</b>해집니다. 오늘은 L0~L1을 맛봤습니다. 내 업무 중 "방법은 아는데 시간만 잡아먹는" 반복 작업 3개를 적고, 각각 어느 단계까지 맡길 수 있을지 상상해 보세요.</p>
 
-    <h2 class="sec-head" id="s10"><span class="sec-num">10</span>왜 지금, 왜 업무인가 — AX</h2>
+    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>왜 지금, 왜 업무인가 — AX</h2>
     <ul>
       <li><b>AX = AI Transformation</b>. 디지털 전환(DX)을 넘어 일하는 방식 자체를 AI와 함께 바꾸는 것</li>
       <li>AI가 사람을 대체하는 게 아니라 <b>사람 + AI가 한 팀</b> — 반복·단순·시간 잡아먹는 일은 에이전트에게, 판단·책임·관계·최종 결정은 사람에게</li>
@@ -128,7 +139,7 @@
       <li>이 과정의 목표: 각자의 실제 업무 하나를 에이전트와 함께 다시 설계하는 것</li>
     </ul>
 
-    <h2 class="sec-head" id="s11"><span class="sec-num">11</span>결제 — 구독과 API</h2>
+    <h2 class="sec-head" id="s10"><span class="sec-num">10</span>결제 — 구독과 API</h2>
     <p>돈을 써야 하느냐는 어느 정도의 일과 결과물을 원하느냐에 따라 다릅니다. 무료로도 시작할 수 있습니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th></th><th>구독 (claude.ai)</th><th>API</th></tr></thead>
@@ -159,7 +170,7 @@
     </ul>
     <div class="callout callout--warning"><div class="callout-label">돈·정보 주의</div><p>"API"라는 단어가 보이면 멈추기 · 자동 결제일과 갱신 주기 확인 · 달러 청구라 환율 따라 금액이 달라짐 · 회사 카드는 미리 승인 · <b>사내 기밀·고객 개인정보는 함부로 올리지 않기</b></p></div>
 
-    <h2 class="sec-head" id="s12"><span class="sec-num">12</span>자주 묻는 질문</h2>
+    <h2 class="sec-head" id="s11"><span class="sec-num">11</span>자주 묻는 질문</h2>
     <div class="table-scroll"><table>
       <thead><tr><th>질문</th><th>답</th></tr></thead>
       <tbody>
@@ -171,7 +182,7 @@
       </tbody>
     </table></div>
 
-    <h2 class="sec-head" id="s13"><span class="sec-num">13</span>안 될 때</h2>
+    <h2 class="sec-head" id="s12"><span class="sec-num">12</span>안 될 때</h2>
     <div class="table-scroll"><table>
       <thead><tr><th>증상</th><th>원인</th><th>대응</th></tr></thead>
       <tbody>
