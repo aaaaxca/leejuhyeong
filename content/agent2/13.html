@@ -1,0 +1,299 @@
+<div class="day-head"><span class="day-num">13차시</span><h3>과정 이후 — 옵시디언 · 헤르메스 · 오픈클로</h3></div>
+    <p class="goal">지금까지는 Claude 앱과 Claude Code 안에서 일했습니다. 마지막 시간은 그 바깥, 내 컴퓨터에서 직접 도는 도구 세 가지를 봅니다. 기억을 담는 그릇(옵시디언), 기억하며 크는 일꾼(헤르메스), 메신저로 부리는 상시 대기 비서(오픈클로). 셋 다 오픈소스이고 모델을 갈아 끼울 수 있습니다. 오늘 배우는 건 도구 이름이 아니라 내 지식을 어디 쌓고, 무엇을 굳히고, 어떤 권한을 줄지 고르는 감각입니다.</p>
+    <div class="tags"><span class="tag time">이론 35 · 실습 70 · 조절 15</span><span class="tag">Claude 데스크톱 앱 (Code 탭)</span><span class="tag">옵시디언 · PowerShell</span><span class="tag src">개인 노트북 (오픈클로 실습) · 텔레그램 (선택)</span></div>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>세 빈자리</a><a href="#s2"><span>2</span>옵시디언</a><a href="#s3"><span>3</span>볼트 만들기</a><a href="#s4"><span>4</span>Code 탭 연결</a><a href="#s5"><span>5</span>헤르메스</a><a href="#s6"><span>6</span>오픈클로 · 보안</a><a href="#s7"><span>7</span>오픈클로 설치</a><a href="#s8"><span>8</span>셋 비교 · 30일</a><a href="#s9"><span>9</span>정리</a></nav>
+
+    <div class="callout"><div class="callout-label">오늘의 상황</div><p>과정이 끝나면 강사도, 실습 자료도, 매주 정해진 과제도 없습니다. 혼자 남았을 때 무엇을 계속 쓸지 정해 두지 않으면 대부분 아무것도 안 하게 됩니다. 오늘은 Claude 바깥의 도구 셋을 직접 만져 보고, 내가 무엇부터 쓸지와 과정 이후 30일 계획을 정하고 끝냅니다.</p></div>
+
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>왜 이 셋인가 — 아직 안 채운 세 자리</h2>
+    <p>Agent 1 · 2에서 만든 것은 대부분 Claude 계정 안에 있습니다. 편하지만 세 군데가 비어 있습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>빈자리</th><th>지금까지는</th><th>아쉬운 점</th><th>메우는 도구</th></tr></thead>
+      <tbody>
+        <tr><td><b>기억할 그릇</b></td><td>Project 자료 · CLAUDE.md (Agent 1 04 · 08)</td><td>서비스 안에 있음. 내 파일로 쌓이지 않음</td><td>옵시디언</td></tr>
+        <tr><td><b>크는 일꾼</b></td><td>작업지시서 · 스킬 (02차시)</td><td>매번 같은 상태로 시작. 굳히는 건 내 몫</td><td>헤르메스</td></tr>
+        <tr><td><b>안 자는 손발</b></td><td>예약 작업 (03차시)</td><td>Claude 앱으로만 맡기고, 모델도 Claude로 정해짐</td><td>오픈클로</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>셋의 공통점</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>오픈소스 (MIT 라이선스)</td><td>무료로 쓰고 코드를 볼 수 있게 공개됨. 회사가 바뀌어도 남음</td></tr>
+        <tr><td>내 컴퓨터에서 돎</td><td>데이터가 내 디스크에 있음</td></tr>
+        <tr><td>모델을 갈아 끼움</td><td>Claude · GPT · 무료 모델 등. 도구와 모델이 분리돼 있음</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">셋 중 헤르메스 · 오픈클로는 PowerShell(명령어를 직접 넣는 검은 창)을 씁니다. 화면의 명령어를 그대로 복사해 붙여 넣으면 됩니다. 대신 Code 탭과 달리 실행 전에 허락을 묻지 않는 명령도 있으니, 붙여 넣기 전에 무엇을 하는 줄인지 읽습니다.</p>
+
+    <h2 class="sec-head" id="s2"><span class="sec-num">2</span>옵시디언 — 그냥 메모장, 그게 핵심</h2>
+    <p>옵시디언(Obsidian)은 내 컴퓨터에 마크다운 파일로 저장하는 노트 앱입니다. AI 도구가 아닙니다. 그런데 노트가 그냥 파일이라는 점이 AI 시대에 가장 큰 장점이 됩니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>노트의 실체</td><td>.md 파일 — 내 폴더 안의 텍스트 파일</td></tr>
+        <tr><td>노트 묶음</td><td>볼트(Vault) = 그냥 폴더 하나</td></tr>
+        <tr><td>연결</td><td>[[다른 노트]]로 링크 → 그래프로 보임</td></tr>
+        <tr><td>값</td><td>개인 · 업무용 모두 무료. 기기 간 동기화 · 웹 게시는 별도 유료</td></tr>
+        <tr><td>기기</td><td>Windows · macOS · Linux · iOS · Android</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>노션</th><th>옵시디언</th></tr></thead>
+      <tbody>
+        <tr><td>AI가 읽으려면</td><td>커넥터 연결 · 로그인</td><td>폴더를 열면 끝</td></tr>
+        <tr><td>AI가 고치려면</td><td>쓰기 권한을 줌</td><td>파일 수정과 같음</td></tr>
+        <tr><td>되돌리기</td><td>서비스의 기록 기능</td><td>git 저장 지점 그대로 (04차시)</td></tr>
+        <tr><td>서비스가 없어지면</td><td>내보내기를 해야 함</td><td>아무 일 없음 — 내 폴더에 그대로</td></tr>
+        <tr><td>협업</td><td>강함</td><td>약함 (개인용에 가까움)</td></tr>
+      </tbody>
+    </table></div>
+    <p>노션이 나쁘다는 뜻이 아닙니다. 팀이 같이 쓰는 문서는 노션, 내 머릿속을 쌓는 곳은 옵시디언처럼 나눠 쓰면 됩니다. 볼트를 Code 탭에서 열면 AI가 내 메모 전부를 읽고, 찾고, 새 노트를 쓰는 상태가 됩니다. 연동 설정이 따로 없습니다.</p>
+
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>볼트 만들기 — 노트가 파일이라는 걸 눈으로</h2>
+    <div class="practice-card">
+      <div class="practice-title">실습 A — 설치, 볼트, 노트 3장</div>
+      <ol class="num-steps">
+        <li><b>설치</b> — obsidian.md/download에서 Windows용 설치 파일을 받아 실행합니다. 관리자 권한은 필요 없습니다.</li>
+        <li><b>볼트 만들기</b> — 첫 화면에서 새 보관소(볼트) 만들기 → 위치는 <b>C:\vault</b>처럼 한글 · 공백 없는 경로. <span class="meta">나중에 명령어로 다룰 때 편합니다</span></li>
+        <li><b>한국어로</b> — 설정 → 정보 → Language에서 한국어.</li>
+        <li><b>노트 3장</b> — Ctrl + N으로 아래 세 장을 만듭니다.
+          <div class="table-scroll"><table>
+            <thead><tr><th>노트 이름</th><th>넣을 것</th></tr></thead>
+            <tbody>
+              <tr><td>업무일지 (오늘 날짜)</td><td>오늘 한 일 3줄</td></tr>
+              <tr><td>회의록 샘플</td><td>회의 내용 5줄 (참석자 · 결정사항 · 다음 할 일)</td></tr>
+              <tr><td>내 업무 규칙</td><td>02차시 작업지시서나 내 CLAUDE.md 내용</td></tr>
+            </tbody>
+          </table></div></li>
+        <li><b>링크</b> — 회의록 샘플 안에 [[내 업무 규칙]]이라고 쓰면 링크가 걸립니다. 왼쪽 그래프 보기에서 점 두 개가 이어진 게 보입니다.</li>
+        <li><b>탐색기로 확인</b> — 파일 탐색기에서 C:\vault를 열면 .md 파일 3개가 그냥 보입니다.</li>
+      </ol>
+      <p><b>확인할 것</b> — 노트가 서비스 안이 아니라 내 폴더의 파일로 있나요? 오늘의 핵심은 이 한 줄입니다.</p>
+    </div>
+    <p class="note">옵시디언 공식 명령줄 도구(CLI)도 있습니다. 1.12.7 이상 설치본에서 설정 → 일반 → 명령줄 인터페이스를 켜고 안내대로 등록합니다. 앱에 명령을 보내는 리모컨 같은 방식이라 옵시디언 앱이 실행돼 있어야 동작합니다. 오늘 실습에는 필요 없습니다.</p>
+
+    <h2 class="sec-head" id="s4"><span class="sec-num">4</span>Code 탭으로 연결 — 메모가 쌓일수록 차이가 커진다</h2>
+    <p>Claude 데스크톱 앱 → Code 탭 → Local · 수동 → 작업 폴더로 <b>C:\vault</b>. 이것으로 끝입니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 B — 읽게 하고, 쓰게 하기</div>
+      <div class="pbox"><div class="pbox-label">읽기</div><pre>이 폴더의 마크다운 노트를 전부 읽고, 각 노트가 무슨 내용인지 한 줄씩 표로 정리해 줘. 아무것도 고치지 마.</pre></div>
+      <div class="pbox"><div class="pbox-label">쓰기</div><pre>'회의록 샘플' 노트를 읽고, '결정사항'과 '다음 할 일'만 뽑아 '회의_할일.md'라는 새 노트로 만들어 줘.
+각 항목 끝에 [[회의록 샘플]] 링크를 붙여 줘. 원래 노트는 고치지 마.</pre></div>
+      <p><b>확인할 것</b> — 옵시디언으로 돌아가면 새 노트가 이미 떠 있나요? 새로고침도 필요 없습니다. 파일이니까요. 그래프 보기에서 새 노트가 회의록 샘플과 이어졌는지도 봅니다.</p>
+    </div>
+    <div class="practice-card">
+      <div class="practice-title">실습 C — 2주치 메모로 체감하기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>그린컵 볼트 자료</b> <span class="meta">· greencup_vault_practice.zip, 가상 회사 2주치 일일 메모 · 회의록 · 프로젝트 메모 17개</span></li></ul></div>
+      <ol class="num-steps">
+        <li><b>넣기</b> — 압축을 풀어 파일 전부를 C:\vault 안으로 옮깁니다. 탐색기에서 .md가 20개(기존 3 + 새 17)인지 봅니다.</li>
+        <li><b>훑기</b> — "이 폴더의 메모를 한번 쭉 살펴보고 어떤 메모들이 있는지 종류별로 알려 줘."</li>
+        <li><b>찾기</b> — 아래를 보냅니다.</li>
+      </ol>
+      <div class="pbox"><div class="pbox-label">찾아내기</div><pre>지난 2주 메모를 훑어보고, 결정됐지만 아직 실행 안 된 일을 표로 찾아 줘.
+열: 할 일 / 결정된 날 / 근거 노트 [[노트 이름]] / 실행 안 된 것으로 본 이유.
+메모에 없는 내용은 지어내지 말고, 애매하면 '확인필요'로.</pre></div>
+      <p><b>확인할 것</b> — 근거 노트 링크를 하나 눌러 정말 그 노트에 그 결정이 있는지 봅니다. 20개를 하나하나 다시 읽지 않아도 몇 초 만에 찾아냅니다. 메모가 쌓일수록 이 차이는 커집니다.</p>
+    </div>
+    <div class="callout callout--tip"><div class="callout-label">볼트 맨 위에 CLAUDE.md</div><p>파일 이름 형식 · 태그 체계 · "원본 노트는 고치지 말고 새 노트로" 같은 규칙을 볼트 맨 위 CLAUDE.md에 적어 두면 Code 탭이 매번 지킵니다. 지식 그릇과 작업 규칙이 한 폴더에 있는 상태입니다. Agent 1 08차시와 같은 방식입니다.</p></div>
+    <div class="adjust"><b>조절 구간</b> — 빠른 수강생은 "이 볼트로 이번 주 주간보고 초안을 써서 '주간보고_초안.md'로 저장해 줘. 근거 노트 링크를 문장마다 달아 줘." Agent 1 03차시에 폴더째 맡겼던 주간보고와 비교해 봅니다. 자료를 매번 모으지 않아도 이미 볼트에 있습니다.</div>
+
+    <h2 class="sec-head" id="s5"><span class="sec-num">5</span>헤르메스 — 기억하며 크는 일꾼</h2>
+    <p>헤르메스 에이전트(Hermes Agent)는 Nous Research가 만든 오픈소스 에이전트입니다. 겉모습은 Claude Code와 비슷합니다 — 대화하고, 도구를 씁니다. 차이는 기억합니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>기능</th><th>무엇</th><th>이 과정에서 닮은 것</th></tr></thead>
+      <tbody>
+        <tr><td>장기 기억</td><td>대화가 끝나도 남는 기억. 스스로 정리하고 갱신</td><td>Project 자료 · CLAUDE.md — 그런데 알아서 자람</td></tr>
+        <tr><td>스킬 자동 생성</td><td>복잡한 일을 끝내면 그 절차를 스스로 스킬로 굳혀 다음에 꺼내 씀</td><td>02차시 스킬 — 그런데 내가 안 써도 됨</td></tr>
+        <tr><td>하위 에이전트</td><td>나눠서 동시에 일하는 작은 에이전트를 띄움</td><td>12차시 에이전트 팀</td></tr>
+        <tr><td>예약 · 메신저</td><td>정해진 시간 실행, 텔레그램 · 디스코드 · 슬랙 등 연결</td><td>03차시 예약 작업</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><div class="callout-label">알아서 굳힌 스킬은 읽어 봐야 합니다</div><p>매번 타이핑 → 작업지시서 → 스킬로 올라가던 사다리를 헤르메스는 스스로 올라갑니다. 다만 사람이 쓴 것만큼 정확하지 않습니다. 02차시에 "남이 만든 스킬은 읽고 설치"라고 했죠. 에이전트가 만든 스킬도 같습니다. 생성된 스킬을 읽고 고치는 게 사람의 일입니다.</p></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 D — 설치하고 기억 시험하기</div>
+      <ol class="num-steps">
+        <li><b>PowerShell 열기</b> — 시작 메뉴에서 "PowerShell" 검색. "명령 프롬프트(cmd)"는 다른 프로그램이라 아래 명령이 먹지 않습니다.</li>
+        <li><b>설치</b>
+          <div class="pbox"><div class="pbox-label">Windows (PowerShell)</div><pre>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</pre></div>
+          <div class="pbox"><div class="pbox-label">macOS · Linux</div><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</pre></div>
+          <span class="meta">필요한 프로그램은 설치 스크립트가 알아서 받습니다. 명령어가 부담되면 공식 사이트의 Hermes Desktop 설치 파일(미리보기 버전)로 앱과 에이전트를 함께 설치해도 됩니다</span></li>
+        <li><b>창을 완전히 닫고 새로 열기</b> — 빼먹기 쉬운 단계. hermes 명령은 새 창에서만 잡힙니다.</li>
+        <li><b>모델 붙이기</b> — <code>hermes setup --portal</code> → Nous Portal에 로그인하면 API 키 없이 모델과 도구가 한 번에 잡힙니다. 이어지는 질문은 아래처럼.
+          <div class="table-scroll"><table>
+            <thead><tr><th>질문 (영어)</th><th>뜻</th><th>선택</th></tr></thead>
+            <tbody>
+              <tr><td>How would you like to set up Hermes?</td><td>설정 방식</td><td>Quick Setup (기본값, Enter)</td></tr>
+              <tr><td>Select terminal backend</td><td>명령을 어디서 실행할지</td><td>Keep current (local) (기본값)</td></tr>
+              <tr><td>Connect a messaging platform?</td><td>메신저 연결</td><td>Skip</td></tr>
+              <tr><td>Start the gateway now after install?</td><td>바로 실행</td><td>Y (기본값)</td></tr>
+              <tr><td>Start the gateway automatically on Windows login?</td><td>컴퓨터 켤 때마다 자동 실행</td><td>n</td></tr>
+              <tr><td>Help improve Hermes?</td><td>사용 데이터 수집</td><td>No thanks (자유)</td></tr>
+            </tbody>
+          </table></div>
+          <span class="meta">화면 문구와 순서는 버전에 따라 조금 다를 수 있습니다</span></li>
+        <li><b>모델 고르기</b> — 이름 뒤에 <b>:free</b>가 붙은 모델만 고릅니다.</li>
+        <li><b>실행</b> — <code>hermes --tui</code></li>
+        <li><b>기억시키기</b> — 빈칸을 내 상황으로 바꿔 보냅니다.
+          <div class="pbox"><div class="pbox-label">기억시키기</div><pre>나는 그린컵 운영팀에서 일하고, 매주 월요일에 주간 매출 보고서를 쓴다.
+그 보고서는 항상 날짜 - 매출액 - 특이사항 순서로 3줄 요약으로 쓴다. 이걸 기억해 둬.</pre></div></li>
+        <li><b>창을 닫았다 다시 열고</b> <code>hermes --tui</code> → "내 보고서 형식이 뭐라고 했지?"</li>
+      </ol>
+      <p><b>확인할 것</b> — 새 창에서도 형식을 기억하나요? 그러면 성공입니다. 막히면 <code>hermes doctor</code>로 진단합니다.</p>
+    </div>
+    <p class="note">Claude 구독이 있어도 오늘은 :free 모델만 씁니다. 다른 모델(Claude · GPT 등)을 고르면 구독과 별개로 요금이 나갈 수 있습니다.</p>
+
+    <h2 class="sec-head" id="s6"><span class="sec-num">6</span>오픈클로 — 안 자는 손발, 그리고 보안</h2>
+    <p>오픈클로(OpenClaw)는 내 PC에서 계속 도는 에이전트를 텔레그램 · 디스코드 · 슬랙 같은 메신저로 부리는 도구입니다. MIT 라이선스, 지금은 OpenClaw 재단이 관리합니다. 이름이 Clawdbot → Moltbot → OpenClaw로 바뀌었습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>부품</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>게이트웨이</td><td>내 PC에서 계속 도는 본체. 모델 · 도구 · 채널을 잇습니다</td></tr>
+        <tr><td>채널</td><td>내가 말을 거는 통로 — 텔레그램 · 디스코드 · 슬랙 · 왓츠앱 등</td></tr>
+        <tr><td>대시보드</td><td>브라우저 관리 화면 (http://127.0.0.1:18789/)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Claude 예약 작업 · 클라우드 작업</th><th>오픈클로</th></tr></thead>
+      <tbody>
+        <tr><td>어디서 도나</td><td>Anthropic 클라우드 — 컴퓨터가 꺼져 있어도 됨</td><td>내 PC — 꺼지면 멈춤</td></tr>
+        <tr><td>어떻게 부르나</td><td>Claude 앱 (휴대폰 앱 포함)</td><td>평소 쓰는 메신저</td></tr>
+        <tr><td>모델</td><td>Claude</td><td>Claude · GPT · 무료 · 로컬 모델 중 선택</td></tr>
+        <tr><td>권한 · 보안</td><td>Anthropic이 기본 장치를 둠</td><td>내가 직접 챙김</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">휴대폰에서 데스크톱 앱에 일을 맡기던 Claude의 Dispatch는 2026년 12월부터 단계적으로 종료되고 있습니다. 휴대폰에서 맡기는 일은 클라우드에서 도는 Claude 작업과 예약 작업(03차시)으로 하면 됩니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Claude 앱 · Claude Code</th><th>상주 자율 에이전트</th></tr></thead>
+      <tbody>
+        <tr><td>언제 도나</td><td>내가 시킬 때, 또는 걸어 둔 예약 시간</td><td>항상</td></tr>
+        <tr><td>누가 시키나</td><td>나</td><td>나 + 메신저로 닿은 누구든</td></tr>
+        <tr><td>사고가 나면</td><td>그 작업 안에서</td><td>내 계정 권한이 닿는 전부</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><div class="callout-label">위험 = 권한 × 자동</div><p>둘 중 하나만 크면 관리됩니다. 오픈클로는 둘 다 큽니다. 국내에서도 네이버 · 카카오 · 당근마켓이 사내 사용을 제한했습니다. 사내 PC의 에이전트가 사내 파일을 읽고 밖으로 메시지를 보낼 수 있다는 우려 때문입니다. <b>회사 PC · 사내망에는 깔지 않습니다.</b> 회사에서 쓰고 싶다면 보안팀과 먼저 이야기하는 게 순서입니다.</p></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>순서</th><th>방어 층 (공식 문서)</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>신원</td><td>누가 말을 걸 수 있나 — 페어링 · 허용 목록</td></tr>
+        <tr><td>2</td><td>범위</td><td>어디까지 할 수 있나 — 도구 정책 · 샌드박스(문제가 생겨도 밖으로 안 번지게 막아 둔 작업 공간)</td></tr>
+        <tr><td>3</td><td>모델</td><td>속을 수 있다고 가정 — 사고가 나도 피해 범위가 작게</td></tr>
+      </tbody>
+    </table></div>
+    <p>3층이 핵심입니다. "모델이 똑똑하니 괜찮겠지"가 아니라 "속을 수 있다고 치고 피해를 줄인다". 08차시 프롬프트 인젝션과 같은 생각입니다. 메일 · 웹페이지 · 첨부파일처럼 밖에서 들어온 내용에는 지시문이 숨어 있을 수 있습니다.</p>
+    <div class="practice-prep"><div class="prep-label">설치 전 체크 여섯 줄</div><ul>
+      <li><b>개인 PC인가</b> <span class="meta">· 회사 PC · 사내망이면 멈춤</span></li>
+      <li><b>게이트웨이가 loopback(내 컴퓨터 안에서만)에 묶였나</b></li>
+      <li><b>인증 토큰이 켜져 있나</b></li>
+      <li><b>파일 · 명령 실행 도구를 처음엔 꺼 뒀나</b></li>
+      <li><b>페어링 승인 없이는 아무도 못 시키나</b></li>
+      <li><b>설정 폴더(~/.openclaw/)가 나만 읽게 잠겼나</b></li>
+    </ul></div>
+
+    <h2 class="sec-head" id="s7"><span class="sec-num">7</span>오픈클로 설치 — 연결까지만 (선택 · 개인 노트북)</h2>
+    <div class="callout"><div class="callout-label">Claude 구독 연결은 조건부터 확인</div><p>Anthropic은 2026년에 외부 도구에서 Claude 구독을 쓰는 조건을 여러 번 바꿨습니다(4월 구독 한도 사용 차단 → 이후 별도 크레딧 · 추가 사용량 방식 등). 구독 계정 로그인을 외부 도구에서 쓰는 것은 이용약관상 제한도 있습니다. 실습 전에 Anthropic 도움말에서 현재 조건을 확인하고, Claude 설정 → 사용량에서 <b>추가 사용량</b>이 꺼져 있는지 봅니다. 확신이 없으면 모델 연결은 무료 모델이나 강사가 안내하는 방식으로 합니다.</p></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 E — 설치, 텔레그램 연결, 보안 점검</div>
+      <p class="note">창이 두 개입니다. 설치는 PowerShell에서 하고, 온보딩이 끝나면 오픈클로 자체 대화창(TUI)이 뜹니다. 이후 설정 · 페어링 승인 · 보안 점검은 전부 TUI 창에 입력합니다.</p>
+      <ol class="num-steps">
+        <li><b>설치</b> — 파일로 받은 뒤 따로 실행합니다 (한 줄로 바로 실행하면 충돌이 날 수 있음).
+          <div class="pbox"><div class="pbox-label">PowerShell</div><pre>iwr -useb https://openclaw.ai/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></li>
+        <li><b>실행 정책</b> — <code>openclaw --version</code>에서 "스크립트를 실행할 수 없으므로" 오류가 나면 아래를 한 번 실행하고 Y. 관리자 권한 없이 됩니다.
+          <div class="pbox"><div class="pbox-label">PowerShell</div><pre>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</pre></div></li>
+        <li><b>텔레그램 봇 만들기</b> — 텔레그램에서 @BotFather → /newbot → 표시 이름 → username(영문 · 숫자, 끝은 bot, 예: jhkim2026_bot) → 토큰을 받습니다. <span class="meta">이후 메시지는 BotFather가 아니라 내 봇에게 보냅니다. 토큰을 아는 사람은 내 봇을 조종할 수 있으니 화면 공유 · 캡처 주의. 새면 BotFather에게 /revoke</span></li>
+        <li><b>온보딩</b> — <code>openclaw onboard --install-daemon</code>. 대부분 기본값 Enter, 아래만 다르게.
+          <div class="table-scroll"><table>
+            <thead><tr><th>물어보는 것</th><th>선택</th></tr></thead>
+            <tbody>
+              <tr><td>Model/auth provider</td><td>위 안내대로 확인한 방식 (Claude라면 Anthropic, 기본값은 OpenAI)</td></tr>
+              <tr><td>Test AI access now?</td><td>Yes (바로 연결 테스트)</td></tr>
+              <tr><td>Select channel</td><td>telegram 검색 → 선택 → 받은 토큰 붙여 넣기</td></tr>
+              <tr><td>Set up administration from your own chat account?</td><td>Skip for now</td></tr>
+              <tr><td>Search provider</td><td>Skip for now</td></tr>
+              <tr><td>Install missing skill dependencies</td><td>Space로 "Skip for now"를 먼저 체크한 뒤 Enter (Enter만 누르면 막힘)</td></tr>
+              <tr><td>Setup mode</td><td>QuickStart</td></tr>
+            </tbody>
+          </table></div>
+          <span class="meta">화면 문구와 순서는 버전에 따라 다를 수 있습니다</span></li>
+        <li><b>bind 주소 확인</b> — TUI 창에 보냅니다. <span class="meta">예전 버전은 기본값이 바깥에 그대로 열리는 0.0.0.0이었던 적이 있어 눈으로 확인합니다</span>
+          <div class="pbox"><div class="pbox-label">TUI</div><pre>설정 파일에서 gateway.bind 값이 loopback인지 확인해 줘.
+아니면 loopback으로 고치고 저장한 뒤 게이트웨이를 재시작해 줘. 무엇을 바꿨는지 보여 줘.</pre></div></li>
+        <li><b>페어링 승인</b> — 내 봇에게 아무 메시지나 보내면 페어링 코드가 옵니다. TUI 창에 <code>openclaw pairing approve telegram &lt;코드&gt;</code>. <span class="meta">처음 보는 상대는 자동 차단이 기본. 토큰이 새도 승인 안 된 사람은 못 시킵니다</span></li>
+        <li><b>보안 점검</b> — 건너뛰지 않습니다. TUI 창에 <code>openclaw security audit --deep</code>. critical이 없으면 됩니다. 파일 · 명령 도구가 켜져 있다고 나오면 "파일 접근을 워크스페이스 폴더로만 제한해 줘". <span class="meta">샌드박스는 Docker가 있어야 켜집니다. 없으면 오늘은 보류하고 워크스페이스 제한만 둡니다</span></li>
+        <li><b>첫 한 줄</b> — 텔레그램에서 내 봇에게: "오늘 서울 날씨 어때? 우산 챙겨야 돼?" 또는 "5분 뒤에 '물 마실 시간'이라고 알려 줘."</li>
+        <li><b>대시보드</b> — <code>openclaw dashboard</code> → 브라우저로 http://127.0.0.1:18789/. 연결 상태 · 페어링 · 대화 기록 · 도구 권한을 클릭으로 봅니다.</li>
+      </ol>
+      <p><b>확인할 것</b> — 컴퓨터 앞에 앉지 않고 텔레그램 메시지 하나로 내 PC가 답했나요? 오늘은 여기까지가 성공선입니다. 파일 접근 · 명령 실행은 켜지 않습니다. 필요한 게 생기면 체크 여섯 줄을 다시 보고 하나씩 엽니다.</p>
+    </div>
+    <p class="note">오픈클로는 내 컴퓨터 안에서 돕니다. 절전 모드면 깨울 때까지 멈추고, 완전히 끄면 다시 켜서 로그인해야 이어집니다. 다 쓴 뒤 지우려면 TUI 창에 제거 방법을 묻고, 텔레그램 봇 토큰도 /revoke로 폐기합니다.</p>
+
+    <h2 class="sec-head" id="s8"><span class="sec-num">8</span>셋 비교 · 과정 이후 30일</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>옵시디언</th><th>헤르메스</th><th>오픈클로</th></tr></thead>
+      <tbody>
+        <tr><td>한 마디로</td><td>기억을 담는 그릇</td><td>기억하며 크는 일꾼</td><td>안 자는 손발</td></tr>
+        <tr><td>설치 난이도</td><td>낮음 (앱 설치)</td><td>중간 (명령 한 줄 · 데스크톱 앱)</td><td>높음 (채널 · 권한)</td></tr>
+        <tr><td>위험도</td><td>거의 없음</td><td>낮음</td><td>높음 — 자율 실행</td></tr>
+        <tr><td>회사 PC</td><td>문제없음</td><td>정책 확인</td><td>금지에 가까움</td></tr>
+        <tr><td>효과가 보일 때</td><td>메모가 쌓인 뒤</td><td>2~3주 쓰고 나서</td><td>첫날 바로</td></tr>
+        <tr><td>이어지는 것</td><td>Project 자료 · CLAUDE.md</td><td>작업지시서 · 스킬 · 에이전트 팀</td><td>예약 작업</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>권하는 순서</b> — 옵시디언 먼저(위험이 없고 나머지 둘의 재료가 됨) → 헤르메스 → 오픈클로는 마지막, 그것도 개인 PC에서 보안 체크를 읽은 뒤. 셋을 한 번에 깔지 않습니다. 뭐가 뭘 망가뜨렸는지 구분이 안 됩니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>기간</th><th>할 일</th><th>성공 기준</th></tr></thead>
+      <tbody>
+        <tr><td>1주차</td><td>볼트에 매일 3줄 쓰기</td><td>노트 20장</td></tr>
+        <tr><td>2주차</td><td>볼트를 Code 탭에서 열고 주간보고 초안</td><td>손으로 쓰던 시간의 절반</td></tr>
+        <tr><td>3주차</td><td>헤르메스에 내 업무 규칙 기억시키기</td><td>새 창에서도 기억함</td></tr>
+        <tr><td>4주차</td><td>01차시 후보 카드의 업무를 끝까지 자동화</td><td>남이 사용법.txt만 보고 돌릴 수 있음</td></tr>
+      </tbody>
+    </table></div>
+    <p>4주차 성공 기준이 이 과정 전체의 결론입니다. 돌아가게 만드는 것보다 남에게 넘길 수 있게 만드는 게 어렵고, 그게 진짜 자산입니다.</p>
+    <div class="practice-card">
+      <div class="practice-title">실습 F — 30일계획.md</div>
+      <p>옵시디언 볼트에 30일계획.md를 만들고 채웁니다. Code 탭에 "01차시 후보 카드를 참고해 빈칸 초안을 채워 줘"라고 시켜도 됩니다. 마지막 판단은 내가 합니다.</p>
+      <div class="pbox"><div class="pbox-label">30일계획.md</div><pre># 과정 이후 30일
+
+## 자동화할 업무 1순위
+- 업무:
+- 지금 걸리는 시간:
+- 목표 시간:
+
+## 주차별
+- 1주차: 볼트에 매일 3줄 (목표 노트 20장)
+- 2주차: 볼트에서 Code 탭으로 [______] 초안 만들기
+- 3주차: 헤르메스에 내 업무 규칙 기억시키기
+- 4주차: [______] 자동화 + 사용법.txt 쓰기
+
+## 안 할 것
+- 회사 PC에 오픈클로 설치
+- 한 번에 셋 다 세팅
+- 완벽하게 만든 뒤 시작하기</pre></div>
+      <p><b>확인할 것</b> — '안 할 것'이 채워졌나요? 계획의 절반입니다. 특히 마지막 줄 — 대부분은 완벽주의 때문에 시작을 못 합니다.</p>
+    </div>
+
+    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>정리 · 자주 묻는 질문 · 안 될 때</h2>
+    <div class="callout"><div class="callout-label">한 줄 요약</div><p>모델은 계속 바뀝니다. 안 바뀌는 건 내 지식을 어디 쌓고(옵시디언), 무엇을 굳혀 두고(헤르메스 · 스킬), 어떤 권한을 줄 것인가(오픈클로)입니다. 읽기는 자동, 내보내기는 사람. 이 원칙은 Claude 바깥에서도 그대로입니다.</p></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>질문</th><th>답</th></tr></thead>
+      <tbody>
+        <tr><td>노션을 쓰고 있는데 옮겨야 하나요?</td><td>아닙니다. 팀과 같이 쓰는 건 노션, 내 메모 · 기록은 옵시디언처럼 나눠 쓰면 됩니다.</td></tr>
+        <tr><td>옵시디언 메모를 휴대폰에서도 보려면?</td><td>공식 동기화(유료)나, 볼트 폴더를 클라우드 드라이브에 두는 방법이 있습니다. 회사 자료는 회사 규정을 먼저 봅니다.</td></tr>
+        <tr><td>헤르메스와 Claude Code 중 뭘 쓰나요?</td><td>회사 업무 · 파일 작업은 이 과정에서 익힌 Claude Code, 개인 실험 · 다른 모델 써 보기는 헤르메스. 둘 다 같은 볼트를 열 수 있습니다.</td></tr>
+        <tr><td>오픈클로를 회사에서 쓰고 싶어요</td><td>보안팀과 먼저 이야기합니다. 개인적으로 판단해 설치하지 않습니다.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>증상</th><th>원인</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td>Code 탭에서 볼트가 안 보임</td><td>실행 환경이 Cloud</td><td>Local로 바꾸고 C:\vault 선택</td></tr>
+        <tr><td>새 노트가 옵시디언에 안 보임</td><td>다른 폴더에 저장됨</td><td>"방금 만든 파일의 전체 경로를 알려 줘"</td></tr>
+        <tr><td>hermes 명령을 못 찾음</td><td>설치 뒤 창을 다시 안 엶</td><td>PowerShell을 완전히 닫고 새로 열기</td></tr>
+        <tr><td>헤르메스가 기억을 못 함</td><td>"기억해 둬"를 안 함 · 다른 프로필</td><td>"기억해 둬"를 명시, <code>hermes doctor</code></td></tr>
+        <tr><td>"스크립트를 실행할 수 없으므로"</td><td>Windows 실행 정책</td><td>7절 실행 정책 명령</td></tr>
+        <tr><td>봇이 답이 없음</td><td>BotFather에게 보냄 · 페어링 전 · PC 절전</td><td>내 봇 username으로 검색, 페어링 승인, PC 깨우기</td></tr>
+        <tr><td>예상 못 한 요금</td><td>유료 모델 · 추가 사용량</td><td>:free 모델 확인, Claude 설정 → 사용량에서 추가 사용량 끄기</td></tr>
+      </tbody>
+    </table></div>
+    <div class="out"><b>오늘 결과물</b> — C:\vault 볼트(노트 3장 + 회의_할일.md + 그린컵 메모 17개), 결정됐지만 실행 안 된 일 표, 헤르메스 기억 시험 결과, (선택) 텔레그램으로 답하는 오픈클로와 보안 점검 결과, 30일계획.md<br>과정 이후 · 1주차는 볼트에 매일 3줄</div>
