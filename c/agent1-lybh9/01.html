@@ -367,21 +367,33 @@
     <div class="practice-card">
       <div class="practice-title">실습 B — Claude 무료 가입</div>
       <p><b>① claude.ai 접속</b> → <b>② 이메일 또는 Google 계정으로 가입</b> (카드 등록 없음) → <b>③ 언어를 한국어로, 화면 둘러보기</b>. 오늘은 무료 계정이면 충분합니다.</p>
+      <a class="files-btn" href="../../guides/claude-signup.html" target="_blank" rel="noopener" style="margin:4px 0 16px">가입 화면 순서대로 보기 →</a>
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>이메일 또는 Google 계정</b> <span class="meta">· 인증 메일이 안 오면 스팸함 확인</span></li></ul></div>
     </div>
 
     <h2 class="sec-head" id="s7"><span class="sec-num">7</span>회의록 정리해 보기</h2>
     <p>챗봇과 에이전트의 차이, 에이전트의 반복 과정을 손으로 느껴 봅니다.</p>
+    <style>.qa-box{display:grid;grid-template-columns:96px 1fr;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:10px 0 6px;font-size:14px}.qa-k{padding:10px 14px;color:var(--c-wip);font-size:13px;font-weight:600}.qa-v{padding:10px 14px;color:var(--sub);line-height:1.7}.qa-box .qa-k:nth-of-type(n+2),.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:1px solid var(--line)}.qa-in{color:var(--ink)}@media(max-width:600px){.qa-box{grid-template-columns:1fr}.qa-k{padding-bottom:0}.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:0}}</style>
     <div class="practice-card">
       <div class="practice-title">실습 C — 방법을 받을까, 결과물을 받을까</div>
-      <p><b>① 챗봇처럼</b>: "회의록 양식 하나 만들어 줘. 항목은 일시·참석자·안건·결정사항·할 일." → 이건 방법일까요, 결과물일까요?<br>
-      <b>② 에이전트에게</b>: 회의록 파일 하나를 끌어다 올리고 "이 회의 메모를 위 양식에 맞춰 정리해 줘. 특히 할 일은 담당자와 마감을 표로 뽑아 줘."<br>
-      <b>③ 이어서 묻기</b>: "이 회의에서 내가 챙겨야 할 일만 따로 뽑아 줘", "다음 회의 안건도 제안해 줘"<br>
-      <b>④ 비교 실험</b>: 새 대화에서 파일도 양식도 없이 "회의록 정리해 줘"만 입력. Claude가 무엇을 되묻는지 봅니다 — <b>맥락을 줘야 한다</b>는 다음 차시 주제가 여기서 나옵니다.</p>
-      <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>실습 회의록 3개</b> <span class="meta">· 마케팅 정기회의 / 신제품 킥오프 / 주간 업무공유 — 강사가 당일 배부</span></li></ul></div>
+      <div class="practice-prep"><div class="prep-label">준비물 · 강사가 당일 배부</div><ul>
+        <li><b>meeting1_marketing.txt</b> <span class="meta">· 마케팅 정기회의 메모</span></li>
+        <li><b>meeting2_kickoff.txt</b> <span class="meta">· 신제품 킥오프 미팅 메모</span></li>
+        <li><b>meeting3_weekly.txt</b> <span class="meta">· 주간 업무공유 스탠드업 메모</span></li>
+      </ul></div>
+      <ol class="num-steps">
+        <li><b>챗봇처럼 — 양식부터 받기</b><br>새 대화에 입력합니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">회의록 양식 하나 만들어 줘. 항목은 일시 · 참석자 · 안건 · 결정사항 · 할 일.</div><div class="qa-k">확인할 것</div><div class="qa-v">이건 방법을 받은 걸까요, 결과물을 받은 걸까요?</div></div></li>
+        <li><b>에이전트에게 — 진짜 일 시키기</b><br>같은 대화에 회의록 파일 하나를 끌어다 올리고 입력합니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">이 회의 메모를 위 양식에 맞춰 깔끔하게 정리해 줘. 특히 '할 일'은 담당자와 마감을 표로 뽑아 줘.</div><div class="qa-k">확인할 것</div><div class="qa-v">Claude가 파일을 직접 읽고, 어수선한 메모를 표까지 갖춘 회의록으로 끝냈는지. 이게 에이전트가 일을 끝내는 모습입니다</div></div></li>
+        <li><b>대화로 이어 가기</b>
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">이 회의에서 내가 챙겨야 할 일만 따로 뽑아 줘.</div><div class="qa-k">더 해 보기</div><div class="qa-v">"다음 회의 안건도 제안해 줘"처럼 계속 물어도 됩니다</div></div></li>
+        <li><b>비교 — 맥락 없이 시키기 (선택)</b><br>새 대화를 열고 파일도 양식도 없이 입력합니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">회의록 정리해 줘</div><div class="qa-k">확인할 것</div><div class="qa-v">Claude가 무엇을 되묻는지. 내용을 어떻게 줄지, 어떻게 정리할지 질문이 돌아옵니다. 맥락이 없으니까요 — 다음 차시 주제가 바로 이것입니다</div></div></li>
+      </ol>
     </div>
-    <div class="callout"><div class="callout-label">팁</div><p>AI에게 간략하게 시켜도 잘 처리합니다. 다만 회사마다 회의록에 들어가야 할 항목이 다르니, 그 부분은 꼭 분명히 알려 주세요.</p></div>
-    <div class="callout"><div class="callout-label">미리 보기</div><p>양식을 한 번 만들어 두면, 뒤 차시에서는 Claude가 템플릿 불러오기 → 문서 생성 → PDF 변환 → 확인 → 저장까지 여러 단계를 스스로 이어서 끝냅니다. 3절의 반복 과정이 길게 늘어난 모습입니다.</p></div>
+    <div class="callout callout--tip"><div class="callout-label">팁</div><p>간략하게 시켜도 잘 처리합니다. 다만 회사마다 회의록에 꼭 들어가야 할 항목이 다르니, 그 부분은 분명히 알려 줍니다.</p></div>
+    <div class="callout"><div class="callout-label">미리 보기</div><p>양식을 한 번 만들어 두면, 뒤 차시에서는 Claude가 템플릿 불러오기 → 문서 만들기 → PDF 변환 → 확인 → 저장까지 여러 단계를 스스로 이어서 끝냅니다. 3절의 반복 과정이 길게 늘어난 모습입니다.</p></div>
     <div class="adjust"><b>조절 구간</b> — 가입·업로드가 막힌 수강생 돕기 / 빠른 수강생은 나머지 회의록 2개도 같은 방식으로 정리하거나, "다음 회의 전까지 내가 할 일과 놓치면 안 되는 마감만 표로"처럼 더 구체적으로 시켜 결과 비교</div>
 
     <h2 class="sec-head" id="s8"><span class="sec-num">8</span>에이전트의 자율성 단계</h2>
@@ -391,9 +403,9 @@
       <tbody>
         <tr><td>L0 — 그냥 챗봇</td><td>묻고 답만. 도구 없음</td><td>실습 C ① 양식만 받기</td></tr>
         <tr><td>L1 — 한 번 도구 사용</td><td>파일 하나 읽고 결과 하나</td><td>실습 C ② 회의록 정리</td></tr>
-        <tr><td>L2 — 여러 단계 스스로</td><td>계획 세우고 여러 도구를 순서대로</td><td>AI Agent 1 대부분의 차시</td></tr>
-        <tr><td>L3 — 폴더·과제 단위로 맡기기</td><td>통째로 맡기면 알아서 다단계 수행</td><td>Cowork (AI Agent 2)</td></tr>
-        <tr><td>L4 — 도구로 만들어 재사용</td><td>반복 작업을 도구로 만들어 계속 실행</td><td>Claude Code (AI Agent 2)</td></tr>
+        <tr><td>L2 — 여러 단계 스스로</td><td>계획 세우고 여러 도구를 순서대로</td><td>02차시 이후 대부분의 실습</td></tr>
+        <tr><td>L3 — 폴더·과제 단위로 맡기기</td><td>통째로 맡기면 알아서 다단계 수행</td><td>Cowork — 02차시(웹) · 03차시(폴더째 맡기기)</td></tr>
+        <tr><td>L4 — 도구로 만들어 재사용</td><td>반복 작업을 도구로 만들어 계속 실행</td><td>Claude Code — 08차시 입문, AI Agent 2에서 실전</td></tr>
       </tbody>
     </table></div>
     <p>단계가 높아질수록 편하지만 <b>검수가 더 중요</b>해집니다. 오늘은 L0~L1을 맛봤습니다. 내 업무 중 "방법은 아는데 시간만 잡아먹는" 반복 작업 3개를 적고, 각각 어느 단계까지 맡길 수 있을지 상상해 보세요.</p>
@@ -417,25 +429,38 @@
         <tr><td>이 과정</td><td>이것만 씀</td><td>안 씀</td></tr>
       </tbody>
     </table></div>
+    <h3 style="font-family:'Noto Serif KR',serif;font-weight:500;font-size:20px;color:var(--ink);margin:36px 0 2px;padding-left:12px;border-left:2px solid var(--c-wip)">토큰이 뭐길래</h3>
+    <p style="margin:0 0 14px;padding-left:14px;font-size:13.5px;color:var(--sub)">API가 무서운 이유</p>
+    <ul>
+      <li><b>토큰</b>은 AI가 글을 읽고 쓸 때의 처리 단위(글자 · 단어 조각)입니다. AI에게 시키고 결과를 받는 모든 것이 토큰 단위로 돌아갑니다.</li>
+      <li>구독은 쓸 수 있는 양이 정해져 있어, 낸 금액 안에서만 씁니다.</li>
+      <li>API는 <b>토큰만큼 돈을 받습니다.</b> 많이 주고받을수록 토큰이 쌓이고 그만큼 청구됩니다. 문제는 <b>얼마 나올지 미리 가늠하기 어렵다</b>는 점입니다. 개발 지식 없이 API를 만지면 요금 폭탄을 맞기 쉽습니다.</li>
+    </ul>
     <div class="table-scroll"><table>
       <thead><tr><th>플랜</th><th>가격 (대략)</th><th>누구에게</th></tr></thead>
       <tbody>
         <tr><td>무료</td><td>$0</td><td>맛보기. 한도가 작아 2시간 실습엔 금방 막힘</td></tr>
-        <tr><td>Pro</td><td>월 $20 수준</td><td>입문 실습 권장. 이 과정엔 충분</td></tr>
-        <tr><td>Max</td><td>월 $100~</td><td>Claude Code를 많이 돌리는 헤비 유저. 입문 필수 아님</td></tr>
+        <tr><td>Pro</td><td>월 $20 + 부가세 = $22</td><td>입문 실습 권장. 이 과정엔 충분</td></tr>
+        <tr><td>Max · Ultra</td><td>월 $110~ (부가세 포함)</td><td>Claude Code를 많이 돌리는 헤비 유저. 입문 필수 아님</td></tr>
       </tbody>
     </table></div>
-    <p><b>토큰</b>은 AI가 글을 읽고 쓰는 처리 단위(글자·단어 조각)입니다. 구독은 정해진 한도 안에서만 쓰지만, API는 토큰만큼 돈이 나가고 얼마 나올지 가늠하기 어렵습니다. 개발 지식 없이 API를 만지면 요금 폭탄을 맞기 쉬운 이유입니다.</p>
     <div class="practice-card">
       <div class="practice-title">실습 D — Pro 구독 신청 (선택)</div>
-      <p><b>① 왼쪽 아래 프로필</b> → <b>② 플랜 업그레이드</b> → <b>③ Pro 선택, 월간/연간 고르기</b> → <b>④ 이름·국가·주소 입력</b> → <b>⑤ 카드 정보 입력, 약관 동의 후 구독</b>. API 키 없이 바로 씁니다.</p>
+      <p><b>① 왼쪽 아래 내 이름</b> → <b>② 플랜 업그레이드</b> → <b>③ Pro, 매월 선택</b> → <b>④ 청구 정보 입력</b> → <b>⑤ 카드 입력, 금액 확인 후 구독하기</b>. API 키 없이 바로 씁니다.</p>
+      <a class="files-btn" href="../../guides/claude-pro.html" target="_blank" rel="noopener" style="margin:4px 0 16px">결제 화면 순서대로 보기 →</a>
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>해외 결제 가능한 카드</b> <span class="meta">· 비자·마스터 등, 달러로 청구 — 오늘 안 해도 <b>02차시 전까지는 꼭</b> — 02차시부터 Cowork를 씁니다</span></li></ul></div>
     </div>
     <ul>
       <li>Pro 사용 한도는 일정 시간(현재 5시간) 단위로 초기화됩니다. 정책은 바뀔 수 있으니 결제 전 최신 안내 확인</li>
       <li>Pro에는 Claude Code, Cowork 등 이 과정의 핵심 기능이 포함됩니다</li>
     </ul>
-    <div class="callout callout--warning"><div class="callout-label">돈·정보 주의</div><p>"API"라는 단어가 보이면 멈추기 · 자동 결제일과 갱신 주기 확인 · 달러 청구라 환율 따라 금액이 달라짐 · 회사 카드는 미리 승인 · <b>사내 기밀·고객 개인정보는 함부로 올리지 않기</b></p></div>
+    <div class="callout callout--warning"><div class="callout-label">주의할 점 — 돈 · 정보 함정</div><ol>
+      <li><b>"API"라는 단어가 보이면 멈춥니다.</b> 우리는 구독만 씁니다. API는 쓴 만큼 따로 청구됩니다.</li>
+      <li><b>유료는 자동 결제</b>입니다. 결제일과 갱신 주기를 꼭 확인합니다.</li>
+      <li><b>달러로 청구</b>됩니다. Pro는 부가세 포함 $22이고, 원화 금액은 환율과 해외 결제 수수료에 따라 달라집니다.</li>
+      <li><b>회사 카드 · 예산</b>은 미리 승인받고 씁니다.</li>
+      <li><b>사내 기밀 · 고객 개인정보</b>는 아무 생각 없이 올리지 않습니다. 실습은 가상 회사 자료로 합니다.</li>
+    </ol></div>
 
     <h2 class="sec-head" id="s11"><span class="sec-num">11</span>자주 묻는 질문</h2>
     <div class="table-scroll"><table>
