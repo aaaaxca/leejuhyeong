@@ -1,11 +1,11 @@
 <div class="day-head"><span class="day-num">02차시</span><h3>지시 설계</h3></div>
-    <p class="goal">프롬프트 과정에서 배운 재료를 업무 자료에 맞게 6가지 요소로 다시 정리합니다. 그린컵 실습 자료로 지시문을 한 단계씩 쌓아 보고, 마지막에는 웹에서 Cowork에 일을 맡겨, 같은 지시가 결과를 파일로 만들어 주는 것까지 확인합니다.</p>
+    <p class="goal">프롬프트 과정에서 배운 재료를 업무 자료에 맞게 기본 4요소와 제약 · 출력 형식, 모두 6가지 요소로 다시 정리합니다. 그린컵 실습 자료로 지시문을 한 단계씩 쌓아 보고, 마지막에는 웹에서 Cowork에 일을 맡겨, 같은 지시가 결과를 파일로 만들어 주는 것까지 확인합니다.</p>
     <div class="tags"><span class="tag time">이론 50 · 실습 50 · 조절 20</span><span class="tag">Claude (PC)</span><span class="tag">Pro 이상 요금제</span><span class="tag src">그린컵 실습 자료 (강사 배부)</span></div>
-    <nav class="sec-nav"><a href="#s1"><span>1</span>6가지 요소</a><a href="#s2"><span>2</span>지시문 쌓기</a><a href="#s3"><span>3</span>제약</a><a href="#s4"><span>4</span>자료 종합</a><a href="#s5"><span>5</span>출력 형식</a><a href="#s6"><span>6</span>대화로 키우기</a><a href="#s7"><span>7</span>Cowork</a><a href="#s8"><span>8</span>숨은 함정</a><a href="#s9"><span>9</span>지시문 저장</a><a href="#s10"><span>10</span>정리</a></nav>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>기본 4요소</a><a href="#s2"><span>2</span>지시문 쌓기</a><a href="#s3"><span>3</span>제약</a><a href="#s4"><span>4</span>자료 종합</a><a href="#s5"><span>5</span>출력 형식</a><a href="#s6"><span>6</span>대화로 키우기</a><a href="#s7"><span>7</span>Cowork</a><a href="#s8"><span>8</span>숨은 함정</a><a href="#s9"><span>9</span>지시문 저장</a><a href="#s10"><span>10</span>정리</a></nav>
 
     <div class="callout"><div class="callout-label">오늘의 가상 상황</div><p>어제 신난 김에 Claude에게 "보고서 좀 써 줘"라고 했더니 뻔하고 엉뚱한 글이 나왔습니다. 옆자리 동료는 같은 Claude로 멀쩡한 결과를 뽑던데요. Claude가 부족한 걸까요, 내 지시가 부족한 걸까요? 거의 항상 지시입니다. 똑같은 AI라도 어떻게 시키느냐에 따라 결과가 크게 달라집니다.</p></div>
 
-    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>업무용 지시의 6가지 요소</h2>
+    <h2 class="sec-head" id="s1"><span class="sec-num">1</span>업무용 지시의 기본 4요소</h2>
     <p>프롬프트 과정의 5가지 재료를 업무에 맞게 다시 묶습니다.</p>
     <p>Claude는 오늘 처음 출근한 <b>유능한 신입</b>과 같습니다. 일은 잘하는데 회사가 어떤 곳인지, 누가 읽는지, 어떤 톤을 원하는지 말해 주지 않으면 헛다리를 짚습니다. 말해 주지 않은 칸은 <b>가장 평균적인 답</b>으로 채웁니다. 정보를 좁혀 줄수록 평균에서 벗어나 내게 맞는 답으로 옮겨 옵니다.</p>
     <div class="table-scroll"><table>
@@ -15,11 +15,9 @@
         <tr><td><b>② 역할</b></td><td>누구 입장에서 쓸지</td><td>"너는 친절한 CS 담당자야"</td><td>역할 주기</td></tr>
         <tr><td><b>③ 형식</b></td><td>결과의 모양 · 길이 · 톤</td><td>"표로, 3문장 이내, 존댓말로"</td><td>제약 일부</td></tr>
         <tr><td><b>④ 예시</b></td><td>원하는 샘플</td><td>"지난번 공지 같은 말투로"</td><td>—</td></tr>
-        <tr><td><b>⑤ 제약</b></td><td>하지 말아야 할 것</td><td>"자료에 없으면 지어내지 마"</td><td>제약</td></tr>
-        <tr><td><b>⑥ 출력 형식</b></td><td>다른 곳에 그대로 붙일 구조</td><td>"|할 일|담당|마감| 표로만"</td><td>출력 형식</td></tr>
       </tbody>
     </table></div>
-    <p>업무에서는 <b>입력 데이터</b>가 대부분 첨부 파일이나 폴더로 들어옵니다. 그래서 오늘은 "자료를 어떻게 읽고 무엇을 거를지"를 정하는 <b>제약</b>을 특히 길게 다룹니다.</p>
+    <p>업무 자료를 다룰 때는 여기에 두 가지가 더 붙습니다 — <b>⑤ 제약</b>(3절), <b>⑥ 출력 형식</b>(5절). 업무에서는 <b>입력 데이터</b>가 대부분 첨부 파일이나 폴더로 들어오기 때문에, "자료를 어떻게 읽고 무엇을 거를지"를 정하는 제약을 특히 길게 다룹니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>시작 전에 짚는 오해</th><th>실제로는</th></tr></thead>
       <tbody>
@@ -28,6 +26,8 @@
         <tr><td>한 번 말하면 끝까지 기억하겠지</td><td>대화가 길어지면 초반 지시를 놓칠 때가 있습니다. "지금까지 요구사항을 요약해 줘"로 확인하는 습관이 도움이 됩니다.</td></tr>
       </tbody>
     </table></div>
+
+    <div class="callout"><div class="callout-label"><span style="color:#e0b84a;font-size:17px;font-weight:800;margin-right:8px;font-family:system-ui,sans-serif">?</span>다른 AI(ChatGPT · Gemini 등)에서도 통하나요?</div><p>네. 오늘 배우는 요소들은 특정 AI의 기능이 아니라 <b>AI와 소통하는 방식</b> 자체입니다.</p></div>
 
     <h2 class="sec-head" id="s2"><span class="sec-num">2</span>지시문 한 단계씩 쌓기</h2>
     <p>그린컵의 사무실 이전 공지를 4요소로 키워 봅니다. 이 지시문은 4절에서 실제 자료를 붙여 완성합니다.</p>
@@ -61,8 +61,10 @@
       </tbody>
     </table></div>
     <p>차이는 Claude가 아니라 지시에서 납니다. 그중 <b>맥락</b>이 들인 품에 비해 효과가 가장 큽니다.</p>
+    <div class="callout"><div class="callout-label"><span style="color:#e0b84a;font-size:17px;font-weight:800;margin-right:8px;font-family:system-ui,sans-serif">?</span>왜 매번 다시 설명해야 하나</div><p>사람 신입은 한 번 알려 주면 기억하지만, AI는 새 대화를 열면 <b>앞에서 준 업무 맥락을 다 챙겨 오지 않습니다.</b> 기억 기능이 있어도 공지의 날짜 · 대상 · 말투 같은 세부 규칙까지 매번 정확히 가져온다고 기대하면 안 됩니다. 이 반복이 지겨워질 즈음이 <b>Project</b>(04차시)가 필요해지는 순간입니다. 오늘은 "왜 매번 말해야 하는지"만 이해하고 넘어갑니다.</p></div>
 
     <h2 class="sec-head" id="s3"><span class="sec-num">3</span>제약 — AI의 실수를 잡는 한 줄</h2>
+    <p class="note">⑤번째 요소 — 하지 말아야 할 것</p>
     <p>실전에서는 제약 한 줄이 결과를 가르는 경우가 많습니다.</p>
     <p>거친 회의 메모를 "회의록 정리해 줘"로만 시키면, 아직 정하지 않은 할인율(10%냐 15%냐)이 확정 업무와 뒤섞여 나옵니다. 아래처럼 한 줄을 더하면 할 일은 표로, 할인율은 '미결'로 따로 빠집니다.</p>
     <div class="pbox"><div class="pbox-label">4요소 + 사실성 제약</div><pre>너는 그린컵 마케팅팀 담당자야. 메모를 바탕으로 7월 회의록을 정리해 줘.
@@ -115,6 +117,7 @@
     <div class="adjust"><b>조절 구간</b> — 빠른 수강생은 신제품 '접이식 실리콘컵' SNS 문구 3개를 예시 없이 한 번, "오늘 한 잔, 텀블러로 바꿔 볼까요?" 같은 예시를 넣고 한 번 시켜 비교</div>
 
     <h2 class="sec-head" id="s5"><span class="sec-num">5</span>출력 형식 — 구조를 못 박기</h2>
+    <p class="note">⑥번째 요소 — 다른 곳에 그대로 붙일 구조</p>
     <p>열 이름, 순서, 금지사항까지 정하면 엑셀·노션에 그대로 붙습니다.</p>
     <div class="pbox"><div class="pbox-label">표로만 받기</div><pre>출력은 이 형식으로만:
 | 할 일 | 담당 | 마감 |
@@ -251,7 +254,7 @@
     </table></div>
     <div class="practice-card">
       <div class="practice-title">실습 F — 내 업종 버전 만들기</div>
-      <p>여섯 칸에 하나씩 답을 적으면 그대로 지시문이 됩니다. 아래 예시를 참고해 내 업무로 하나 만들어 보세요.</p>
+      <p>오늘 배운 여섯 요소(기본 4요소 + 제약 + 출력 형식)가 처음으로 다 모입니다. 여섯 칸에 하나씩 답을 적으면 그대로 지시문이 됩니다. 아래 예시를 참고해 내 업무로 하나 만들어 보세요.</p>
       <div class="table-scroll"><table>
         <thead><tr><th>요소</th><th>예시 — 학원 총무팀</th></tr></thead>
         <tbody>
