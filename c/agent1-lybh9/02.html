@@ -294,21 +294,23 @@
 
     <h2 class="sec-head" id="s2"><span class="sec-num">2</span>지시문 한 단계씩 쌓기</h2>
     <p>그린컵의 사무실 이전 공지를 4요소로 키워 봅니다. 이 지시문은 4절에서 실제 자료를 붙여 완성합니다.</p>
+    <style>.qa-box{display:grid;grid-template-columns:96px 1fr;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:10px 0 6px;font-size:14px}.qa-k{padding:10px 14px;color:var(--c-wip);font-size:13px;font-weight:600}.qa-v{padding:10px 14px;color:var(--sub);line-height:1.7}.qa-box .qa-k:nth-of-type(n+2),.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:1px solid var(--line)}.qa-in{color:var(--ink)}@media(max-width:600px){.qa-box{grid-template-columns:1fr}.qa-k{padding-bottom:0}.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:0}}</style>
     <div class="practice-card">
       <div class="practice-title">실습 A — 사무실 이전 공지, 맥락 → 역할 → 형식 → 예시</div>
       <ol class="num-steps">
-        <li><b>맥락</b> — 새 대화 두 개를 엽니다. A에는 "사무실 이전 공지 써 줘", B에는 아래 문장을 넣고 비교합니다.
-          <div class="pbox"><div class="pbox-label">맥락을 넣은 지시</div><pre>그린컵이 다음 주 월요일에 강남에서 판교로 사무실을 이전한다는 걸 전 직원에게 알리는 공지야.</pre></div>
-          <span class="meta">확인할 것 · A에서 두루뭉술했던 부분이 B 문장에 이미 들어 있는지</span></li>
-        <li><b>역할</b> — B 대화에서 앞에 한 줄을 붙여 다시 시킵니다.
-          <div class="pbox"><div class="pbox-label">역할 추가</div><pre>너는 그린컵 총무팀 담당자다. 다음 주 월요일에 강남에서 판교로 사무실을 이전한다는 걸 전 직원에게 알리는 공지야.</pre></div>
-          <span class="meta">확인할 것 · 어미와 표현이 더 사무적으로 바뀌었는지</span></li>
-        <li><b>형식</b> — 이어서 입력합니다.
-          <div class="pbox"><div class="pbox-label">형식 추가</div><pre>표로 정리해 줘: 이전일 / 새 주소 / 문의처, 세 줄만.</pre></div>
-          <span class="meta">확인할 것 · 문단이 아니라 정확히 3행짜리 표로 나오는지</span></li>
-        <li><b>예시</b> — 느낌을 말로 설명하기 어려우면 샘플 하나를 보여 줍니다.
-          <div class="pbox"><div class="pbox-label">예시 추가</div><pre>지난번 공지는 이런 톤이었어: "이번 주 금요일까지 각자 자리 정리 부탁드려요!" 이 느낌으로 공지를 다시 써 줘.</pre></div>
-          <span class="meta">확인할 것 · 말투와 어미가 예시와 비슷해졌는지</span></li>
+        <li><b>맥락 — 가장 효과 큰 한 방</b><br>새 대화 두 개를 엽니다. A에는 "사무실 이전 공지 써 줘", B에는 아래 문장을 넣고 비교합니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">그린컵이 다음 주 월요일에 강남에서 판교로 사무실을 이전한다는 걸 전 직원에게 알리는 공지야.</div><div class="qa-k">확인할 것</div><div class="qa-v">A에서 두루뭉술했던 부분이 B 문장에 이미 들어 있는지</div></div>
+          </li>
+        <li><b>역할 — AI에게 모자를 씌워라</b><br>B 대화에서 앞에 한 줄을 붙여 다시 시킵니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">너는 그린컵 총무팀 담당자다. 다음 주 월요일에 강남에서 판교로 사무실을 이전한다는 걸 전 직원에게 알리는 공지야.</div><div class="qa-k">확인할 것</div><div class="qa-v">어미와 표현이 더 사무적으로 바뀌었는지</div></div>
+          </li>
+        <li><b>형식 — 결과의 ‘모양’을 정해 줘라</b><br>이어서 입력합니다.
+          <div class="qa-box"><div class="qa-k">입력</div><div class="qa-v qa-in">표로 정리해 줘: | 항목 | 내용 |, 이전일 · 새 주소 · 문의처 세 줄만.</div><div class="qa-k">확인할 것</div><div class="qa-v">문단이 아니라 정확히 3행짜리 표로 나오는지</div></div>
+      <p class="note"><code>|</code>는 표의 칸막이입니다(세로 막대, Shift + ₩ 키). 머리글을 이 기호로 그려 주면 칸이 그대로 나옵니다.</p>
+          </li>
+        <li><b>예시 — 백 마디 설명보다 샘플 하나</b><br>느낌을 말로 설명하기 어려우면 샘플 하나를 보여 줍니다.
+          <div class="qa-box"><div class="qa-k">입력 (완성)</div><div class="qa-v qa-in">지난번 공지는 이런 톤이었어: "이번 주 금요일까지 각자 자리 정리 부탁드려요 &#x1F331;" 이 느낌으로 공지를 다시 써 줘.</div><div class="qa-k">확인할 것</div><div class="qa-v">결과물의 말투(이모지 사용, 어미)가 예시 톤과 비슷해졌는지</div></div>
+          </li>
       </ol>
     </div>
     <div class="table-scroll"><table>
@@ -380,6 +382,7 @@
     <div class="pbox"><div class="pbox-label">표로만 받기</div><pre>출력은 이 형식으로만:
 | 할 일 | 담당 | 마감 |
 표 말고 다른 설명은 쓰지 마.</pre></div>
+    <p class="note"><code>|</code>는 표의 칸막이입니다(세로 막대, Shift + ₩ 키). 머리글을 이 기호로 직접 그려 주면 칸 이름과 순서가 정확히 그대로 나옵니다. 2절 형식 단계에서 쓴 <code>| 항목 | 내용 |</code>도 같은 방법입니다. 출력 형식에서는 여기에 "표 말고 다른 설명은 쓰지 마"처럼 금지사항까지 붙여 다른 곳에 그대로 붙일 수 있게 만듭니다.</p>
     <p>다른 도구나 자동화로 바로 넘길 결과라면 JSON처럼 구조를 정확히 정해야 오류가 나지 않습니다. 이 내용은 MCP 차시에서 다시 다룹니다.</p>
     <div class="practice-card">
       <div class="practice-title">실습 D — 회의 슬라이드를 회의록으로</div>
@@ -430,7 +433,11 @@
 
     <h2 class="sec-head" id="s7"><span class="sec-num">7</span>같은 지시를 Cowork에 맡기기</h2>
     <p>답을 받는 대신 일을 맡기고, 결과를 파일로 받습니다.</p>
-    <p>지금까지는 대화로 답을 받았습니다. <b>Cowork</b>는 할 일을 맡기면 Claude가 여러 단계를 스스로 이어서 처리하고, 결과물을 <b>파일</b>로 만들어 주는 방식입니다. 작업은 클라우드에서 돌아가서, 맡겨 두고 다른 일을 하다 와도 됩니다. 오늘 배운 지시 설계는 그대로 쓰이고, 달라지는 것은 <b>결과를 받는 방식</b>입니다.</p>
+    <div class="duo-cards">
+  <div class="duo-card"><div class="duo-title">대화</div><p>묻고 답을 받습니다. 결과는 대화창에 글로 나오고, 옮기고 다듬는 건 내가 합니다.</p><p class="duo-note">지금까지 해 온 방식</p></div>
+  <div class="duo-card"><div class="duo-title">Cowork</div><p>할 일을 맡기면 Claude가 여러 단계를 스스로 이어서 처리하고, 결과물을 파일로 만들어 줍니다. 클라우드에서 돌아가서 맡겨 두고 다른 일을 하다 와도 됩니다.</p><p class="duo-note">결과를 파일로 받음</p></div>
+</div>
+    <p>오늘 배운 지시 설계는 그대로 쓰이고, 달라지는 것은 <b>결과를 받는 방식</b>입니다.</p>
     <p class="note">새 Claude 화면에서는 'Cowork'라는 버튼이 따로 없고, 대화창에 결과물을 말하면 Claude가 알아서 맡아 처리합니다. 화면에서 이름은 사라지는 중이지만, 이 과정에서는 이렇게 <b>일을 통째로 맡기는 방식</b>을 계속 'Cowork'라고 부릅니다.</p>
     <div class="table-scroll"><table>
       <thead><tr><th></th><th>대화로 묻기</th><th>Cowork에 맡기기</th></tr></thead>
