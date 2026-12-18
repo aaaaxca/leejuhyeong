@@ -1,7 +1,7 @@
 <div class="day-head"><span class="day-num">05차시</span><h3>보고서</h3></div>
-    <p class="goal">매주 30분 걸리던 주간보고를 5분으로 줄입니다. 초안 → 교정 → 형식 → 검수 → 톤 조절 순서로 Claude와 글쓰기를 나누고, 숫자 사고 4가지를 직접 걸러 낸 뒤, 보고서를 템플릿과 마스터 프롬프트로 굳혀 매주 돌아가는 루틴으로 만듭니다.</p>
-    <div class="tags"><span class="tag time">이론 40 · 실습 65 · 조절 15</span><span class="tag">Claude (PC)</span><span class="tag">04차시 그린컵 Project</span><span class="tag src">주간 매출 엑셀 · 보고서 자료 3종 · 워크시트</span></div>
-    <nav class="sec-nav"><a href="#s1"><span>1</span>재료 세팅</a><a href="#s2"><span>2</span>초안</a><a href="#s3"><span>3</span>구조 · 교정</a><a href="#s4"><span>4</span>형식</a><a href="#s5"><span>5</span>숫자 검수</a><a href="#s6"><span>6</span>독자별 톤</a><a href="#s7"><span>7</span>템플릿</a><a href="#s8"><span>8</span>5분 루틴</a><a href="#s9"><span>9</span>정리</a></nav>
+    <p class="goal">매주 30분 걸리던 주간보고를 5분으로 줄입니다. 초안 → 교정 → 형식 → 검수 → 톤 조절 순서로 Claude와 글쓰기를 나누고, 숫자 사고 4가지를 직접 걸러 낸 뒤, 보고서를 템플릿과 마스터 프롬프트로 굳혀 매주 돌아가는 루틴으로 만듭니다. 마지막에는 그 루틴을 Code 탭의 "보고서 직원"에게 넘겨, 한 줄로 부르는 것까지 맛봅니다.</p>
+    <div class="tags"><span class="tag time">이론 40 · 실습 65 · 조절 15</span><span class="tag">Claude (PC)</span><span class="tag">Claude 데스크톱 앱 (Code 탭)</span><span class="tag">04차시 그린컵 Project</span><span class="tag src">주간 매출 엑셀 · 보고서 자료 3종 · 워크시트</span></div>
+    <nav class="sec-nav"><a href="#s1"><span>1</span>재료 세팅</a><a href="#s2"><span>2</span>초안</a><a href="#s3"><span>3</span>구조 · 교정</a><a href="#s4"><span>4</span>형식</a><a href="#s5"><span>5</span>숫자 검수</a><a href="#s6"><span>6</span>독자별 톤</a><a href="#s7"><span>7</span>템플릿</a><a href="#s8"><span>8</span>5분 루틴</a><a href="#s9"><span>9</span>보고서 직원</a><a href="#s10"><span>10</span>정리</a></nav>
 
     <div class="callout"><div class="callout-label">오늘의 가상 상황</div><p>매주 금요일, 엑셀에서 숫자를 뽑고 지난주 형식을 복사하고 문장을 다듬느라 30분이 사라집니다. 내용은 매주 거의 같은데요. 오늘 이걸 5분으로 줄이고, 보고서 하나로 팀 공유 메일 · 메신저 요약 · 경영진 한 줄까지 함께 뽑습니다.</p></div>
 
@@ -226,7 +226,50 @@
     </table></div>
     <div class="adjust"><b>조절 구간</b> — 빠른 수강생은 보고서를 6개 항목(결론 위치 · 숫자 근거 · 사실/추정 구분 · 독자 적합 · 다음 액션 · 바로 쓸 수 있나)으로 0~2점씩 채점시키고, 1점 이하 항목만 고쳐 달라고 하기. 10점 이상이면 그대로 보내도 됩니다.</div>
 
-    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>정리 · 자주 묻는 질문 · 안 될 때</h2>
+<style>.qa-box{display:grid;grid-template-columns:96px 1fr;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:10px 0 6px;font-size:14px}.qa-k{padding:10px 14px;color:var(--c-wip);font-size:13px;font-weight:600}.qa-v{padding:10px 14px;color:var(--sub);line-height:1.7}.qa-box .qa-k:nth-of-type(n+2),.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:1px solid var(--line)}.qa-in{color:var(--ink)}@media(max-width:600px){.qa-box{grid-template-columns:1fr}.qa-k{padding-bottom:0}.qa-box .qa-k:nth-of-type(n+2)+.qa-v{border-top:0}}</style>
+    <h2 class="sec-head" id="s9"><span class="sec-num">9</span>보고서 직원 만들기 — 루틴을 맡기기</h2>
+    <p>8절의 루틴은 여전히 사람이 돌립니다. 매주 새 대화를 열고, 엑셀을 첨부하고, 마스터 프롬프트를 붙여 넣습니다. 이 세 가지를 직원에게 넘기면 사람에게 남는 건 <b>"이번 주 보고서 만들어 줘" 한 줄과 검수</b>뿐입니다.</p>
+    <div class="duo-cards">
+  <div class="duo-card"><div class="duo-title">5분 루틴 (8절)</div><p>매주 새 대화를 열고 엑셀 첨부 + 마스터 프롬프트 붙여 넣기. 규칙은 <b>내 메모장</b>에 있습니다.</p><p class="duo-note">사람이 매번 준비</p></div>
+  <div class="duo-card"><div class="duo-title">보고서 직원 (9절)</div><p>폴더 하나에 템플릿 · 데이터 · <b>직무기술서(CLAUDE.md)</b>를 둡니다. 폴더를 열면 직원이 규칙부터 읽고 일을 시작합니다.</p><p class="duo-note">사람은 한 줄 + 검수</p></div>
+</div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>사람이 하던 일</th><th>직원에게는</th></tr></thead>
+      <tbody>
+        <tr><td>마스터 프롬프트 붙여 넣기</td><td>CLAUDE.md — 폴더를 열 때마다 자동으로 읽는 직무기술서</td></tr>
+        <tr><td>템플릿 찾아 올리기</td><td>폴더 안 <code>템플릿/</code>에 상주</td></tr>
+        <tr><td>이번 주 엑셀 첨부</td><td>폴더 안 <code>데이터/</code>에 파일만 넣어 두기</td></tr>
+        <tr><td>지난 보고서 참고</td><td>폴더 안 <code>보고서/</code>에 쌓임 — 다음 주 "전주 대비"의 근거</td></tr>
+        <tr><td>숫자 검수</td><td><b>사람</b> — 이건 넘기지 않습니다</td></tr>
+      </tbody>
+    </table></div>
+    <div class="practice-card">
+      <div class="practice-title">실습 K — 보고서 직원 채용하기</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>weekly_sales.xlsx</b> <span class="meta">· 오늘 쓴 매출 엑셀</span></li><li><b>주간보고_템플릿.docx</b> <span class="meta">· 실습 I에서 만든 것</span></li><li><b>내 버전 마스터 프롬프트</b> <span class="meta">· 워크시트 E</span></li></ul></div>
+      <ol class="num-steps">
+        <li><b>사무실 차리기</b> — 바탕화면에 <code>보고서직원</code> 폴더를 만들고 안에 <code>데이터</code> · <code>템플릿</code> · <code>보고서</code> 세 폴더를 만듭니다. 엑셀은 데이터에, 템플릿은 템플릿에 넣습니다.</li>
+        <li><b>Code 탭 열기</b> — 데스크톱 앱 사이드바 <b>Code</b> → 실행 환경 <b>Local</b> · 권한 <b>수동</b> → 작업 폴더로 <code>보고서직원</code>을 고릅니다.</li>
+        <li><b>직무기술서 쓰게 하기</b> — 마스터 프롬프트를 그대로 붙이지 말고, 직원 규칙으로 옮겨 달라고 합니다.
+          <div class="pbox"><div class="pbox-label">채용 지시</div><pre>너는 오늘부터 이 폴더의 주간보고 담당 직원이야.
+아래 내 마스터 프롬프트를 이 폴더의 CLAUDE.md로 옮겨 적어 줘. 폴더 규칙도 같이 적어:
+- 데이터/ 에서 가장 최근 엑셀을 읽는다. 시트는 일별매출 · 전주실적을 모두 본다.
+- 템플릿/ 의 템플릿에서 [대괄호]만 채운다.
+- 결과는 보고서/주간보고_[주차].md로 저장한다. 원본 파일은 고치거나 지우지 않는다.
+- 끝나면 핵심 숫자 검수표를 화면에 보여 주고, 내 확인을 기다린다.
+
+(여기에 워크시트 E의 마스터 프롬프트를 붙여 넣기)</pre></div>
+          <div class="qa-box"><div class="qa-k">확인할 것</div><div class="qa-v">폴더에 CLAUDE.md가 생겼는지, 메모장으로 열어 규칙이 다 들어갔는지</div></div></li>
+        <li><b>새 대화에서 한 줄로 부르기</b> — Code 탭에서 새 대화를 열고 같은 폴더를 고릅니다. 규칙은 다시 말하지 않습니다.
+          <div class="pbox"><div class="pbox-label">한 줄</div><pre>이번 주 보고서 만들어 줘.</pre></div>
+          <span class="meta">파일을 만들 때마다 허락을 묻습니다. 한 줄 설명을 읽고 허락하세요.</span></li>
+        <li><b>검수는 사람</b> — 검수표에서 <b>총매출 18,627,000원 / 전주 대비 +26.1%</b> 두 개만 엑셀과 맞춰 봅니다. 틀리면 그 부분만 고쳐 달라고 하고, 같은 실수가 반복되면 CLAUDE.md에 규칙 한 줄을 더하게 합니다.</li>
+      </ol>
+      <p class="note">결과를 .md로 받는 이유: Code 탭은 내 PC에서 돌아가서, Word 파일을 바로 만들려면 PC 환경에 따라 추가 준비가 필요할 수 있습니다. 내용이 확정되면 Word 변환은 Cowork에 맡기는 게 편합니다.</p>
+    </div>
+    <div class="callout callout--tip"><div class="callout-label">직원은 실수를 기억해야 직원입니다</div><p>"지난번에 고친 걸 또 틀린다"면 대화로만 고친 것입니다. 고친 내용을 CLAUDE.md에 한 줄로 남기게 하면, 다음 주에는 처음부터 그 규칙대로 일합니다. 8절의 "1주차 20분 → 3주차 5분"이 사람이 아니라 직원 쪽에 쌓이는 셈입니다.</p></div>
+    <p class="note">Claude Code는 08차시에서 제대로 배웁니다. 오늘은 "루틴 → 직원"으로 넘어가는 감만 잡습니다.</p>
+
+    <h2 class="sec-head" id="s10"><span class="sec-num">10</span>정리 · 자주 묻는 질문 · 안 될 때</h2>
     <div class="callout"><div class="callout-label">한 줄 요약</div><p>글쓰기를 <b>초안 · 교정 · 형식 · 검수 · 톤</b>으로 쪼갭니다. 숫자 사고 4가지 중 <b>상관을 인과로</b>가 가장 조용하고 위험합니다. 검수를 통과한 보고서만 재활용하고, <b>템플릿 + 마스터 프롬프트</b>로 굳히면 매주 5분입니다.</p></div>
     <div class="table-scroll"><table>
       <thead><tr><th>질문</th><th>답</th></tr></thead>
@@ -248,4 +291,4 @@
       </tbody>
     </table></div>
 
-    <div class="out"><b>오늘 결과물</b> — 검수를 통과한 주간보고_6월3주.docx, 독자별 공유문구.md, 주간보고_템플릿.docx(Project에 교체), 내 버전 마스터 프롬프트(워크시트 E)<br>다음 차시 준비 · 보고서 파일을 꼭 남겨 두세요. 06차시에서 메일과 캘린더로 내보냅니다.</div>
+    <div class="out"><b>오늘 결과물</b> — 검수를 통과한 주간보고_6월3주.docx, 독자별 공유문구.md, 주간보고_템플릿.docx(Project에 교체), 내 버전 마스터 프롬프트(워크시트 E), 보고서직원 폴더와 CLAUDE.md<br>다음 차시 준비 · 보고서 파일을 꼭 남겨 두세요. 06차시에서 메일과 캘린더로 내보냅니다.</div>
