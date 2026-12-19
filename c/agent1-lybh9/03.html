@@ -288,33 +288,6 @@
       </tbody>
     </table></div>
     <p>"매주 한다"는 것만으로는 갈리지 않습니다. 갈림길은 <b>매주 반복되는 게 무엇이냐</b>입니다. 문서 작성 · 파일 정리 · 자료 취합이 반복되면 Cowork, 숫자 집계 · 형식 변환이 반복되면 Claude Code입니다. Claude에게 매번 계산을 시키면 같은 질문에도 조금씩 다르게 답할 수 있지만, 계산을 프로그램으로 만들어 두면 같은 파일에 늘 같은 결과가 나옵니다.</p>
-    <div class="practice-card">
-      <div class="practice-title">실습 A — 주간보고를 단계로 나눠 도구 배정하기</div>
-      <p>새 대화에서 아래 프롬프트를 그대로 입력합니다.</p>
-      <div class="pbox"><div class="pbox-label">도구 배정</div><pre>내 업무는 '주간보고 작성'이야.
-업무 설명: 매주 금요일, 팀원들의 회의메모·메신저·메일을 모아 팀장님께 올릴 주간보고를 쓴다. 채널별 실적 숫자도 넣는다.
-이 업무를 4~6개 단계로 나누고, 각 단계를 [사람 / 대화 / Cowork / Claude Code] 중 무엇으로 하면 좋을지 표로 정리해 줘.
-배정 기준:
-- 판단·대화가 핵심 → 대화
-- 파일 뭉치를 통째로 맡기고 결과만 받기 → Cowork
-- 매주 똑같은 숫자 계산·형식 변환 → Claude Code
-- 최종 판단·승인·외부 발송 → 사람
-'매주 반복된다'는 이유만으로 Claude Code에 넣지 말고, 반복되는 게 문서·파일 정리인지 숫자 계산인지로 갈라 줘.
-열: 단계 / 담당 / 배정 이유 한 줄
-설명에 없는 부분은 지어내지 말고 나에게 물어봐.</pre></div>
-      <div class="table-scroll"><table>
-        <thead><tr><th>단계 (실행 예)</th><th>담당</th></tr></thead>
-        <tbody>
-          <tr><td>1. 원자료 모으기</td><td>사람</td></tr>
-          <tr><td>2. 원자료 정리 · 요약</td><td>Cowork</td></tr>
-          <tr><td>3. 채널별 실적 계산</td><td>Claude Code</td></tr>
-          <tr><td>4. 보고할 내용 고르기 · 강조점 정하기</td><td>대화</td></tr>
-          <tr><td>5. 양식에 맞춰 초안 조립</td><td>Cowork</td></tr>
-          <tr><td>6. 최종 검토 · 승인 · 제출</td><td>사람</td></tr>
-        </tbody>
-      </table></div>
-      <p><b>확인할 것</b> — 단계 수와 이름은 달라도 됩니다. 마지막이 사람인지, 숫자 계산만 Claude Code로 갔는지, 정리 · 조립은 Cowork이고 판단은 대화로 갈렸는지만 봅니다.</p>
-    </div>
     <div class="table-scroll"><table>
       <thead><tr><th>이렇게 고르면</th><th>생기는 일</th></tr></thead>
       <tbody>
@@ -348,12 +321,12 @@
     </table></div>
     <p class="note">화면 구성은 업데이트마다 바뀝니다. 버튼을 못 찾겠으면 앱 안에서 "내 컴퓨터 폴더를 연결해서 작업하려면 어디서 시작해?"라고 물어보세요.</p>
 
-    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>실습 A 표대로 주간보고 만들기</h2>
+    <h2 class="sec-head" id="s3"><span class="sec-num">3</span>폴더째 맡겨 주간보고 만들기</h2>
     <p>한 대화창 안에서 맡기기와 대화를 오가고, 처음과 끝은 사람이 맡습니다.</p>
     <div class="practice-card">
-      <div class="practice-title">실습 B — 메모 폴더 → 주간보고 초안</div>
-      <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>이번 주 메모 폴더</b> <span class="meta">· weekly_report_memos.zip, 회의메모 · 카톡 캡처 · 메일 등 4개</span></li><li><b>Claude 데스크톱 앱</b> <span class="meta">· 없으면 1번에서 설치</span></li></ul></div>
-      <p>강사 화면을 보며 다 같이 진행합니다. 새 대화에서 시작해 한 대화에서 이어 갑니다.</p>
+      <div class="practice-title">실습 A — 메모 폴더 → 주간보고 초안</div>
+      <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>이번 주 메모 폴더</b> <span class="meta">· weekly_report_memos.zip, 회의메모 · 카톡 캡처 · 메일 등 4개</span></li></ul></div>
+      <p>새 대화에서 시작해 한 대화에서 이어 갑니다.</p>
       <ol class="num-steps">
         <li><b>앱 설치와 자료 모으기 · 사람</b> — claude.ai/download 에서 데스크톱 앱을 설치하고 쓰던 계정으로 로그인합니다. zip을 바탕화면의 새 폴더 <code>주간보고연습</code>에 풉니다. 자료를 한 폴더에 모으는 것까지가 사람 몫입니다.</li>
         <li><b>폴더 연결</b> — 새 대화 → 입력칸 옆 <b>+</b> → 폴더 추가로 <code>주간보고연습</code>을 연결합니다. 허락 창의 경로 끝이 <code>Desktop\주간보고연습</code>인지 확인하고 허용합니다. 아래 체크박스는 체크하지 않습니다. 어떤 폴더를 여는지 매번 확인하는 습관입니다.
@@ -407,9 +380,9 @@
     <h2 class="sec-head" id="s5"><span class="sec-num">5</span>일하는 흐름 — 계획 → 실행 → 보고</h2>
     <p>가장 중요한 개입 지점은 실행이 끝난 뒤가 아니라 계획 단계입니다.</p>
     <div class="practice-card">
-      <div class="practice-title">실습 C — 영수증 뭉치 → 경비 보고서</div>
+      <div class="practice-title">실습 B — 영수증 뭉치 → 경비 보고서</div>
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>팝업스토어 영수증 뭉치</b> <span class="meta">· popup_receipts.zip, 영수증 17 + 정산 규정 + 이미정산 메모</span></li></ul></div>
-      <p>영수증 17장을 정리해 팀장님께 정산을 올려야 합니다. 회사 정산 규정은 폴더 안 <code>안내_읽어주세요.txt</code>에 있습니다. 새 대화에서 시작해 실습 D까지 한 대화에서 이어 갑니다.</p>
+      <p>영수증 17장을 정리해 팀장님께 정산을 올려야 합니다. 회사 정산 규정은 폴더 안 <code>안내_읽어주세요.txt</code>에 있습니다. 새 대화에서 시작해 실습 C까지 한 대화에서 이어 갑니다.</p>
       <ol class="num-steps">
         <li><b>폴더 준비</b> — zip을 새 폴더 <code>경비정리연습</code>에 풀고, 새 대화에서 그 폴더를 연결합니다.</li>
         <li><b>과제문 초안 직접 써 보기 (3분)</b> — 시키기 전에 내가 맡긴다면 뭐라고 할지 먼저 씁니다. 안내 파일과 <code>이미정산_메모.txt</code>를 1분만 훑고, 메모장에 세 줄로 답합니다. <b>받고 싶은 결과물</b>은? <b>규칙</b>은? <b>애매할 때</b>는?
@@ -437,7 +410,7 @@
     </table></div>
     <p>과제문 끝의 "계획을 먼저 보여 주고 내 확인을 받아"가 Claude를 계획 단계에서 멈춰 세우는 문장입니다. 화면의 계획에서 세 가지를 봅니다. <b>읽겠다는 파일 목록</b>이 예상과 맞는지, <b>규칙을 확인하는 단계</b>가 있는지, <b>만들겠다는 결과물</b>이 요청과 같은지.</p>
     <div class="practice-card">
-      <div class="practice-title">실습 C 이어서 — 계획 확인하고 진행하기</div>
+      <div class="practice-title">실습 B 이어서 — 계획 확인하고 진행하기</div>
       <ol class="num-steps">
         <li><b>계획 확인</b> — 안내 파일을 먼저 읽는 단계와 이미정산 메모를 확인하는 단계가 있으면 진행시킵니다. 없으면 진행하지 말고 과제문을 고쳐 다시 시킵니다.</li>
         <li><b>진행하고 질문에 답하기</b> — "좋아, 진행해"라고 답합니다. 도중에 물어보면 '이번 건'이 아니라 <b>규칙</b>으로 답하세요.</li>
@@ -473,7 +446,7 @@
       </tbody>
     </table></div>
     <div class="practice-card">
-      <div class="practice-title">실습 D — 경비 보고서 검수하고 이어서 부탁하기</div>
+      <div class="practice-title">실습 C — 경비 보고서 검수하고 이어서 부탁하기</div>
       <ol class="num-steps">
         <li><b>3층위로 직접 검수</b> — 탐색기에서 결과 파일을 직접 엽니다.
           <span class="meta">형식 · 파일 3개가 요청한 이름으로 생겼나<br>누락 · 확인필요.txt에 회식비 · 개인차량 주유 · 개인계정 쿠팡 주문 · 스태프 감사 선물 · 금액이 흐린 영수증, 5개가 다 있나<br>맞물림 · 확인필요로 뺀 항목이 합계에서도 빠졌나<br>제외 · 0615_택시영수증(15,800원)이 확인필요가 아니라 아예 빠졌나<br>숫자 · 중복(GS25 생수)이 한 번만 들어갔나, 식비 1인 15,000원 한도 처리가 맞나</span></li>
@@ -500,9 +473,9 @@
     </table></div>
     <div class="callout"><div class="callout-label">실제로 일어나는 사고</div><p>한 팀원이 복사본을 건너뛰고 원본 계약서 폴더를 그대로 맡겼습니다. "파일명을 정리해 줘"가 원본 파일명을 전부 바꿔 버렸고, 어떤 파일이 어떤 계약서였는지 팀 전체가 한참을 헤맸습니다.</p></div>
     <p>정리 · 변환형에는 두 가지가 꼭 필요합니다. 맡기기 전에 폴더를 한 번 더 복사해 둔 <b>백업</b>, 그리고 판단할 근거가 없는 파일은 이름을 바꾸지 말고 목록으로만 알려 달라는 "<b>모르면 건드리지 마</b>"입니다. 지우는 일은 절대 맡기지 않습니다.</p>
-    <p>조립형에는 다른 함정이 있습니다. 분류형은 틀리면 눈에 보이지만, 조립형은 그럴듯한 문서 한 장이라 틀린 게 안 보입니다. 그래서 "어느 자료를 썼는지 <b>출처</b>를 남겨 줘"를 꼭 넣습니다. 실습 B에서 출처를 붙이게 한 이유입니다.</p>
+    <p>조립형에는 다른 함정이 있습니다. 분류형은 틀리면 눈에 보이지만, 조립형은 그럴듯한 문서 한 장이라 틀린 게 안 보입니다. 그래서 "어느 자료를 썼는지 <b>출처</b>를 남겨 줘"를 꼭 넣습니다. 실습 A에서 출처를 붙이게 한 이유입니다.</p>
     <div class="practice-card">
-      <div class="practice-title">실습 E — 엉망인 회의자료 파일명 정리</div>
+      <div class="practice-title">실습 D — 엉망인 회의자료 파일명 정리</div>
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>회의자료 폴더</b> <span class="meta">· messy_meeting_files.zip, 15개 파일 (날짜 형식 제각각, 날짜 없는 파일 3개, 중복 1쌍)</span></li></ul></div>
       <ol class="num-steps">
         <li><b>백업 만들고 연결</b> — zip을 <code>회의자료정리연습</code>에 풀고, 그 폴더를 한 번 더 복사해 <code>회의자료정리연습_백업</code>을 만듭니다. 새 대화에서 <code>회의자료정리연습</code>만 연결합니다. 백업은 연결하지 않습니다.</li>
@@ -529,8 +502,8 @@
 원본 파일은 이름을 바꾸거나 지우지 마. 이 폴더 안에서만 작업해.
 시작 전에 계획을 먼저 보여 주고 내 확인을 받아.</pre></div>
     <div class="practice-card">
-      <div class="practice-title">실습 F — 내 업무라면</div>
-      <p>실습 A 프롬프트의 첫 두 줄에 내 업무 이름과 설명을 넣어 다시 돌리고, Cowork로 나온 단계 하나를 고릅니다. 마땅한 업무가 없으면 "정리해야 하는데 미루고 있는 폴더" 하나를 떠올립니다(영수증, 시안, 회의 자료, 다운로드 폴더). 분류형 · 조립형 · 정리형 중 무엇인지 판별하고, 마스터 프롬프트로 과제문 한 문단을 씁니다. <b>결과물 이름까지</b> 정하는 게 핵심입니다. 실제로 맡길 땐 폴더 5분 정리를 하고 <b>복사본</b>을 연결합니다.</p>
+      <div class="practice-title">실습 E — 내 업무라면</div>
+      <p>내 업무 중 <b>파일 뭉치를 맡기고 결과만 받으면 되는 일</b> 하나를 고릅니다(1절 판별 질문으로 Cowork에 맞는지 확인). 마땅한 업무가 없으면 "정리해야 하는데 미루고 있는 폴더" 하나를 떠올립니다(영수증, 시안, 회의 자료, 다운로드 폴더). 분류형 · 조립형 · 정리형 중 무엇인지 판별하고, 마스터 프롬프트로 과제문 한 문단을 씁니다. <b>결과물 이름까지</b> 정하는 게 핵심입니다. 실제로 맡길 땐 폴더 5분 정리를 하고 <b>복사본</b>을 연결합니다.</p>
     </div>
     <p>마음에 드는 과제문은 메모장에 저장해 두세요. 규칙 부분은 아예 폴더의 <code>안내_읽어주세요.txt</code>로 넣어 두면 과제문이 한두 줄로 줄어듭니다. 매번 쓰는 회사 배경과 규칙을 한 번만 저장하는 방법은 다음 차시 Project에서 배웁니다.</p>
     <div class="adjust"><b>조절 구간</b> — 빠른 수강생은 onboarding_materials.zip(사내 문서 13개, 근무정책 · IT안내 신구 버전 혼재)으로 "신규입사자 3명 각각의 온보딩 문서를 만들어 줘. 정책은 최신 것만 쓰고 출처를 맨 아래 남겨 줘"를 맡기고, 구버전이 섞이지 않았는지 검수하기</div>
