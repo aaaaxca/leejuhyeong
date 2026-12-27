@@ -284,8 +284,8 @@
     <div class="practice-card">
       <div class="practice-title">실습 B — 내 메일함을 자료로 쓰기 (읽기)</div>
       <p>그린컵 Project 안에서 새 대화를 엽니다. 지금 연결한 건 진짜 내 메일함이라, 대괄호에는 내 실제 일의 단어를 넣으세요.</p>
-      <div class="pbox"><div class="pbox-label">읽기 두 가지</div><pre>내 메일함에서 지난 2주간 받은 메일 중, 처리해야 하는데 놓친 게 있는지 찾아 줘. 있으면 출처 메일 제목과 함께 정리해 줘.
-최근 메일에서 [내 업무 키워드]가 언급된 걸 찾아서, 반복되는 문제가 있는지 짚어 줘.</pre></div>
+      <details class="toggle"><summary>읽기 두 가지 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">읽기 두 가지</div><pre>내 메일함에서 지난 2주간 받은 메일 중, 처리해야 하는데 놓친 게 있는지 찾아 줘. 있으면 출처 메일 제목과 함께 정리해 줘.
+최근 메일에서 [내 업무 키워드]가 언급된 걸 찾아서, 반복되는 문제가 있는지 짚어 줘.</pre></div></details>
       <p><b>확인할 것</b> — 근거(출처 메일 제목)를 확인할 수 있나요? "없습니다"가 나와도 성공입니다. 없는 걸 그럴듯하게 지어내면 그게 사고입니다.</p>
     </div>
     <div class="practice-card">
@@ -293,11 +293,11 @@
       <p>커넥터에는 예약 발송 기능이 없습니다. <b>초안은 AI, 예약은 Gmail, 확인은 사람</b>이 나눠 맡습니다.</p>
       <ol class="num-steps">
         <li><b>초안 만들기</b> — 05차시 주간보고 파일을 첨부하고:
-          <div class="pbox"><div class="pbox-label">초안 저장</div><pre>첨부한 주간보고서를 바탕으로, 내 주소로 보내는 메일 초안을 Gmail에 저장해 줘.
+          <details class="toggle"><summary>초안 저장 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">초안 저장</div><pre>첨부한 주간보고서를 바탕으로, 내 주소로 보내는 메일 초안을 Gmail에 저장해 줘.
 - 받는 사람: [내 실제 주소]
 - 제목: [월요일 브리핑] 6월 3주차 실적 — 매출 +26%
 - 본문: 검수를 통과한 핵심 요약 3줄 + 이번 주 챙길 일 3가지
-- 톤: 월요일 아침의 내가 30초 만에 읽고 바로 움직일 수 있게, 담백하게</pre></div></li>
+- 톤: 월요일 아침의 내가 30초 만에 읽고 바로 움직일 수 있게, 담백하게</pre></div></details></li>
         <li><b>Gmail에서 확인하고 예약</b> — 임시보관함에서 초안을 찾아 한 번 읽습니다(이게 게이트). 보내기 옆 화살표 → 예약 발송 → 월요일 오전 8시.</li>
         <li><b>확인</b> — 월요일 아침 메일함에 브리핑이 와 있으면 성공입니다. 데이터 → 보고서 → 검수 → 요약 메일 → 예약 발송, 처음으로 화면 밖으로 나갔습니다.</li>
       </ol>
@@ -310,9 +310,9 @@
       <ol class="num-steps">
         <li><b>캘린더 연결</b> — 설정 → 커넥터 → <b>Google Calendar</b>. Gmail과 같은 개인 계정으로 로그인합니다.</li>
         <li><b>목록 먼저 받기</b>
-          <div class="pbox"><div class="pbox-label">일정 만들기 전 목록</div><pre>이 보고서의 '이슈 및 다음 주 계획' 항목을 내 구글 캘린더 일정으로 만들어 줘.
+          <details class="toggle"><summary>일정 만들기 전 목록 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">일정 만들기 전 목록</div><pre>이 보고서의 '이슈 및 다음 주 계획' 항목을 내 구글 캘린더 일정으로 만들어 줘.
 각 항목마다 적당한 요일에 30분씩, 제목 앞에 [주간보고] 를 붙여서.
-만들기 전에 어떤 일정을 언제 만들지 목록으로 먼저 보여 줘.</pre></div></li>
+만들기 전에 어떤 일정을 언제 만들지 목록으로 먼저 보여 줘.</pre></div></details></li>
         <li><b>골라내기</b> — "방금 목록에서 [확인필요]가 남아 있는 항목은 빼고, 이번 주에 내가 실제로 착수할 일만 캘린더에 만들어 줘." <span class="meta">실제 업무에선 "내 이름이 담당인 것만, 담당자 미정은 손대지 말고"</span></li>
       </ol>
     </div>
@@ -332,10 +332,10 @@
     <div class="practice-card">
       <div class="practice-title">실습 E — 거절 + 역제안</div>
       <p>그린컵 Project 안에서 새 대화를 열고 받은 메일 3종 파일을 첨부합니다. Project 안에서 하면 브랜드 톤과 정책(배송 · 쿠폰)이 자동으로 반영됩니다.</p>
-      <div class="pbox"><div class="pbox-label">거절 + 역제안</div><pre>첨부한 첫 번째 메일(단가 20% 인하 요구)에 답장을 써 줘.
+      <details class="toggle"><summary>거절 + 역제안 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">거절 + 역제안</div><pre>첨부한 첫 번째 메일(단가 20% 인하 요구)에 답장을 써 줘.
 우리 내부 한도는 10%야. 5% 할인 + 무료배송 + 각인 서비스로 역제안해 줘.
 구조는 감사 → 명확한 거절 → 이유는 '내부 기준'까지만 → 대안.
-타사 견적 언급에는 휘둘리지 말고, 우리 강점(품질·A/S)을 한 줄 넣어 줘.</pre></div>
+타사 견적 언급에는 휘둘리지 말고, 우리 강점(품질·A/S)을 한 줄 넣어 줘.</pre></div></details>
       <p><b>확인할 것</b> — 거절이 명확한가요? "어려울 것 같습니다"처럼 흐리면 상대가 또 묻습니다. 거절 이유에 없는 수치를 지어내지 않았나요?</p>
     </div>
     <div class="table-scroll"><table>
@@ -349,18 +349,18 @@
     <p>어디까지 쓸지 지정하지 않으면 AI가 <b>없는 이유를 지어냅니다.</b> 공개 수준을 정하고, 그걸 지시문에 상한선으로 적으세요.</p>
     <div class="practice-card">
       <div class="practice-title">실습 F — 사과 + 보상</div>
-      <div class="pbox"><div class="pbox-label">사과</div><pre>두 번째 메일(배송 지연 컴플레인)에 답장. 우리 잘못이 맞아(택배사 지연 + CS 응대 미흡).
+      <details class="toggle"><summary>사과 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">사과</div><pre>두 번째 메일(배송 지연 컴플레인)에 답장. 우리 잘못이 맞아(택배사 지연 + CS 응대 미흡).
 구조는 인정 → 원인 짧게 → 보상(전액 환불 또는 재배송 선택 + 3,000원 쿠폰) → 재발 방지 한 줄.
-과한 저자세는 피하고, 변명처럼 안 들리게.</pre></div>
+과한 저자세는 피하고, 변명처럼 안 들리게.</pre></div></details>
       <p><b>확인할 것</b> — "죄송합니다"가 3번 넘으면 오히려 무성의해 보입니다. "사과는 앞에 한 번만"으로 고쳐 보세요. 선물 날짜가 지났다는 고객의 진짜 손해를 언급했나요? 한 지시 = 한 개선으로 봅니다.</p>
     </div>
     <div class="practice-card">
       <div class="practice-title">실습 G — 독촉 + 톤 조절</div>
       <p>이번엔 내가 먼저 보내야 하는 메일입니다.</p>
-      <div class="pbox"><div class="pbox-label">독촉</div><pre>디자인 외주 거래처에 시안 독촉 메일을 써 줘.
+      <details class="toggle"><summary>독촉 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">독촉</div><pre>디자인 외주 거래처에 시안 독촉 메일을 써 줘.
 원래 납기가 2주 전이었는데 아직 시안을 못 받았어. 다음 달 신제품 촬영 일정이 걸려 있어.
 구조는 상황 확인 → 필요한 것 → 명확한 기한(이번 주 금요일 오후 6시) → 우리가 도울 것 제안.
-관계는 유지하고 싶으니 탓하는 말투는 빼고, 기한만큼은 흐리지 마.</pre></div>
+관계는 유지하고 싶으니 탓하는 말투는 빼고, 기한만큼은 흐리지 마.</pre></div></details>
       <p><b>확인할 것</b> — 기한이 날짜 · 시간으로 박혀 있나요? 상대 사정을 묻는 한 줄이 있나요? 이어서 "위 세 메일을 각각 더 격식 있게", "절반 길이로"처럼 옷만 갈아입혀 봅니다.</p>
     </div>
     <p>본문을 아무리 잘 써도 안 열리면 소용없습니다. 제목은 <b>[분류] 핵심 + 필요한 행동</b>입니다.</p>
@@ -374,7 +374,7 @@
     </table></div>
     <div class="practice-card">
       <div class="practice-title">실습 H — 제목 뽑기</div>
-      <div class="pbox"><div class="pbox-label">제목</div><pre>위 세 메일의 제목을 각각 3개씩 뽑아 줘. [분류] 핵심 + 필요한 행동 형식, 30자 이내.</pre></div>
+      <details class="toggle"><summary>제목 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">제목</div><pre>위 세 메일의 제목을 각각 3개씩 뽑아 줘. [분류] 핵심 + 필요한 행동 형식, 30자 이내.</pre></div></details>
       <p><b>확인할 것</b> — 제목만 보고 "내가 뭘 해야 하지?"가 풀리나요?</p>
     </div>
 
@@ -386,14 +386,14 @@
       <ol class="num-steps">
         <li><b>무엇을 요청할지</b> — 짝을 팀장님으로 정하고, 05차시 보고서의 '이슈 및 다음 주 계획'에서 팀장 승인이 필요한 것 하나를 고릅니다. <span class="meta">예 · 박스 모서리 보호재 · 완충재 보강을 다음 주부터 진행할지</span></li>
         <li><b>요청 메일 만들기</b> — 보고서를 첨부하고:
-          <div class="pbox"><div class="pbox-label">요청 메일</div><pre>첨부한 주간보고서로 팀장님께 보내는 요청 메일을 써 줘.
+          <details class="toggle"><summary>요청 메일 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">요청 메일</div><pre>첨부한 주간보고서로 팀장님께 보내는 요청 메일을 써 줘.
 - 받는 사람: [짝의 실제 주소]
 - 요청할 것: [1번에서 고른 것]
 - 구조: 배경(보고서 요약 3줄) → 구체적 요청 → 팀장님 입장의 이득 → 회신 기한·방법
 - 회신 기한: [날짜·시간까지]
 - 제목: [요청] 핵심 + 필요한 행동, 30자 이내
 - 메일에 보고서 파일을 첨부하지 말고, 필요한 숫자만 본문에 넣어 줘
-- 보내기 전에 받는 사람·제목·본문을 먼저 보여 줘</pre></div>
+- 보내기 전에 받는 사람·제목·본문을 먼저 보여 줘</pre></div></details>
           <span class="meta">마지막 두 줄은 커넥터로 보낼 때 매번 붙이는 습관입니다</span></li>
         <li><b>읽고 승인</b> — 주소가 짝의 것인지, 숫자가 05차시 검수 결과와 같은지, 팀장님의 이득이 들어갔는지, 기한이 날짜 · 시간인지 봅니다. "이대로 보내 줘" → 승인 창에서 한 번 더 읽고 승인합니다.</li>
         <li><b>받은 쪽 피드백</b> — 짝이 보낸 메일을 내 Gmail에서 열고 팀장이 된 기분으로 세 가지만 말해 줍니다. 제목만 보고 열고 싶었나? 스크롤 없이 첫 화면만 보고 결정할 수 있나? 언제까지인지 바로 보이나?</li>
@@ -410,8 +410,8 @@
       <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>안내문 템플릿</b> <span class="meta">· notice_template.docx, {{변수}} 포함</span></li><li><b>당첨자 케이스 데이터</b> <span class="meta">· winner_cases.xlsx, 6명</span></li></ul></div>
       <ol class="num-steps">
         <li><b>맡기기</b> — 새 대화에 두 파일을 첨부하고:
-          <div class="pbox"><div class="pbox-label">양산</div><pre>이 안내문 템플릿의 변수를 당첨자 데이터 각 행에 맞춰 채워서, 6명 각각의 완성된 안내문을 만들어 줘.
-사람마다 따로 워드 파일로, 파일 이름은 안내문_[이름].docx.</pre></div></li>
+          <details class="toggle"><summary>양산 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">양산</div><pre>이 안내문 템플릿의 변수를 당첨자 데이터 각 행에 맞춰 채워서, 6명 각각의 완성된 안내문을 만들어 줘.
+사람마다 따로 워드 파일로, 파일 이름은 안내문_[이름].docx.</pre></div></details></li>
         <li><b>검수</b> — "방금 만든 안내문에서 각 사람의 당첨상품·마감일이 데이터와 정확히 일치하는지 표로 대조해 줘."</li>
         <li><b>개수 세기</b> — 결과가 정확히 6개인가요? 6행인데 5개면 그게 케이스 누락입니다.</li>
       </ol>
