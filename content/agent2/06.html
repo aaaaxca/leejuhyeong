@@ -56,10 +56,10 @@
         <div class="practice-title">실습 A — 검색 요소 점검 · 추가 · 두 번째 배포</div>
         <div class="practice-prep"><div class="prep-label">준비물</div><ul><li><b>05차시 홈페이지 주소</b> <span class="meta">· 같은 대화에 있음</span></li><li><b>Schema Markup Validator</b> <span class="meta">· validator.schema.org, 무료, 구조화 데이터 오류 검사</span></li></ul></div>
         <p>05차시 '브랜드 홈페이지' Project의 그 대화에서 이어 갑니다. AI SPACE 커넥터가 켜져 있어야 합니다.</p>
-        <div class="pbox"><div class="pbox-label">① 진단</div><pre>방금 배포한 홈페이지를 SEO · AEO · GEO 관점에서 점검해 줘.
+        <details class="toggle"><summary>① 진단 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">① 진단</div><pre>방금 배포한 홈페이지를 SEO · AEO · GEO 관점에서 점검해 줘.
 제목 · 설명 메타 태그, 제목 구조, FAQ, 구조화 데이터, sitemap.xml, robots.txt, 공유 미리보기가
-각각 있는지 없는지 표로 보여 줘. 고치는 건 아직 하지 마.</pre></div>
-        <div class="pbox"><div class="pbox-label">② 넣기</div><pre>표에서 없다고 나온 것은 넣고, 있어도 아래 조건에 안 맞으면 고쳐 줘.
+각각 있는지 없는지 표로 보여 줘. 고치는 건 아직 하지 마.</pre></div></details>
+        <details class="toggle"><summary>② 넣기 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">② 넣기</div><pre>표에서 없다고 나온 것은 넣고, 있어도 아래 조건에 안 맞으면 고쳐 줘.
 - 제목은 '뮤지엄(MUSEUM) — 일상을 전시하다.'처럼 브랜드 이름이 먼저, 설명은 두 문장 이내
 - 큰 제목(h1)은 하나만
 - FAQ는 페이지에 글자로 보이게, 각 답의 첫 문장은 질문에 바로 답하는 한 문장
@@ -67,8 +67,8 @@
 - sitemap.xml과 robots.txt 추가 (robots.txt는 모든 검색 로봇 허용, sitemap 위치 적기)
 - 공유 미리보기(OG) 제목 · 설명 · 이미지
 - 내가 준 정보만 쓰고, 없는 건 넣지 마
-바꾼 곳을 목록으로 보여 주고 아직 배포는 하지 마.</pre></div>
-        <div class="pbox"><div class="pbox-label">③ 다시 배포 — 오늘의 첫 번째</div><pre>바꾼 내용으로 같은 주소에 다시 배포해 줘.</pre></div>
+바꾼 곳을 목록으로 보여 주고 아직 배포는 하지 마.</pre></div></details>
+        <details class="toggle"><summary>③ 다시 배포 — 오늘의 첫 번째 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">③ 다시 배포 — 오늘의 첫 번째</div><pre>바꾼 내용으로 같은 주소에 다시 배포해 줘.</pre></div></details>
         <p><b>④ 확인</b></p>
         <ol class="num-steps">
           <li>홈페이지에서 <b>Ctrl + U</b>(소스 보기) → <b>Ctrl + F</b>로 <code>&lt;title&gt;</code>, <code>name="description"</code>, <code>application/ld+json</code>을 찾습니다.</li>
@@ -101,9 +101,9 @@
           <li><b>확인 누르기</b> — 배포가 끝나면 두 화면으로 돌아가 확인(소유확인)을 누릅니다.</li>
           <li><b>sitemap 제출</b> — 구글: Sitemaps → <code>sitemap.xml</code> → 제출. 네이버: 요청 → 사이트맵 제출 → <code>sitemap.xml</code> → 확인.</li>
         </ol>
-        <div class="pbox"><div class="pbox-label">인증 태그 넣고 배포</div><pre>아래 두 줄을 홈페이지 &lt;head&gt; 안에 그대로 넣고, 같은 주소에 다시 배포해 줘. 다른 곳은 바꾸지 마.
+        <details class="toggle"><summary>인증 태그 넣고 배포 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">인증 태그 넣고 배포</div><pre>아래 두 줄을 홈페이지 &lt;head&gt; 안에 그대로 넣고, 같은 주소에 다시 배포해 줘. 다른 곳은 바꾸지 마.
 [구글 태그]
-[네이버 태그]</pre></div>
+[네이버 태그]</pre></div></details>
         <p><b>확인할 것</b> — '소유권 확인됨'과 사이트맵 '성공'이 떴나요? 둘 다 떴으면 오늘 할 일은 끝입니다. 실제로 검색에 나오는지는 며칠~몇 주 뒤. 구글에서 <code>site:내주소</code>로 검색하면 들어갔는지 볼 수 있습니다. 사이트맵이 '가져올 수 없음'이면 하루 뒤 다시 보세요. 처음엔 흔히 그렇게 뜹니다.</p>
       </div>
       <div class="adjust"><b>조절 구간</b> — 빠른 수강생은 ① 04차시 GitHub Pages 가격표 주소도 같은 방법으로 등록해 보기(이번엔 Claude Code에 태그를 넣어 달라고 하고 다시 올리기), ② Claude나 ChatGPT에 "뮤지엄이라는 브랜드 알아?"라고 물어 지금은 모른다는 걸 확인하고 기록해 두기. 몇 주 뒤 다시 물어 비교합니다.</div>
@@ -111,7 +111,7 @@
 
     <section class="hub-section" id="s6">
       <div class="hub-section-head"><h2>6. 마스터 프롬프트</h2><p>어디에 올린 페이지든 똑같이 씁니다. 메타 태그 · FAQ · 구조화 데이터 · sitemap · robots.txt는 페이지 파일 안에 들어가는 것이라 GitHub Pages · Firebase · AI SPACE 어디서나 똑같이 작동합니다.</p></div>
-      <div class="pbox"><div class="pbox-label">검색 요소 점검 · 추가</div><pre>이 홈페이지를 SEO · AEO · GEO 관점에서 점검해서 표로 보여 주고,
+      <details class="toggle"><summary>검색 요소 점검 · 추가 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">검색 요소 점검 · 추가</div><pre>이 홈페이지를 SEO · AEO · GEO 관점에서 점검해서 표로 보여 주고,
 없는 것은 넣고 있어도 아래 조건에 안 맞으면 고쳐 줘.
 - 제목은 브랜드 이름이 먼저, 설명은 두 문장 이내
 - h1은 하나만
@@ -120,7 +120,7 @@
 - sitemap.xml, robots.txt (모든 검색 로봇 허용, sitemap 위치 적기)
 - 공유 미리보기(OG)
 - 내가 준 정보만 쓸 것
-바꾼 곳을 목록으로 보여 주고, 배포는 내가 말할 때.</pre></div>
+바꾼 곳을 목록으로 보여 주고, 배포는 내가 말할 때.</pre></div></details>
       <p class="note">FAQ 질문은 실제로 전화 · 메시지로 자주 받는 질문에서 고르세요. 사람들이 묻는 그 말 그대로가 검색창과 AI에 입력되는 말입니다.</p>
     </section>
 

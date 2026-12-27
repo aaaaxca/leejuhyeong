@@ -75,9 +75,9 @@
     <p>Claude 데스크톱 앱 → Code 탭 → Local · 수동 → 작업 폴더로 <b>C:\vault</b>. 이것으로 끝입니다.</p>
     <div class="practice-card">
       <div class="practice-title">실습 B — 읽게 하고, 쓰게 하기</div>
-      <div class="pbox"><div class="pbox-label">읽기</div><pre>이 폴더의 마크다운 노트를 전부 읽고, 각 노트가 무슨 내용인지 한 줄씩 표로 정리해 줘. 아무것도 고치지 마.</pre></div>
-      <div class="pbox"><div class="pbox-label">쓰기</div><pre>'회의록 샘플' 노트를 읽고, '결정사항'과 '다음 할 일'만 뽑아 '회의_할일.md'라는 새 노트로 만들어 줘.
-각 항목 끝에 [[회의록 샘플]] 링크를 붙여 줘. 원래 노트는 고치지 마.</pre></div>
+      <details class="toggle"><summary>읽기 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">읽기</div><pre>이 폴더의 마크다운 노트를 전부 읽고, 각 노트가 무슨 내용인지 한 줄씩 표로 정리해 줘. 아무것도 고치지 마.</pre></div></details>
+      <details class="toggle"><summary>쓰기 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">쓰기</div><pre>'회의록 샘플' 노트를 읽고, '결정사항'과 '다음 할 일'만 뽑아 '회의_할일.md'라는 새 노트로 만들어 줘.
+각 항목 끝에 [[회의록 샘플]] 링크를 붙여 줘. 원래 노트는 고치지 마.</pre></div></details>
       <p><b>확인할 것</b> — 옵시디언으로 돌아가면 새 노트가 이미 떠 있나요? 새로고침도 필요 없습니다. 파일이니까요. 그래프 보기에서 새 노트가 회의록 샘플과 이어졌는지도 봅니다.</p>
     </div>
     <div class="practice-card">
@@ -88,9 +88,9 @@
         <li><b>훑기</b> — "이 폴더의 메모를 한번 쭉 살펴보고 어떤 메모들이 있는지 종류별로 알려 줘."</li>
         <li><b>찾기</b> — 아래를 보냅니다.</li>
       </ol>
-      <div class="pbox"><div class="pbox-label">찾아내기</div><pre>지난 2주 메모를 훑어보고, 결정됐지만 아직 실행 안 된 일을 표로 찾아 줘.
+      <details class="toggle"><summary>찾아내기 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">찾아내기</div><pre>지난 2주 메모를 훑어보고, 결정됐지만 아직 실행 안 된 일을 표로 찾아 줘.
 열: 할 일 / 결정된 날 / 근거 노트 [[노트 이름]] / 실행 안 된 것으로 본 이유.
-메모에 없는 내용은 지어내지 말고, 애매하면 '확인필요'로.</pre></div>
+메모에 없는 내용은 지어내지 말고, 애매하면 '확인필요'로.</pre></div></details>
       <p><b>확인할 것</b> — 근거 노트 링크를 하나 눌러 정말 그 노트에 그 결정이 있는지 봅니다. 20개를 하나하나 다시 읽지 않아도 몇 초 만에 찾아냅니다. 메모가 쌓일수록 이 차이는 커집니다.</p>
     </div>
     <div class="callout callout--tip"><div class="callout-label">볼트 맨 위에 CLAUDE.md</div><p>파일 이름 형식 · 태그 체계 · "원본 노트는 고치지 말고 새 노트로" 같은 규칙을 볼트 맨 위 CLAUDE.md에 적어 두면 Code 탭이 매번 지킵니다. 지식 그릇과 작업 규칙이 한 폴더에 있는 상태입니다. Agent 1 08차시와 같은 방식입니다.</p></div>
@@ -113,8 +113,8 @@
       <ol class="num-steps">
         <li><b>PowerShell 열기</b> — 시작 메뉴에서 "PowerShell" 검색. "명령 프롬프트(cmd)"는 다른 프로그램이라 아래 명령이 먹지 않습니다.</li>
         <li><b>설치</b>
-          <div class="pbox"><div class="pbox-label">Windows (PowerShell)</div><pre>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</pre></div>
-          <div class="pbox"><div class="pbox-label">macOS · Linux</div><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</pre></div>
+          <details class="toggle"><summary>Windows (PowerShell) 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">Windows (PowerShell)</div><pre>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</pre></div></details>
+          <details class="toggle"><summary>macOS · Linux 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">macOS · Linux</div><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</pre></div></details>
           <span class="meta">필요한 프로그램은 설치 스크립트가 알아서 받습니다. 명령어가 부담되면 공식 사이트의 Hermes Desktop 설치 파일(미리보기 버전)로 앱과 에이전트를 함께 설치해도 됩니다</span></li>
         <li><b>창을 완전히 닫고 새로 열기</b> — 빼먹기 쉬운 단계. hermes 명령은 새 창에서만 잡힙니다.</li>
         <li><b>모델 붙이기</b> — <code>hermes setup --portal</code> → Nous Portal에 로그인하면 API 키 없이 모델과 도구가 한 번에 잡힙니다. 이어지는 질문은 아래처럼.
@@ -133,8 +133,8 @@
         <li><b>모델 고르기</b> — 이름 뒤에 <b>:free</b>가 붙은 모델만 고릅니다.</li>
         <li><b>실행</b> — <code>hermes --tui</code></li>
         <li><b>기억시키기</b> — 빈칸을 내 상황으로 바꿔 보냅니다.
-          <div class="pbox"><div class="pbox-label">기억시키기</div><pre>나는 그린컵 운영팀에서 일하고, 매주 월요일에 주간 매출 보고서를 쓴다.
-그 보고서는 항상 날짜 - 매출액 - 특이사항 순서로 3줄 요약으로 쓴다. 이걸 기억해 둬.</pre></div></li>
+          <details class="toggle"><summary>기억시키기 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">기억시키기</div><pre>나는 그린컵 운영팀에서 일하고, 매주 월요일에 주간 매출 보고서를 쓴다.
+그 보고서는 항상 날짜 - 매출액 - 특이사항 순서로 3줄 요약으로 쓴다. 이걸 기억해 둬.</pre></div></details></li>
         <li><b>창을 닫았다 다시 열고</b> <code>hermes --tui</code> → "내 보고서 형식이 뭐라고 했지?"</li>
       </ol>
       <p><b>확인할 것</b> — 새 창에서도 형식을 기억하나요? 그러면 성공입니다. 막히면 <code>hermes doctor</code>로 진단합니다.</p>
@@ -195,10 +195,10 @@
       <p class="note">창이 두 개입니다. 설치는 PowerShell에서 하고, 온보딩이 끝나면 오픈클로 자체 대화창(TUI)이 뜹니다. 이후 설정 · 페어링 승인 · 보안 점검은 전부 TUI 창에 입력합니다.</p>
       <ol class="num-steps">
         <li><b>설치</b> — 파일로 받은 뒤 따로 실행합니다 (한 줄로 바로 실행하면 충돌이 날 수 있음).
-          <div class="pbox"><div class="pbox-label">PowerShell</div><pre>iwr -useb https://openclaw.ai/install.ps1 -OutFile install.ps1
-powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></li>
+          <details class="toggle"><summary>PowerShell 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">PowerShell</div><pre>iwr -useb https://openclaw.ai/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></details></li>
         <li><b>실행 정책</b> — <code>openclaw --version</code>에서 "스크립트를 실행할 수 없으므로" 오류가 나면 아래를 한 번 실행하고 Y. 관리자 권한 없이 됩니다.
-          <div class="pbox"><div class="pbox-label">PowerShell</div><pre>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</pre></div></li>
+          <details class="toggle"><summary>PowerShell 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">PowerShell</div><pre>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</pre></div></details></li>
         <li><b>텔레그램 봇 만들기</b> — 텔레그램에서 @BotFather → /newbot → 표시 이름 → username(영문 · 숫자, 끝은 bot, 예: jhkim2026_bot) → 토큰을 받습니다. <span class="meta">이후 메시지는 BotFather가 아니라 내 봇에게 보냅니다. 토큰을 아는 사람은 내 봇을 조종할 수 있으니 화면 공유 · 캡처 주의. 새면 BotFather에게 /revoke</span></li>
         <li><b>온보딩</b> — <code>openclaw onboard --install-daemon</code>. 대부분 기본값 Enter, 아래만 다르게.
           <div class="table-scroll"><table>
@@ -215,8 +215,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></li>
           </table></div>
           <span class="meta">화면 문구와 순서는 버전에 따라 다를 수 있습니다</span></li>
         <li><b>bind 주소 확인</b> — TUI 창에 보냅니다. <span class="meta">예전 버전은 기본값이 바깥에 그대로 열리는 0.0.0.0이었던 적이 있어 눈으로 확인합니다</span>
-          <div class="pbox"><div class="pbox-label">TUI</div><pre>설정 파일에서 gateway.bind 값이 loopback인지 확인해 줘.
-아니면 loopback으로 고치고 저장한 뒤 게이트웨이를 재시작해 줘. 무엇을 바꿨는지 보여 줘.</pre></div></li>
+          <details class="toggle"><summary>TUI 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">TUI</div><pre>설정 파일에서 gateway.bind 값이 loopback인지 확인해 줘.
+아니면 loopback으로 고치고 저장한 뒤 게이트웨이를 재시작해 줘. 무엇을 바꿨는지 보여 줘.</pre></div></details></li>
         <li><b>페어링 승인</b> — 내 봇에게 아무 메시지나 보내면 페어링 코드가 옵니다. TUI 창에 <code>openclaw pairing approve telegram &lt;코드&gt;</code>. <span class="meta">처음 보는 상대는 자동 차단이 기본. 토큰이 새도 승인 안 된 사람은 못 시킵니다</span></li>
         <li><b>보안 점검</b> — 건너뛰지 않습니다. TUI 창에 <code>openclaw security audit --deep</code>. critical이 없으면 됩니다. 파일 · 명령 도구가 켜져 있다고 나오면 "파일 접근을 워크스페이스 폴더로만 제한해 줘". <span class="meta">샌드박스는 Docker가 있어야 켜집니다. 없으면 오늘은 보류하고 워크스페이스 제한만 둡니다</span></li>
         <li><b>첫 한 줄</b> — 텔레그램에서 내 봇에게: "오늘 서울 날씨 어때? 우산 챙겨야 돼?" 또는 "5분 뒤에 '물 마실 시간'이라고 알려 줘."</li>
@@ -252,7 +252,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></li>
     <div class="practice-card">
       <div class="practice-title">실습 F — 30일계획.md</div>
       <p>옵시디언 볼트에 30일계획.md를 만들고 채웁니다. Code 탭에 "01차시 후보 카드를 참고해 빈칸 초안을 채워 줘"라고 시켜도 됩니다. 마지막 판단은 내가 합니다.</p>
-      <div class="pbox"><div class="pbox-label">30일계획.md</div><pre># 과정 이후 30일
+      <details class="toggle"><summary>30일계획.md 프롬프트 보기 — 먼저 직접 써 본 뒤 여세요</summary><div class="pbox"><div class="pbox-label">30일계획.md</div><pre># 과정 이후 30일
 
 ## 자동화할 업무 1순위
 - 업무:
@@ -268,7 +268,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1</pre></div></li>
 ## 안 할 것
 - 회사 PC에 오픈클로 설치
 - 한 번에 셋 다 세팅
-- 완벽하게 만든 뒤 시작하기</pre></div>
+- 완벽하게 만든 뒤 시작하기</pre></div></details>
       <p><b>확인할 것</b> — '안 할 것'이 채워졌나요? 계획의 절반입니다. 특히 마지막 줄 — 대부분은 완벽주의 때문에 시작을 못 합니다.</p>
     </div>
 
