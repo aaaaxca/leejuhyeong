@@ -145,12 +145,15 @@ def tbar(parts):
     return (f'<nav class="crumb tcrumb" id="tbar">{html_}</nav>'
             '<script>try{if(sessionStorage.getItem("hub-ok")==="1")document.getElementById("tbar").classList.add("on")}catch(e){}</script>')
 
+def seqno(projs, i):  # i: 1부터. 02b처럼 끝에 글자가 붙은 덧붙임 차시는 번호를 차지하지 않음
+    return i - sum(1 for q in projs[:i-1] if re.fullmatch(r"\d+[a-z]", str(q.get("doc", ""))))
+
 def page(cat, it):
     where = " · ".join(x for x in ["SBS아카데미컴퓨터AIX학원"] if x)
     title = e(it["title"])
     cards = []
     for i, p in enumerate(it.get("projects") or [], 1):
-        no = f"{i:02d}"
+        no = f"{seqno(it.get('projects') or [], i):02d}"
         if p.get("student"):
             cards.append(f'<a class="pcard" href="{e(p["student"])}" target="_blank" rel="noopener"><span class="pno">{no}</span>'
                          f'<h3>{e(p["title"])}</h3>{f"""<span class="ps" style="margin-top:0">{e(p.get("desc"))}</span>""" if p.get("desc") else ""}'
@@ -345,7 +348,7 @@ def course_with_content(it, folder):
     projs = it.get("projects") or []
     U = lambda n: f'{it["unit"]} {n}' if it.get("unit") else f"{n}차시"
     cards = "".join(f'<a class="pcard" href="{folder}/{p["doc"]}.html"><span class="pno">{U(p["doc"])}</span><h3>{e(p["title"])}</h3><span class="ps">열기 →</span></a>' if p.get("doc")
-                    else f'<div class="pcard ready"><span class="pno">{U(f"{i:02d}") if it.get("unit") else f"{i:02d}"}</span><h3>{e(p["title"])}</h3><span class="ps">준비 중</span></div>' for i, p in enumerate(projs, 1))
+                    else f'<div class="pcard ready"><span class="pno">{U(f"{seqno(projs, i):02d}") if it.get("unit") else f"{seqno(projs, i):02d}"}</span><h3>{e(p["title"])}</h3><span class="ps">준비 중</span></div>' for i, p in enumerate(projs, 1))
     ov = open(os.path.join(cdir, "overview.html"), encoding="utf-8").read() if os.path.exists(os.path.join(cdir, "overview.html")) else ""
     inner = f"""  <header>
     {tbar([("홈","../index.html#/"),("수업 과정","../index.html#/course"),(it["title"],None)])}
@@ -432,7 +435,7 @@ def session_page(it, idx, folder_name, teacher=False):
     up = f"../../index.html#/course/{it['id']}" if teacher else f"../{folder_name}.html"
     nav = '<nav class="snav">' + (f'<a href="{prev["doc"]}.html"><small>← {U(prev["doc"])}</small>{e(prev["title"])}</a>' if prev else "<span style=flex:1></span>") \
         + (f'<a class="nx" href="{nxt["doc"]}.html"><small>{U(nxt["doc"])} →</small>{e(nxt["title"])}</a>' if nxt
-           else (f'<span class="nx off"><small>{U(f"{idx+2:02d}")} · 준비 중</small>{e(projs[idx+1]["title"])}</span>' if idx+1 < len(projs) else "<span style=flex:1></span>")) + "</nav>"
+           else (f'<span class="nx off"><small>{U(f"{seqno(projs, idx+2):02d}")} · 준비 중</small>{e(projs[idx+1]["title"])}</span>' if idx+1 < len(projs) else "<span style=flex:1></span>")) + "</nav>"
     full_t = h3.group(1).strip() if h3 else e(p["title"])
     t_main, _, t_sub = full_t.partition(" — ")
     tag_html = re.sub(r'<span class="tag time">.*?</span>', "", tags.group(1)) if tags else ""
